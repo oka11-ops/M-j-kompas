@@ -1,4 +1,3 @@
-<!-- ... existing code ... -->
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -78,4 +77,2307 @@
     .safe-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
 </head>
-<!-- ... existing code ... -->
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Pasek boczny na Desktopie (md+) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 bg-white border-r border-[#EAE6DF] fixed inset-y-0 left-0 z-30">
+    <div class="p-6 border-b border-[#EAE6DF]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          <i data-lucide="compass" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base leading-tight text-ink">Mój kompas</h1>
+          <p id="header-date-desktop" class="text-xs text-ink-muted capitalize mt-0.5 font-medium"></p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-1.5">
+      <button onclick="switchTab('dzien')" data-nav="dzien" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="sun" class="w-5 h-5"></i> Mój Dzień
+      </button>
+      <button onclick="switchTab('mandala')" data-nav="mandala" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i> Mandala 2027
+      </button>
+      <button onclick="switchTab('zywienie')" data-nav="zywienie" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="utensils" class="w-5 h-5"></i> Żywienie i aktywność
+      </button>
+      <button onclick="switchTab('finanse')" data-nav="finanse" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="wallet" class="w-5 h-5"></i> Finanse
+      </button>
+      <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="sparkles" class="w-5 h-5"></i> Vision Board
+      </button>
+      <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+        <i data-lucide="message-square-text" class="w-5 h-5"></i> Notatnik
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-[#EAE6DF] space-y-2">
+      <button onclick="exportData()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium bg-cream hover:bg-[#EFEBE4] text-ink transition-colors border border-[#EAE6DF]">
+        <i data-lucide="download" class="w-4 h-4"></i> Eksportuj backup (JSON)
+      </button>
+      <label class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-medium bg-white hover:bg-cream text-ink-muted cursor-pointer transition-colors border border-[#EAE6DF]">
+        <i data-lucide="upload" class="w-4 h-4"></i> Wczytaj backup
+        <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+      </label>
+      <div class="pt-1 text-center text-[11px] text-ink-subtle font-medium">
+        Mój kompas · v1.6
+      </div>
+    </div>
+  </aside>
+
+  <!-- Główny kontener aplikacji -->
+  <div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+    <!-- Nagłówek mobilny -->
+    <header class="md:hidden sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-[#EAE6DF] px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-terracotta text-white flex items-center justify-center">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm leading-tight text-ink">Mój kompas</h1>
+          <p id="header-date-mobile" class="text-[11px] text-ink-muted capitalize leading-tight font-medium"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="exportData()" title="Eksportuj backup JSON" class="p-2 rounded-lg text-ink-muted hover:bg-cream">
+          <i data-lucide="download" class="w-5 h-5"></i>
+        </button>
+        <label title="Wczytaj backup JSON" class="p-2 rounded-lg text-ink-muted hover:bg-cream cursor-pointer">
+          <i data-lucide="upload" class="w-5 h-5"></i>
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+        </label>
+      </div>
+    </header>
+
+    <!-- Obszar treści -->
+    <main class="flex-1 w-full max-w-5xl mx-auto p-4 md:p-8 safe-pb md:pb-12">
+
+      <!-- ==================== ZAKŁADKA 1: MÓJ DZIEŃ ==================== -->
+      <section id="tab-dzien" class="tab-view fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Mój Dzień</h2>
+            <p id="today-date-label" class="text-sm text-ink-muted mt-0.5 capitalize"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="bg-white border border-[#EAE5DD] px-3.5 py-2 rounded-xl text-xs font-medium text-ink shadow-sm">
+              Postęp dziś: <span id="day-progress-text" class="font-bold text-sage">0%</span>
+            </div>
+            <button onclick="resetDayTasks()" class="text-xs font-medium text-ink-muted hover:text-terracotta bg-white border border-[#EAE5DD] px-3 py-2 rounded-xl shadow-sm">
+              Nowy dzień
+            </button>
+          </div>
+        </div>
+
+        <!-- Pasek postępu dnia -->
+        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden mb-6 border border-[#EAE5DD]">
+          <div id="day-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Codzienne nawyki z Mandali -->
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h3 class="font-bold text-base text-ink flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-sage"></i>
+              Codzienne nawyki z Mandali 2027
+            </h3>
+            <!-- Przełącznik daty dla nadpisań per dzień / seria -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="shiftSelectedDate(-1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors" title="Poprzedni dzień">
+                ← Poprzedni
+              </button>
+              <input type="date" id="selected-day-input" onchange="setSelectedDate(this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-white text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+              <button type="button" onclick="jumpToToday()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-sage-light text-sage-dark hover:bg-[#DCE8DD] transition-colors">
+                Dziś
+              </button>
+              <button type="button" onclick="shiftSelectedDate(1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors" title="Następny dzień">
+                Następny →
+              </button>
+              <button type="button" onclick="toggleMandalaPicker()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-terracotta-light text-terracotta-dark hover:bg-[#EADADF] transition-colors">
+                + Z Mandali
+              </button>
+            </div>
+          </div>
+
+          <!-- Wybór zadań z Mandali 2027 do codziennego planu -->
+          <div id="mandala-habit-picker" class="hidden mb-4 p-4 rounded-xl bg-cream border border-[#EAE6DF]">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="text-xs font-bold text-ink">Zadania ustalone w Mandali 2027 (zaznacz, które mają być w planie dnia)</div>
+              <button type="button" onclick="toggleMandalaPicker()" class="text-xs font-semibold text-ink-muted hover:text-ink">Zamknij</button>
+            </div>
+            <div id="mandala-picker-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div id="daily-habits-list" class="space-y-2.5"></div>
+          <form id="add-habit-form" onsubmit="addDailyHabit(event)" class="hidden mt-3 flex gap-2">
+            <input type="text" id="new-habit-input" placeholder="Nowy stały nawyk..." class="flex-1 bg-cream border border-[#EAE6DF] rounded-xl px-3.5 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <button type="submit" class="bg-sage hover:bg-sage-dark text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0">
+              Dodaj
+            </button>
+          </form>
+
+          <!-- 3 małe rzeczy, które się dziś udały -->
+          <div class="mt-4 pt-4 border-t border-[#EAE6DF]">
+            <label for="daily-wins-input" class="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-2">
+              3 małe rzeczy, które się dziś udały (bez samokrytyki)
+            </label>
+            <input type="text" id="daily-wins-input" oninput="saveDailyWins(this.value)" placeholder="Np. Spacer z Molly, czysty zlew, 5 min masażu twarzy..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-sm text-ink mb-4 focus:outline-none focus:ring-2 focus:ring-sage/40">
+
+            <h3 class="font-bold text-sm text-ink mb-2">
+              Dodatkowe zadania na ten dzień
+            </h3>
+          </div>
+          <form onsubmit="addExtraDayTask(event)" class="flex gap-2 mb-3">
+            <input type="text" id="extra-task-input" placeholder="Np. Zrobić zakupy, zadzwonić do mamy..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+            <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0">
+              Dodaj
+            </button>
+          </form>
+          <div id="extra-tasks-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Sekcja Kalendarz Google -->
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5 text-sage-dark"></i>
+              <h3 class="font-bold text-base text-ink">Kalendarz Google</h3>
+            </div>
+            <a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 bg-sage hover:bg-sage-dark text-white px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              Otwórz Kalendarz Google
+            </a>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 mb-3">
+            <input type="url" id="gcal-embed-url" placeholder="Wklej link do osadzenia kalendarza (iframe URL)..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <button onclick="saveGcalUrl()" class="bg-cream hover:bg-[#EFEBE4] border border-[#E2DCD3] text-ink px-4 py-2 rounded-xl text-xs font-semibold transition-colors shrink-0">
+              Zapisz widok
+            </button>
+          </div>
+          <div id="gcal-embed-container" class="hidden w-full rounded-xl overflow-hidden border border-[#EAE5DD] bg-cream"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 2: MANDALA 2027 ==================== -->
+      <section id="tab-mandala" class="tab-view hidden fade-in">
+        <div id="mandala-grid-view">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-2xl font-bold text-ink tracking-tight">Mandala 2027</h2>
+              <p class="text-sm text-ink-muted mt-0.5">Kliknij dowolny filar, aby otworzyć i odhaczać jego 8 kroków.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="bg-white border border-[#EAE5DD] px-3.5 py-2 rounded-xl text-xs font-medium text-ink shadow-sm">
+                Ukończono: <span id="mandala-total-counter" class="font-bold text-sage">0 / 64</span>
+              </div>
+              <button onclick="openNoteModal()" class="bg-terracotta hover:bg-terracotta-dark text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Notatka
+              </button>
+            </div>
+          </div>
+
+          <div id="mandala-3x3" class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-6"></div>
+
+        <div id="custom-notes-container" class="hidden bg-white rounded-2xl border border-[#EAE5DD] p-4 sm:p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-ink mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Moje dodatkowe cele i notatki
+            </h3>
+            <div id="custom-notes-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="mandala-detail-view" class="hidden fade-in">
+          <button onclick="closePillarDetail()" class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink bg-white border border-[#EAE5DD] px-3.5 py-2 rounded-xl shadow-sm transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Wróć do siatki 3x3
+          </button>
+
+          <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 sm:p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div id="detail-icon" class="w-12 h-12 rounded-2xl bg-sage-light text-sage-dark flex items-center justify-center text-2xl shrink-0"></div>
+                <div>
+                  <span id="detail-badge" class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Filar</span>
+                  <h2 id="detail-title" class="text-xl sm:text-2xl font-bold text-ink leading-tight"></h2>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="detail-progress-text" class="text-sm font-bold text-sage">0/8</div>
+                <div class="text-[11px] text-ink-muted">kroków</div>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden mb-6 border border-[#EAE5DD]">
+              <div id="detail-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="detail-steps-list" class="space-y-2.5 mb-5"></div>
+            <p id="detail-analysis-summary" class="text-xs text-ink-muted mb-5 bg-cream border border-[#EAE6DF] rounded-xl p-3"></p>
+
+            <!-- Notatki dla konkretnego filaru -->
+            <div class="pt-4 border-t border-[#EAE5DD]">
+              <label for="pillar-note-input" class="block text-xs font-semibold uppercase tracking-wider text-ink-subtle mb-2">
+                Własne notatki do tego filaru
+              </label>
+              <textarea id="pillar-note-input" rows="2" oninput="savePillarNote(this.value)" placeholder="Zapisz pomysły, przemyślenia lub małe sukcesy..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 3: VISION BOARD ==================== -->
+      <section id="tab-vision" class="tab-view hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Vision Board 2027</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Twoja estetyczna tablica marzeń i inspiracji.</p>
+          </div>
+          <button onclick="openVisionModal()" class="self-start sm:self-auto bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+            <i data-lucide="image-plus" class="w-4 h-4"></i> Dodaj inspirację
+          </button>
+        </div>
+
+        <!-- Zwijany krótki wywiad / Inspiracje -->
+        <details class="bg-white rounded-2xl border border-[#EAE5DD] shadow-sm mb-5 group">
+          <summary class="px-5 py-4 font-bold text-sm text-ink cursor-pointer flex items-center justify-between list-none">
+            <span class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+              Krótki wywiad / Kierunek mojego 2027
+            </span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-5 pb-5 space-y-3 border-t border-[#EAE5DD] pt-4">
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">1. Jaki klimat / estetykę chcesz poczuć w 2027?</label>
+              <input type="text" id="vb-q1" oninput="saveVisionInterview()" placeholder="Np. ciepły spokój, natura, przytulny minimalizm..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">2. Jakie 3 słowa opisują Twoje wymarzone życie?</label>
+              <input type="text" id="vb-q2" oninput="saveVisionInterview()" placeholder="Np. zdrowie, lekkość, wolność finansowa" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink-muted mb-1">3. Co chcesz najczęściej oglądać, gdy otwierasz tę tablicę?</label>
+              <input type="text" id="vb-q3" oninput="saveVisionInterview()" placeholder="Np. długie spacery z Molly, piękne jedzenie, wyjazdy..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none">
+            </div>
+          </div>
+        </details>
+
+        <!-- Szybkie wyszukiwanie na Pintereście -->
+        <div class="bg-sage-light/70 border border-[#D4E2D8] rounded-2xl p-4 mb-5">
+          <div class="text-xs font-semibold text-sage-dark mb-2 flex items-center gap-1.5">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i> Szukaj inspiracji na Pintereście:
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://pl.pinterest.com/search/pins/?q=cozy+living+room+plants" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">cozy living room plants</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=healthy+meal+prep+aesthetic" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">healthy meal prep aesthetic</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=morning+walk+dog" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">morning walk dog</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=cozy+crochet+evening" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">cozy crochet evening</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=road+trip+nature+aesthetic" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">road trip nature aesthetic</a>
+          </div>
+        </div>
+
+        <!-- Siatka Tablicy Marzeń (Pinterest masonry/columns) -->
+        <div id="vision-grid" class="columns-2 sm:columns-3 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
+          <!-- Generowane dynamicznie przez JS -->
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 4: ŻYWIENIE ==================== -->
+      <section id="tab-zywienie" class="tab-view hidden fade-in">
+        <div class="mb-5">
+          <h2 class="text-2xl font-bold text-ink tracking-tight">Żywienie i aktywność</h2>
+          <p class="text-sm text-ink-muted mt-0.5">Uproszczona sekcja — będziemy ją jeszcze wspólnie dopracowywać.</p>
+        </div>
+
+        <!-- Krótka informacja -->
+        <div class="bg-sage-light border border-[#D4E2D8] rounded-2xl px-4 py-3 mb-5 flex items-center gap-3 text-sm text-sage-dark font-medium">
+          <i data-lucide="info" class="w-5 h-5 shrink-0"></i>
+          <span>Tę sekcję (plan posiłków, listy zakupów i aktywność) będziemy jeszcze dopracowywać. Na razie zostaje czysta baza bez licznika kalorii.</span>
+        </div>
+
+        <!-- Szybki log aktywności / wyników (bez duplikowania nawyków z Mój Dzień) -->
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm mb-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5 text-sage"></i>
+                Log aktywności i wyników
+              </h3>
+              <p class="text-xs text-ink-muted">Ręczny wpis kroków i czasu treningu (zapisuje statystykę bez powielania checklisty).</p>
+            </div>
+            <span id="activity-steps-badge" class="text-xs font-bold bg-sage-light text-sage-dark px-2.5 py-1 rounded-full shrink-0">0 kroków</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle mb-1">Dzisiejsze kroki</label>
+              <input type="number" id="act-steps-input" min="0" step="100" oninput="updateTodaySteps(this.value)" placeholder="np. 10000" class="w-full bg-cream border border-[#EAE6DF] rounded-xl px-3 py-2 text-sm font-semibold text-ink">
+            </div>
+            <form onsubmit="addWorkoutLog(event)" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle mb-1">Rodzaj treningu</label>
+                <input type="text" id="act-type-input" placeholder="np. Joga, pilates, bieżnia..." class="w-full bg-cream border border-[#EAE6DF] rounded-xl px-3 py-2 text-sm text-ink">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-subtle mb-1">Czas (min)</label>
+                <input type="number" id="act-min-input" min="1" placeholder="30" class="w-full bg-cream border border-[#EAE6DF] rounded-xl px-3 py-2 text-sm font-semibold text-ink">
+              </div>
+              <div class="sm:col-span-3">
+                <button type="submit" class="w-full bg-sage hover:bg-sage-dark text-white px-3 py-2 rounded-xl text-sm font-semibold transition-colors">Zapisz</button>
+              </div>
+            </form>
+          </div>
+          <div id="workout-logs-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Bloki posiłków -->
+        <div id="meal-blocks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5"></div>
+
+        <!-- Import planu na nowy miesiąc -->
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 shadow-sm mb-5">
+          <h3 class="font-bold text-base text-ink mb-1 flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-terracotta"></i>
+            Import planu na nowy miesiąc
+          </h3>
+          <p class="text-xs text-ink-muted mb-3">Wklej tutaj plan żywieniowy wygenerowany raz w miesiącu w czacie, żeby mieć go zawsze pod ręką.</p>
+          <textarea id="monthly-plan-import" rows="4" placeholder="Wklej treść nowego planu żywieniowego..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30 mb-3"></textarea>
+          <div class="flex justify-end">
+            <button onclick="saveImportedMealPlan()" class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors">
+              Zapisz plan na bieżący miesiąc
+            </button>
+          </div>
+          <div id="saved-imported-plan-box" class="hidden mt-4 p-4 rounded-xl bg-cream border border-[#EAE5DD] text-sm text-ink whitespace-pre-wrap"></div>
+        </div>
+
+        <!-- Lista zakupów -->
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 shadow-sm">
+          <h3 class="font-bold text-base text-ink mb-4">Lista zakupów</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-sm font-bold text-sage-dark mb-2">Zakupy 1 (na Pn–Cz)</h4>
+              <form onsubmit="addShoppingItem(event, 'list1')" class="flex gap-2 mb-3">
+                <input type="text" id="shop-input-list1" placeholder="Dodaj produkt..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm focus:outline-none">
+                <button type="submit" class="bg-sage hover:bg-sage-dark text-white px-3.5 py-2 rounded-xl text-sm font-semibold">+</button>
+              </form>
+              <div id="shop-list1" class="space-y-1.5"></div>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-terracotta-dark mb-2">Zakupy 2 (na Pt–Nd)</h4>
+              <form onsubmit="addShoppingItem(event, 'list2')" class="flex gap-2 mb-3">
+                <input type="text" id="shop-input-list2" placeholder="Dodaj produkt..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm focus:outline-none">
+                <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-3.5 py-2 rounded-xl text-sm font-semibold">+</button>
+              </form>
+              <div id="shop-list2" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 5: FINANSE ==================== -->
+      <section id="tab-finanse" class="tab-view hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Moje finanse</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Budżet w układzie z arkusza „Kontroluj finanse” — dopasowany do zmiennych wpływów.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="finance-month-select" class="text-xs font-medium text-ink-muted">Miesiąc:</label>
+            <select id="finance-month-select" onchange="changeFinanceMonth(this.value)" class="bg-white border border-[#EAE5DD] rounded-xl px-3.5 py-2 text-sm font-semibold text-ink shadow-sm focus:outline-none"></select>
+            <button type="button" onclick="resetFinanceMonth()" class="text-xs font-medium text-ink-muted hover:text-terracotta bg-white border border-[#EAE5DD] px-3 py-2 rounded-xl shadow-sm transition-colors">
+              Wyzeruj
+            </button>
+          </div>
+        </div>
+
+        <!-- Kafelki KPI (zmienne wpływy, koszty, raty, wolne środki) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Wpływy razem</div>
+            <div id="kpi-income" class="text-lg font-bold text-ink mt-1">0 zł</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Wydatki (stałe + zmienne)</div>
+            <div id="kpi-expenses" class="text-lg font-bold text-terracotta mt-1">0 zł</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Raty + cele / mies.</div>
+            <div class="text-sm font-bold text-ink mt-1">
+              <span id="kpi-debt-monthly">0 zł</span>
+              <span class="text-ink-subtle font-normal"> / </span>
+              <span id="kpi-savings-monthly" class="text-sage-dark">0 zł</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Wolne środki</div>
+            <div id="kpi-left" class="text-lg font-bold text-sage-dark mt-1">0 zł</div>
+            <div id="kpi-debt-progress" class="text-[11px] text-ink-muted mt-0.5">Spłacony dług: 0%</div>
+          </div>
+        </div>
+
+        <!-- Podsumowanie 4 kategorii (jak w arkuszu) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-cream border border-[#EAE6DF] rounded-xl p-3">
+            <div class="text-[11px] text-ink-muted">Stałe</div>
+            <div id="summary-fixed" class="text-sm font-bold text-ink mt-0.5">0 zł</div>
+          </div>
+          <div class="bg-cream border border-[#EAE6DF] rounded-xl p-3">
+            <div class="text-[11px] text-ink-muted">Zmienne</div>
+            <div id="summary-var" class="text-sm font-bold text-terracotta mt-0.5">0 zł</div>
+          </div>
+          <div class="bg-cream border border-[#EAE6DF] rounded-xl p-3">
+            <div class="text-[11px] text-ink-muted">Oszczędności / plan</div>
+            <div id="summary-savings" class="text-sm font-bold text-sage-dark mt-0.5">0 zł</div>
+          </div>
+          <div class="bg-cream border border-[#EAE6DF] rounded-xl p-3">
+            <div class="text-[11px] text-ink-muted">Raty długów</div>
+            <div id="summary-debts" class="text-sm font-bold text-ink mt-0.5">0 zł</div>
+          </div>
+        </div>
+
+        <!-- Wpływy zmienne + Wydatki stałe -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-base text-ink">Wpływy w tym miesiącu</h3>
+                <p class="text-xs text-ink-muted">Przedstawiciel handlowy — wpisuj realne kwoty.</p>
+              </div>
+              <span id="income-sum-badge" class="text-xs font-bold bg-sage-light text-sage-dark px-2.5 py-1 rounded-full">0 zł</span>
+            </div>
+            <div class="space-y-3">
+              <div>
+                <label for="inc-base" class="block text-xs font-medium text-ink-muted mb-1">Podstawa (zł)</label>
+                <input type="number" id="inc-base" step="0.01" oninput="updateIncome()" placeholder="0" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-sm font-semibold text-ink">
+              </div>
+              <div>
+                <label for="inc-bonus" class="block text-xs font-medium text-ink-muted mb-1">Prowizja / premia (zł)</label>
+                <input type="number" id="inc-bonus" step="0.01" oninput="updateIncome()" placeholder="0" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-sm font-semibold text-ink">
+              </div>
+              <div>
+                <label for="inc-other" class="block text-xs font-medium text-ink-muted mb-1">Inne wpływy (zł)</label>
+                <input type="number" id="inc-other" step="0.01" oninput="updateIncome()" placeholder="0" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-sm font-semibold text-ink">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-base text-ink">Wydatki stałe</h3>
+                <span id="fixed-sum-badge" class="text-xs font-bold bg-cream border border-[#EAE6DF] text-ink px-2.5 py-1 rounded-full">0 zł</span>
+              </div>
+              <button type="button" onclick="addFixedExpense()" class="bg-cream hover:bg-[#EFEBE4] border border-[#E2DCD3] text-ink px-3 py-1.5 rounded-xl text-xs font-semibold">
+                + Dodaj
+              </button>
+            </div>
+            <div id="fixed-expenses-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Oszczędności / cele (koperty z arkusza) -->
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 shadow-sm mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-base text-ink">Oszczędności i cele (koperty)</h3>
+              <p class="text-xs text-ink-muted">Poduszka finansowa, wyjazdy, zdrowie — wpłacaj tyle, ile pozwala dany miesiąc.</p>
+            </div>
+            <button onclick="addSavingsGoal()" class="self-start sm:self-auto bg-sage hover:bg-sage-dark text-white px-3.5 py-2 rounded-xl text-xs font-semibold">
+              + Dodaj cel oszczędnościowy
+            </button>
+          </div>
+          <div id="savings-goals-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 shadow-sm mb-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base text-ink">Wydatki zmienne</h3>
+            <span id="var-sum-badge" class="text-xs font-bold bg-terracotta-light text-terracotta-dark px-2.5 py-1 rounded-full">0 zł</span>
+          </div>
+          <form onsubmit="addVariableExpense(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-4">
+            <input type="text" id="var-name" placeholder="Np. Biedronka, kawa, szampon..." class="sm:col-span-5 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-sm text-ink">
+            <select id="var-cat" class="sm:col-span-3 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2.5 text-sm text-ink">
+              <option value="Zakupy spożywcze">Zakupy spożywcze</option>
+              <option value="Chemia/Dom">Chemia/Dom</option>
+              <option value="Zdrowie/Pielęgnacja">Zdrowie/Pielęgnacja</option>
+              <option value="Przyjemności">Przyjemności</option>
+              <option value="Napoje/Przekąski">Napoje/Przekąski</option>
+              <option value="Inne">Inne</option>
+            </select>
+            <input type="number" id="var-amount" placeholder="Kwota (zł)" step="0.01" required class="sm:col-span-2 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2.5 text-sm font-semibold text-ink">
+            <button type="submit" class="sm:col-span-2 bg-terracotta hover:bg-terracotta-dark text-white rounded-xl py-2.5 px-4 text-sm font-semibold">Dodaj</button>
+          </form>
+          <div id="variable-expenses-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#EAE5DD] p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-base text-ink">Plan spłaty długów</h3>
+              <p class="text-xs text-ink-muted">Raty miesięczne odejmują się automatycznie od kwoty „Wolne środki”.</p>
+            </div>
+            <button onclick="openDebtModal()" class="self-start sm:self-auto bg-sage hover:bg-sage-dark text-white px-3.5 py-2 rounded-xl text-xs font-semibold">
+              + Dodaj zobowiązanie
+            </button>
+          </div>
+          <div id="debts-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 6: NOTATNIK (CZAT) ==================== -->
+      <section id="tab-notatnik" class="tab-view hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Mój notatnik</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Luźna rozmowa ze sobą — zrzut głowy, myśli i małe wnioski, zapisywane na stałe.</p>
+          </div>
+          <button type="button" onclick="clearJournalChat()" class="self-start sm:self-auto text-xs font-medium text-ink-muted hover:text-terracotta bg-white border border-[#EAE6DF] px-3 py-2 rounded-xl shadow-sm">
+            Wyczyść czat
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] shadow-sm flex flex-col overflow-hidden">
+          <div id="journal-chat-messages" class="p-4 sm:p-5 space-y-3 max-h-[55vh] overflow-y-auto bg-cream/40"></div>
+          <form onsubmit="sendJournalMessage(event)" class="p-3 sm:p-4 border-t border-[#EAE6DF] bg-white flex flex-col sm:flex-row gap-2">
+            <select id="journal-tag-select" class="bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2.5 text-xs font-medium text-ink">
+              <option value="Myśl">Myśl</option>
+              <option value="Zdrowie">Zdrowie</option>
+              <option value="Finanse">Finanse</option>
+              <option value="Wdzięczność">Wdzięczność</option>
+            </select>
+            <input type="text" id="journal-chat-input" required placeholder="Napisz, co masz dziś w głowie..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+            <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0">
+              Wyślij
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Dolny pasek nawigacji (Mobile - 6 zakładek) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-[#EAE6DF] z-30 safe-bottom-nav">
+    <div class="grid grid-cols-6 h-16">
+      <button onclick="switchTab('dzien')" data-nav="dzien" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="sun" class="w-4 h-4"></i> Dzień
+      </button>
+      <button onclick="switchTab('mandala')" data-nav="mandala" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i> Mandala
+      </button>
+      <button onclick="switchTab('zywienie')" data-nav="zywienie" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="utensils" class="w-4 h-4"></i> Żywienie
+      </button>
+      <button onclick="switchTab('finanse')" data-nav="finanse" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="wallet" class="w-4 h-4"></i> Finanse
+      </button>
+      <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="sparkles" class="w-4 h-4"></i> Vision
+      </button>
+      <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors">
+        <i data-lucide="message-square-text" class="w-4 h-4"></i> Notatnik
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Własna notatka (Mandala) -->
+  <div id="note-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl border border-[#EAE5DD]">
+      <h3 class="text-lg font-bold text-ink mb-3">Dodaj własny cel lub notatkę</h3>
+      <textarea id="note-input" rows="3" placeholder="Np. Zapisać się na warsztaty szydełkowania..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3 text-sm text-ink mb-4"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeNoteModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-ink-muted hover:bg-cream">Anuluj</button>
+        <button onclick="saveCustomNote()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta text-white hover:bg-terracotta-dark">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Dodaj inspirację do Vision Board -->
+  <div id="vision-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl border border-[#EAE5DD]">
+      <h3 class="text-lg font-bold text-ink mb-4">Dodaj do Vision Board</h3>
+      <form onsubmit="saveVisionCard(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Link URL do obrazka (np. z Pinteresta)</label>
+          <input type="url" id="vb-img-url" placeholder="https://..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Lub wgraj własne zdjęcie z telefonu</label>
+          <input type="file" id="vb-img-file" accept="image/*" class="w-full text-xs text-ink-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sage-light file:text-sage-dark file:font-semibold">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Podpis / afirrmacja</label>
+          <input type="text" id="vb-caption" required placeholder="Np. Spokojne poranki z kawą..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Kategoria</label>
+          <select id="vb-category" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm">
+            <option value="Zdrowie">Zdrowie</option>
+            <option value="Dom">Dom</option>
+            <option value="Podróże">Podróże</option>
+            <option value="Spokój">Spokój</option>
+            <option value="Styl">Styl</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeVisionModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-ink-muted hover:bg-cream">Anuluj</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta text-white hover:bg-terracotta-dark">Dodaj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Dodaj zobowiązanie (Dług) -->
+  <!-- Modal: Edycja nawyku (jak w kalendarzu: tylko ten dzień / seria) -->
+  <div id="habit-edit-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl border border-[#EAE5DD]">
+      <h3 class="text-lg font-bold text-ink mb-1">Popraw nawyk</h3>
+      <p id="habit-edit-date-hint" class="text-xs text-ink-muted mb-3"></p>
+      <div class="space-y-3 mb-4">
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Treść nawyku</label>
+          <input type="text" id="habit-edit-text" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-1">Krótki opis / wskazówka (opcjonalnie)</label>
+          <input type="text" id="habit-edit-note" placeholder="Np. na bieżni w domu, bez wymówek..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+        </div>
+      </div>
+
+      <!-- Krok 2: wybór zakresu jak w kalendarzu -->
+      <div id="habit-scope-step" class="hidden bg-cream border border-[#EAE6DF] rounded-xl p-3.5 mb-4">
+        <div class="text-xs font-bold text-ink mb-2">Zapisać tę zmianę dla:</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="applyHabitEdit('single')" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-[#E2DCD3] text-ink hover:border-sage transition-colors">
+            Tylko ten dzień
+          </button>
+          <button type="button" onclick="applyHabitEdit('series')" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-sage text-white hover:bg-sage-dark transition-colors">
+            Ten i wszystkie kolejne dni
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeHabitEditModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-ink-muted hover:bg-cream">Anuluj</button>
+        <button type="button" id="habit-edit-save-btn" onclick="requestHabitSaveScope()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta text-white hover:bg-terracotta-dark">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast powiadomień -->
+  <div id="toast" class="fixed top-4 right-4 z-[60] hidden bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'moj_kompas_2027_v1';
+
+    const MONTHS_2027 = [
+      'Styczeń 2027', 'Luty 2027', 'Marzec 2027', 'Kwiecień 2027',
+      'Maj 2027', 'Czerwiec 2027', 'Lipiec 2027', 'Sierpień 2027',
+      'Wrzesień 2027', 'Październik 2027', 'Listopad 2027', 'Grudzień 2027'
+    ];
+
+    const DEFAULT_DAILY_HABITS = [
+      { id: 1, text: '10 000 kroków na bieżni', note: 'W domu, bez wymówek na pogodę' },
+      { id: 2, text: 'Joga / pilates na plecy i lędźwie', note: 'Rozciąganie na garba po pracy przy komputerze' },
+      { id: 3, text: 'Zero Monsterów', note: 'Całkowita rezygnacja z energetyków' },
+      { id: 4, text: 'Woda jako baza nawodnienia', note: 'Cola Zero tylko jako dodatek raz na jakiś czas' },
+      { id: 5, text: 'Masaż twarzy i żuchwy (bruksizm)', note: '5 minut wieczorem na rozluźnienie' },
+      { id: 6, text: '15 minut sprzątania wieczorem', note: 'Zamiast dwudniowego sprzątania w weekend' },
+      { id: 7, text: 'Czysty zlew i blaty przed snem', note: 'Lepszy start kolejnego poranka' },
+      { id: 8, text: 'Szydełkowanie / spacer z Molly', note: 'Reset bez wyrzutów sumienia' }
+    ];
+
+    const DEFAULT_PILLARS = [
+      {
+        id: 1, icon: '🌿', title: 'Zdrowie i energia na co dzień',
+        steps: [
+          '10 000 kroków (bieżnia / spacer z Molly)',
+          'Joga / pilates na plecy i lędźwie',
+          'Zero Monsterów',
+          'Woda jako baza nawodnienia',
+          'Gotowanie na 2–3 dni do pojemników',
+          'Masaż twarzy na bruksizm',
+          'Przerwy od biurka w pracy',
+          'Regeneracja i regularny sen'
+        ]
+      },
+      {
+        id: 2, icon: '✨', title: 'Dbanie o siebie i wygląd',
+        steps: [
+          'Domowe spa na dłonie i paznokcie',
+          'Świadoma pielęgnacja włosów',
+          'Codzienna pielęgnacja twarzy',
+          'Ubrania dobrze leżące teraz',
+          'Świadoma postawa',
+          'Zasada bez hejtu w lustrze',
+          'Małe poprawiacze humoru rano',
+          'Nagrody za konsekwencję'
+        ]
+      },
+      {
+        id: 3, icon: '💼', title: 'Praca, rozwój i pieniądze',
+        steps: [
+          'Plan spłaty długów',
+          'Miesięczny budżet',
+          'Pierwsza poduszka finansowa',
+          'Cięcie subskrypcji i impulsów',
+          'Rozmowa o podwyżce',
+          'Dodatkowe źródło dochodu',
+          'Sprzedaż nieużywanych rzeczy',
+          'Rozwój bez długów'
+        ]
+      },
+      {
+        id: 4, icon: '🏡', title: 'Dom i przestrzeń wokół',
+        steps: [
+          '15 minut dziennie',
+          'Odkładanie od razu na miejsce',
+          'Czysty zlew przed snem',
+          'Sprzątanie strefami',
+          'Regularne wietrzenie mieszkania',
+          'Mniej rzeczy = mniej bałaganu',
+          'Stała rutyna na pranie',
+          'Przytulne detale i rośliny'
+        ]
+      },
+      {
+        id: 5, icon: '🤍', title: 'Bliscy i relacje',
+        steps: [
+          'Spacery z Molly i Mieszkiem',
+          '1 spotkanie / kawa w miesiącu',
+          'Czas z partnerem bez ekranów',
+          'Stały kontakt z bliskimi',
+          'Wychodzenie w wygodnym stroju',
+          'Rozmowa o uczuciach',
+          'Akceptowanie zaproszeń',
+          'Wspólne małe rytuały'
+        ]
+      },
+      {
+        id: 6, icon: '🧶', title: 'Czas tylko dla siebie i pasje',
+        steps: [
+          'Uważne spacery z psem',
+          'Czas na szydełkowanie',
+          'Godzina dla siebie',
+          'Kończenie projektów',
+          'Offline od telefonu',
+          'Małe przyjemności w tygodniu',
+          'Hobby zamiast stresu',
+          'Odpoczynek bez poczucia winy'
+        ]
+      },
+      {
+        id: 7, icon: '🧠', title: 'Głowa i emocje',
+        steps: [
+          'Konkretna godzina końca pracy',
+          'Zatrzymywanie samokrytyki',
+          'Zapisywanie czego chcę',
+          'Docenianie małych kroków',
+          'Mówienie „nie” bez tłumaczeń',
+          'Przerwy na oddech',
+          'Koniec z „wszystko albo nic”',
+          'Przegląd postępów co miesiąc'
+        ]
+      },
+      {
+        id: 8, icon: '🚗', title: 'Wrażenia i wspomnienia',
+        steps: [
+          '1 wycieczka autem w miesiącu',
+          'Lista miejsc w okolicy',
+          'Spacery z psem w nowych miejscach',
+          'Wypad za miasto zamiast domu',
+          'Jednodniowe wyprawy bez kosztów',
+          'Odwiedzanie miejsc odkładanych na kiedyś',
+          'Robienie zdjęć z wyjazdów',
+          'Testowanie nowych tras'
+        ]
+      }
+    ];
+
+    const DEFAULT_VISION_CARDS = [
+      { id: 1, category: 'Zdrowie', caption: 'Codzienne spacery z Molly, lekkość w ciele i zdrowa energia.', img: 'https://placehold.co/400x300/EAF1EC/46614F?text=Zdrowie+i+Ruch' },
+      { id: 2, category: 'Dom', caption: 'Ciepłe, przytulne mieszkanie, rośliny i spokojne wieczory z szydełkiem.', img: 'https://placehold.co/400x360/F4E9EB/6F2D3A?text=Przytulny+Dom' },
+      { id: 3, category: 'Podróże', caption: 'Weekendowe wypady za miasto i nowe trasy (darmowe paliwo!).', img: 'https://placehold.co/400x280/FAF8F5/6E6860?text=Podróże+i+Wspomnienia' },
+      { id: 4, category: 'Spokój', caption: 'Mniej samokrytyki, czysty zlew przed snem i pełny spokój w głowie.', img: 'https://placehold.co/400x320/EAF1EC/2D2A26?text=Spokój+i+Balans' }
+    ];
+
+    function createInitialState() {
+      const checked = {};
+      const pillarNotes = {};
+      DEFAULT_PILLARS.forEach(p => {
+        checked[p.id] = Array(8).fill(false);
+        pillarNotes[p.id] = '';
+      });
+
+      const financeByMonth = {};
+      MONTHS_2027.forEach(m => {
+        financeByMonth[m] = {
+          income: { base: 0, bonus: 0, other: 0 },
+          fixed: [
+            { name: 'Czynsz', amount: 0 },
+            { name: 'Prąd', amount: 0 },
+            { name: 'Internet', amount: 0 },
+            { name: 'Telefon', amount: 0 },
+            { name: 'Karma dla psa', amount: 0 },
+            { name: 'Subskrypcje', amount: 0 }
+          ],
+          variable: []
+        };
+      });
+
+      return {
+        activeTab: 'dzien',
+        selectedDate: getTodayISO(),
+        dailyHabits: DEFAULT_DAILY_HABITS.map(h => ({ id: h.id, text: h.text, note: h.note || '', done: false })),
+        dayOverrides: {}, // { 'YYYY-MM-DD': { [habitId]: { text, note, done } } }
+        seriesHistory: [], // [{ effectiveFrom: 'YYYY-MM-DD', habits: [...] }]
+        dayWins: '',
+        dayExtraTasks: [],
+        gcalEmbedUrl: '',
+        journalMessages: [],
+        mandalaChecked: checked,
+        pillarNotes,
+        customNotes: [],
+        visionInterview: { q1: '', q2: '', q3: '' },
+        visionCards: DEFAULT_VISION_CARDS,
+        kcalTarget: 1850,
+        kcalEaten: 0,
+        activitySteps: 0,
+        workoutLogs: [],
+        importedMealPlan: '',
+        financeMonth: 'Styczeń 2027',
+        financeByMonth,
+        savingsGoals: [],
+        debts: [],
+        meals: [
+          {
+            block: 'Poniedziałek – Wtorek',
+            breakfast: 'Jajecznica ze szczypiorkiem i pieczywem',
+            secondBreakfast: 'Jogurt naturalny z bananem i miodem',
+            lunch: 'Kurczak curry z ryżem i warzywami (pojemniki)',
+            dinner: 'Kanapki z szynką, ogórkiem i pomidorem'
+          },
+          {
+            block: 'Środa – Czwartek',
+            breakfast: 'Owsianka na mleku z jabłkiem i cynamonem',
+            secondBreakfast: 'Serek wiejski z rzodkiewką',
+            lunch: 'Makaron z indykiem i sosem pomidorowym (pojemniki)',
+            dinner: 'Sałatka z tuńczykiem, jajkiem i kukurydzą'
+          }
+        ],
+        shopping: {
+          list1: [
+            { text: 'Pierś z kurczaka i indyka', done: false },
+            { text: 'Ryż, makaron, płatki owsiane', done: false },
+            { text: 'Jajka, mleko, jogurt naturalny', done: false }
+          ],
+          list2: [
+            { text: 'Warzywa na sałatkę i surówki', done: false },
+            { text: 'Twaróg, ser mozzarella', done: false }
+          ]
+        }
+      };
+    }
+
+    let state = loadState();
+    let currentPillarId = null;
+    let isEditingHabits = false;
+    let editingHabitId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createInitialState(), parsed);
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignoruj błędy limitu pamięci przeglądarki
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function formatPLN(val) {
+      const num = Number(val) || 0;
+      return `${num.toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} zł`;
+    }
+
+    function makeGcalLink(text) {
+      const q = encodeURIComponent(text || 'Zadanie — Mój kompas');
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q}`;
+    }
+
+    function setSelectedDate(isoDate) {
+      if (!isoDate) return;
+      state.selectedDate = isoDate;
+      saveState();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`tab-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+          active ? 'bg-terracotta-light text-terracotta-dark font-semibold' : 'text-ink-muted hover:bg-cream hover:text-ink'
+        }`;
+      });
+
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors ${
+          active ? 'text-terracotta font-semibold' : 'text-ink-muted'
+        }`;
+      });
+
+      if (tabName === 'dzien') renderMyDay();
+      if (tabName === 'mandala') renderMandalaGrid();
+      if (tabName === 'zywienie') renderNutrition();
+      if (tabName === 'finanse') renderFinance();
+      if (tabName === 'vision') renderVisionBoard();
+      if (tabName === 'notatnik') renderJournalChat();
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftISO(isoDate, deltaDays) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatISOForDisplay(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function getHabitsForDate(isoDate) {
+      // Migracja starszych stanów, jeśli nawyki były stringami
+      if (!Array.isArray(state.dailyHabits) || state.dailyHabits.length === 0) {
+        state.dailyHabits = DEFAULT_DAILY_HABITS.map(h => ({ id: h.id, text: h.text, note: h.note || '', done: false }));
+      }
+      state.dailyHabits = state.dailyHabits.map((h, i) =>
+        typeof h === 'string' ? { id: i + 1, text: h, note: '', done: false } : { note: '', ...h }
+      );
+
+      // Zapewnij, aby wszystkie 64 zadania z Mandali były dostępne jako opcjonalne wpisy z możliwością edycji
+      const existingByKey = new Map(state.dailyHabits.map(h => [h.mandalaKey || h.text, h]));
+      DEFAULT_PILLARS.forEach(p => {
+        p.steps.forEach((step, idx) => {
+          const key = `m-${p.id}-${idx}`;
+          if (!state.dailyHabits.some(h => h.mandalaKey === key || h.text === step)) {
+            const maxId = state.dailyHabits.reduce((m, h) => Math.max(m, h.id || 0), 0);
+            state.dailyHabits.push({
+              id: maxId + 1,
+              mandalaKey: key,
+              pillarTitle: `${p.icon} ${p.title}`,
+              text: step,
+              note: `Z Mandali: ${p.title}`,
+              done: false,
+              enabledInDay: false
+            });
+          } else {
+            const found = state.dailyHabits.find(h => h.mandalaKey === key || h.text === step);
+            if (found && !found.mandalaKey) {
+              found.mandalaKey = key;
+              found.pillarTitle = `${p.icon} ${p.title}`;
+              if (found.enabledInDay === undefined) found.enabledInDay = true;
+            }
+          }
+        });
+      });
+
+      // Wybór aktywnej wersji serii obowiązującej od <= isoDate
+      let baseHabits = state.dailyHabits;
+      if (Array.isArray(state.seriesHistory) && state.seriesHistory.length > 0) {
+        const applicable = state.seriesHistory
+          .filter(entry => entry.effectiveFrom <= isoDate)
+          .sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom));
+        if (applicable.length > 0) {
+          baseHabits = applicable[applicable.length - 1].habits;
+        }
+      }
+
+      const dayMap = (state.dayOverrides && state.dayOverrides[isoDate]) || {};
+      return baseHabits.map(h => {
+        const ov = dayMap[h.id];
+        const enabled = ov && ov.enabledInDay !== undefined ? ov.enabledInDay : (h.enabledInDay !== false);
+        if (!ov) return { ...h, enabledInDay: enabled, isOverridden: false };
+        return {
+          ...h,
+          text: ov.text !== undefined ? ov.text : h.text,
+          note: ov.note !== undefined ? ov.note : h.note,
+          done: ov.done !== undefined ? ov.done : h.done,
+          enabledInDay: enabled,
+          isOverridden: true
+        };
+      });
+    }
+
+    function updateDayProgress() {
+      const habits = Array.isArray(state.dailyHabits) ? state.dailyHabits : [];
+      const total = habits.length + state.dayExtraTasks.length;
+      const done = habits.filter(h => h.done).length + state.dayExtraTasks.filter(t => t.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('day-progress-text').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('day-progress-bar').style.width = `${pct}%`;
+    }
+
+    function resetDayTasks() {
+      if (Array.isArray(state.dailyHabits)) {
+        state.dailyHabits.forEach(h => { h.done = false; });
+      }
+      state.dayWins = '';
+      state.dayExtraTasks = [];
+      saveState();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+      showToast('Wyzerowano listę na nowy dzień.');
+    }
+
+    function saveGcalUrl() {
+      const url = document.getElementById('gcal-embed-url').value.trim();
+      state.gcalEmbedUrl = url;
+      saveState();
+      renderGcalEmbed();
+      showToast('Zapisano widok Kalendarza Google.');
+    }
+
+    function renderGcalEmbed() {
+      const box = document.getElementById('gcal-embed-container');
+      if (state.gcalEmbedUrl && state.gcalEmbedUrl.startsWith('http')) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<iframe src="${state.gcalEmbedUrl}" class="w-full h-80 border-0" loading="lazy"></iframe>`;
+      } else {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // ZAKŁADKA 1: MÓJ DZIEŃ
+    // =========================================================================
+    function renderMyDay() {
+      if (!state.selectedDate) state.selectedDate = getTodayISO();
+      const isoDate = state.selectedDate;
+      const dateInput = document.getElementById('selected-day-input');
+      if (dateInput) dateInput.value = isoDate;
+
+      const todayISO = getTodayISO();
+      const suffix = isoDate === todayISO ? ' (Dziś)' : '';
+      document.getElementById('today-date-label').textContent = `${formatISOForDisplay(isoDate)}${suffix}`;
+
+      const editBtn = document.getElementById('toggle-edit-habits-btn');
+      const addForm = document.getElementById('add-habit-form');
+      if (editBtn) editBtn.textContent = isEditingHabits ? 'Zapisz' : 'Edytuj listę';
+      if (addForm) addForm.classList.toggle('hidden', !isEditingHabits);
+
+      const habitsForDay = getHabitsForDate(isoDate);
+      renderMandalaHabitPicker(habitsForDay);
+      const activeHabits = habitsForDay.filter(h => h.enabledInDay !== false);
+      const list = document.getElementById('daily-habits-list');
+      list.innerHTML = '';
+
+      activeHabits.forEach((habit) => {
+        const idx = state.dailyHabits.findIndex(x => x.id === habit.id);
+        const isDone = !!habit.done;
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border transition-all ${
+          isDone && !isEditingHabits ? 'bg-sage-light/60 border-sage/30' : 'bg-cream/60 border-[#EAE6DF]'
+        }`;
+        if (isEditingHabits) {
+          row.innerHTML = `
+            <input type="text" value="${habit.text.replace(/"/g, '&quot;')}" oninput="updateHabitText(${idx}, this.value)" class="flex-1 bg-white border border-[#EAE6DF] rounded-lg px-3 py-1.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <button onclick="removeDailyHabit(${idx})" title="Usuń nawyk" class="shrink-0 p-2 rounded-lg text-ink-subtle hover:text-terracotta hover:bg-white transition-colors">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          `;
+        } else {
+          const badge = habit.isOverridden
+            ? `<span class="text-[10px] font-semibold bg-terracotta-light text-terracotta-dark px-1.5 py-0.5 rounded-md ml-1.5 shrink-0">Tylko ten dzień</span>`
+            : '';
+          const noteHtml = habit.note
+            ? `<div class="text-[11px] text-ink-muted mt-0.5">${habit.note}</div>`
+            : '';
+          row.innerHTML = `
+            <label class="flex items-start gap-3 flex-1 cursor-pointer select-none min-w-0">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDailyHabit(${habit.id})" class="w-5 h-5 mt-0.5 accent-sage rounded shrink-0 cursor-pointer">
+              <div class="min-w-0">
+                <div class="flex items-center flex-wrap">
+                  <span class="text-sm leading-snug ${isDone ? 'line-through text-ink-muted' : 'text-ink font-medium'}">${habit.text}</span>
+                  ${badge}
+                </div>
+                ${noteHtml}
+              </div>
+            </label>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openHabitEditModal(${habit.id})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-ink-muted hover:text-ink hover:bg-white border border-transparent hover:border-[#EAE6DF] transition-colors">
+                Popraw
+              </button>
+              <a href="${makeGcalLink(habit.text)}" target="_blank" rel="noopener" title="Dodaj do Kalendarza Google" class="p-2 rounded-lg text-ink-muted hover:text-sage-dark hover:bg-white border border-transparent hover:border-[#EAE6DF] transition-colors">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              </a>
+            </div>
+          `;
+        }
+        list.appendChild(row);
+      });
+
+      document.getElementById('daily-wins-input').value = state.dayWins || '';
+      renderExtraTasks();
+      updateDayProgress();
+
+      document.getElementById('gcal-embed-url').value = state.gcalEmbedUrl || '';
+      renderGcalEmbed();
+    }
+
+    function toggleMandalaPicker() {
+      const picker = document.getElementById('mandala-habit-picker');
+      if (!picker) return;
+      picker.classList.toggle('hidden');
+    }
+
+    function renderMandalaHabitPicker(habitsForDay) {
+      const container = document.getElementById('mandala-picker-list');
+      if (!container) return;
+      container.innerHTML = '';
+      const mandalaHabits = habitsForDay.filter(h => h.mandalaKey);
+      mandalaHabits.forEach(h => {
+        const item = document.createElement('label');
+        item.className = 'flex items-start gap-2 bg-white border border-[#EAE6DF] rounded-lg px-2.5 py-2 text-xs cursor-pointer hover:border-sage transition-colors';
+        item.innerHTML = `
+          <input type="checkbox" ${h.enabledInDay !== false ? 'checked' : ''} onchange="toggleMandalaHabitInDay(${h.id}, this.checked)" class="w-4 h-4 mt-0.5 accent-sage shrink-0">
+          <span class="leading-snug"><strong class="text-ink-muted">${h.pillarTitle || 'Mandala'}:</strong> <span class="text-ink">${h.text}</span></span>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function toggleMandalaHabitInDay(habitId, enabled) {
+      const isoDate = state.selectedDate || getTodayISO();
+      const base = state.dailyHabits.find(h => h.id === habitId);
+      if (base) base.enabledInDay = enabled;
+      if (Array.isArray(state.seriesHistory)) {
+        state.seriesHistory.forEach(entry => {
+          if (entry.effectiveFrom >= isoDate) {
+            const target = entry.habits.find(h => h.id === habitId);
+            if (target) target.enabledInDay = enabled;
+          }
+        });
+      }
+      if (!state.dayOverrides) state.dayOverrides = {};
+      if (!state.dayOverrides[isoDate]) state.dayOverrides[isoDate] = {};
+      const prev = state.dayOverrides[isoDate][habitId] || {};
+      state.dayOverrides[isoDate][habitId] = { ...prev, enabledInDay: enabled };
+      if (scope === 'single') {
+        if (!state.dayOverrides) state.dayOverrides = {};
+        if (!state.dayOverrides[isoDate]) state.dayOverrides[isoDate] = {};
+        const prev = state.dayOverrides[isoDate][editingHabitId] || {};
+        state.dayOverrides[isoDate][editingHabitId] = { ...prev, text, note };
+      } else {
+        const base = state.dailyHabits.find(h => h.id === editingHabitId);
+        if (base) {
+          base.text = text;
+          base.note = note;
+        }
+        if (!Array.isArray(state.seriesHistory)) state.seriesHistory = [];
+        const snapshot = state.dailyHabits.map(h => ({ ...h }));
+        const existingIdx = state.seriesHistory.findIndex(e => e.effectiveFrom === isoDate);
+        if (existingIdx >= 0) {
+          state.seriesHistory[existingIdx].habits = snapshot;
+        } else {
+          state.seriesHistory.push({ effectiveFrom: isoDate, habits: snapshot });
+        }
+        if (state.dayOverrides && state.dayOverrides[isoDate] && state.dayOverrides[isoDate][editingHabitId]) {
+          delete state.dayOverrides[isoDate][editingHabitId];
+        }
+      }
+
+      saveState();
+      closeHabitEditModal();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+      showToast(scope === 'single' ? 'Zapisano zmianę tylko na ten dzień.' : 'Zapisano zmianę dla tego i kolejnych dni.');
+    }
+
+    function openHabitEditModal(habitId) {
+      const isoDate = state.selectedDate || getTodayISO();
+      const habits = getHabitsForDate(isoDate);
+      const habit = habits.find(h => h.id === habitId);
+      if (!habit) return;
+      editingHabitId = habitId;
+      document.getElementById('habit-edit-text').value = habit.text || '';
+      document.getElementById('habit-edit-note').value = habit.note || '';
+      document.getElementById('habit-edit-date-hint').textContent = `Wybrany dzień: ${formatISOForDisplay(isoDate)}`;
+      document.getElementById('habit-scope-step').classList.add('hidden');
+      document.getElementById('habit-edit-modal').classList.remove('hidden');
+    }
+
+    function closeHabitEditModal() {
+      editingHabitId = null;
+      document.getElementById('habit-edit-modal').classList.add('hidden');
+      document.getElementById('habit-scope-step').classList.add('hidden');
+    }
+
+    function requestHabitSaveScope() {
+      const text = (document.getElementById('habit-edit-text').value || '').trim();
+      if (!text) {
+        showToast('Treść nawyku nie może być pusta.');
+        return;
+      }
+      document.getElementById('habit-scope-step').classList.remove('hidden');
+    }
+
+    function applyHabitEdit(scope) {
+      if (editingHabitId == null) return;
+      const isoDate = state.selectedDate || getTodayISO();
+      const text = (document.getElementById('habit-edit-text').value || '').trim();
+      const note = (document.getElementById('habit-edit-note').value || '').trim();
+      if (!text) return;
+
+      if (scope === 'single') {
+        if (!state.dayOverrides) state.dayOverrides = {};
+        if (!state.dayOverrides[isoDate]) state.dayOverrides[isoDate] = {};
+        const prev = state.dayOverrides[isoDate][editingHabitId] || {};
+        state.dayOverrides[isoDate][editingHabitId] = { ...prev, text, note };
+      } else {
+        const base = state.dailyHabits.find(h => h.id === editingHabitId);
+        if (base) {
+          base.text = text;
+          base.note = note;
+        }
+        if (!Array.isArray(state.seriesHistory)) state.seriesHistory = [];
+        const snapshot = state.dailyHabits.map(h => ({ ...h }));
+        const existingIdx = state.seriesHistory.findIndex(e => e.effectiveFrom === isoDate);
+        if (existingIdx >= 0) {
+          state.seriesHistory[existingIdx].habits = snapshot;
+        } else {
+          state.seriesHistory.push({ effectiveFrom: isoDate, habits: snapshot });
+        }
+        if (state.dayOverrides && state.dayOverrides[isoDate] && state.dayOverrides[isoDate][editingHabitId]) {
+          delete state.dayOverrides[isoDate][editingHabitId];
+        }
+      }
+
+      saveState();
+      closeHabitEditModal();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+      showToast(scope === 'single' ? 'Zapisano zmianę tylko na ten dzień.' : 'Zapisano zmianę dla tego i kolejnych dni.');
+    }
+
+    function shiftSelectedDate(deltaDays) {
+      const base = state.selectedDate || getTodayISO();
+      setSelectedDate(shiftISO(base, deltaDays));
+    }
+
+    function jumpToToday() {
+      setSelectedDate(getTodayISO());
+    }
+
+    function updateHabitText(idx, val) {
+      if (state.dailyHabits[idx]) {
+        state.dailyHabits[idx].text = val;
+        saveState();
+      }
+    }
+
+    function removeDailyHabit(idx) {
+      if (state.dailyHabits[idx]) {
+        state.dailyHabits.splice(idx, 1);
+        saveState();
+        renderMyDay();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function addDailyHabit(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-habit-input');
+      const text = (input.value || '').trim();
+      if (!text) return;
+      const maxId = state.dailyHabits.reduce((m, h) => Math.max(m, h.id || 0), 0);
+      state.dailyHabits.push({ id: maxId + 1, text, note: '', done: false, enabledInDay: true });
+      input.value = '';
+      saveState();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleDailyHabit(habitId) {
+      const isoDate = state.selectedDate || getTodayISO();
+      const habits = getHabitsForDate(isoDate);
+      const habit = habits.find(h => h.id === habitId);
+      if (!habit) return;
+      const nextDone = !habit.done;
+
+      if (!state.dayOverrides) state.dayOverrides = {};
+      if (!state.dayOverrides[isoDate]) state.dayOverrides[isoDate] = {};
+      const prev = state.dayOverrides[isoDate][habitId] || {};
+      state.dayOverrides[isoDate][habitId] = { ...prev, done: nextDone };
+
+      const base = state.dailyHabits.find(h => h.id === habitId);
+      if (base && isoDate === getTodayISO()) base.done = nextDone;
+
+      saveState();
+      renderMyDay();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function saveDailyWins(val) {
+      state.dayWins = val;
+      saveState();
+    }
+
+    function addExtraDayTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('extra-task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.dayExtraTasks.unshift({ id: Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderExtraTasks();
+      updateDayProgress();
+    }
+
+    function toggleExtraTask(id) {
+      const task = state.dayExtraTasks.find(t => t.id === id);
+      if (task) task.done = !task.done;
+      saveState();
+      renderExtraTasks();
+      updateDayProgress();
+    }
+
+    function removeExtraTask(id) {
+      state.dayExtraTasks = state.dayExtraTasks.filter(t => t.id !== id);
+      saveState();
+      renderExtraTasks();
+      updateDayProgress();
+    }
+
+    function renderExtraTasks() {
+      const list = document.getElementById('extra-tasks-list');
+      if (!list) return;
+      list.innerHTML = '';
+      if (!state.dayExtraTasks || state.dayExtraTasks.length === 0) {
+        list.innerHTML = '<div class="text-xs text-ink-subtle">Brak dodatkowych zadań na ten dzień.</div>';
+        return;
+      }
+      state.dayExtraTasks.forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-cream/70 border border-[#EAE6DF] rounded-xl px-3 py-2';
+        row.innerHTML = `
+          <label class="flex items-center gap-2.5 flex-1 cursor-pointer select-none min-w-0">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleExtraTask(${t.id})" class="w-4 h-4 accent-terracotta shrink-0">
+            <span class="text-sm truncate ${t.done ? 'line-through text-ink-muted' : 'text-ink'}">${t.text}</span>
+          </label>
+          <button type="button" onclick="removeExtraTask(${t.id})" class="text-ink-subtle hover:text-terracotta px-1.5 text-sm">✕</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderMandalaGrid() {
+      const grid = document.getElementById('mandala-3x3');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const metrics = computeMandalaAnalytics();
+      let sumPct = 0;
+      const order = [1, 2, 3, 4, 0, 5, 6, 7, 8];
+
+      order.forEach(pos => {
+        if (pos === 0) {
+          const center = document.createElement('div');
+          center.className = 'aspect-square rounded-2xl bg-terracotta text-white p-2.5 sm:p-4 flex flex-col items-center justify-center text-center shadow-sm';
+          center.innerHTML = `
+            <span class="text-[10px] uppercase tracking-wider opacity-80 mb-1">Cel 2027</span>
+            <div class="font-bold text-xs sm:text-sm leading-tight">Pokochać siebie i swoje życie</div>
+          `;
+          grid.appendChild(center);
+          return;
+        }
+
+        const pillar = DEFAULT_PILLARS[pos - 1];
+        const info = metrics[pillar.id] || { pct: 0, summary: '' };
+        sumPct += info.pct;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => openPillarDetail(pillar.id);
+        card.className = 'aspect-square rounded-2xl bg-white hover:bg-cream border border-[#EAE6DF] p-2.5 sm:p-4 flex flex-col items-center justify-between text-center shadow-sm transition-all';
+        card.innerHTML = `
+          <div class="text-lg sm:text-2xl">${pillar.icon}</div>
+          <div class="font-bold text-[10px] sm:text-xs text-ink leading-tight line-clamp-2">${pillar.title}</div>
+          <div class="w-full">
+            <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden border border-[#EAE6DF]">
+              <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${info.pct}%"></div>
+            </div>
+            <div class="text-[10px] font-semibold text-sage-dark mt-1">${info.pct}%</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const avgPct = Math.round(sumPct / DEFAULT_PILLARS.length);
+      const counter = document.getElementById('mandala-total-counter');
+      if (counter) counter.textContent = `Średnia: ${avgPct}%`;
+      renderCustomNotes();
+    }
+
+    function computeMandalaAnalytics() {
+      const habits = Array.isArray(state.dailyHabits) ? state.dailyHabits : [];
+      const activeHabits = habits.filter(h => h.enabledInDay !== false);
+      const doneHabitsRatio = activeHabits.length > 0
+        ? activeHabits.filter(h => h.done).length / activeHabits.length
+        : 0;
+
+      const overridesCount = Object.values(state.dayOverrides || {}).reduce((acc, dayMap) => {
+        return acc + Object.values(dayMap || {}).filter(v => v && v.done).length;
+      }, 0);
+      const habitConsistencyPct = Math.min(100, Math.round((doneHabitsRatio * 60) + Math.min(40, overridesCount * 4)));
+
+      const stepsRatio = Math.min(1, (Number(state.activitySteps) || 0) / 10000);
+      const workoutMins = (state.workoutLogs || []).reduce((s, w) => s + (Number(w.minutes) || 0), 0);
+      const activityPct = Math.min(100, Math.round(stepsRatio * 65 + Math.min(35, workoutMins / 3)));
+
+      const finData = getCurrentMonthData();
+      const hasIncome = ((finData.income?.base || 0) + (finData.income?.bonus || 0) + (finData.income?.other || 0)) > 0;
+      const hasExpenses = (finData.variable || []).length > 0 || (finData.fixed || []).some(f => (f.amount || 0) > 0);
+      const totalDebt = (state.debts || []).reduce((s, d) => s + (Number(d.total) || 0), 0);
+      const paidDebt = (state.debts || []).reduce((s, d) => s + (Number(d.paid) || 0), 0);
+      const debtPct = totalDebt > 0 ? Math.min(100, Math.round((paidDebt / totalDebt) * 100)) : 0;
+      const financePct = Math.min(100, (hasIncome ? 35 : 0) + (hasExpenses ? 30 : 0) + Math.round(debtPct * 0.35));
+
+      const extraDoneRatio = (state.dayExtraTasks || []).length > 0
+        ? (state.dayExtraTasks || []).filter(t => t.done).length / state.dayExtraTasks.length
+        : 0;
+      const journalCount = (state.journalMessages || []).length;
+      const journalPct = Math.min(100, Math.round(extraDoneRatio * 40 + Math.min(60, journalCount * 10)));
+
+      // Liczymy karty dodane przez użytkowniczkę (nie wliczamy domyślnych startowych przykładów)
+      const defaultIds = new Set(DEFAULT_VISION_CARDS.map(c => c.id));
+      const userVisionCards = (state.visionCards || []).filter(c => !defaultIds.has(c.id));
+      const visionPct = Math.min(100, Math.round((userVisionCards.length / 6) * 100));
+
+      return {
+        1: { pct: activityPct, summary: `Kroki: ${Number(state.activitySteps) || 0}/10 000, treningi: ${workoutMins} min.` },
+        2: { pct: habitConsistencyPct, summary: `Wykonanie codziennych nawyków i historii dni: ${habitConsistencyPct}%.` },
+        3: { pct: financePct, summary: `Budżet uzupełniony, spłata długów: ${debtPct}%.` },
+        4: { pct: Math.min(100, Math.round(doneHabitsRatio * 75 + extraDoneRatio * 25)), summary: `Rutyna dnia i dodatkowe zadania: ${Math.round(doneHabitsRatio * 100)}%.` },
+        5: { pct: Math.min(100, Math.round(journalPct * 0.6 + doneHabitsRatio * 40)), summary: `Aktywność w notatniku i codzienny rytm.` },
+        6: { pct: Math.min(100, Math.round((workoutMins > 0 ? 40 : 0) + journalPct * 0.6)), summary: `Czas dla siebie, wpisy w notatniku: ${journalCount}.` },
+        7: { pct: journalPct, summary: `Refleksje w czacie-notatniku (${journalCount}) oraz domknięte zadania.` },
+        8: { pct: visionPct, summary: `Twoje karty w Vision Board: ${userVisionCards.length}.` }
+      };
+    }
+
+    function openPillarDetail(pillarId) {
+      const pillar = DEFAULT_PILLARS.find(p => p.id === pillarId);
+      if (!pillar) return;
+      currentPillarId = pillarId;
+
+      document.getElementById('mandala-grid-view').classList.add('hidden');
+      document.getElementById('mandala-detail-view').classList.remove('hidden');
+
+      document.getElementById('detail-icon').textContent = pillar.icon;
+      document.getElementById('detail-badge').textContent = `Filar ${pillar.id} z 8`;
+      document.getElementById('detail-title').textContent = pillar.title;
+      document.getElementById('pillar-note-input').value = (state.pillarNotes && state.pillarNotes[pillar.id]) || '';
+
+      renderPillarSteps(pillar);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePillarDetail() {
+      currentPillarId = null;
+      document.getElementById('mandala-detail-view').classList.add('hidden');
+      document.getElementById('mandala-grid-view').classList.remove('hidden');
+      renderMandalaGrid();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function savePillarNote(val) {
+      if (!currentPillarId) return;
+      if (!state.pillarNotes) state.pillarNotes = {};
+      state.pillarNotes[currentPillarId] = val;
+      saveState();
+    }
+
+    function renderPillarSteps(p) {
+      const list = document.getElementById('detail-steps-list');
+      list.innerHTML = '';
+      const analytics = computeMandalaAnalytics()[p.id] || { pct: 0, summary: '' };
+      document.getElementById('detail-progress-text').textContent = `${analytics.pct}%`;
+      document.getElementById('detail-progress-bar').style.width = `${analytics.pct}%`;
+      const summaryEl = document.getElementById('detail-analysis-summary');
+      if (summaryEl) summaryEl.textContent = `Analiza realizacji na podstawie całej aplikacji: ${analytics.summary}`;
+
+      p.steps.forEach((step) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 p-3 rounded-xl border bg-cream/60 border-[#EAE5DD]';
+        row.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-sage shrink-0"></span>
+          <span class="text-sm leading-snug text-ink font-medium">${step}</span>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function toggleStep(pillarId, stepIdx) {
+      if (!state.mandalaChecked[pillarId]) state.mandalaChecked[pillarId] = Array(8).fill(false);
+      state.mandalaChecked[pillarId][stepIdx] = !state.mandalaChecked[pillarId][stepIdx];
+      saveState();
+      renderPillarSteps(DEFAULT_PILLARS.find(x => x.id === pillarId));
+    }
+
+    function openNoteModal() { document.getElementById('note-input').value = ''; document.getElementById('note-modal').classList.remove('hidden'); }
+    function closeNoteModal() { document.getElementById('note-modal').classList.add('hidden'); }
+    function saveCustomNote() {
+      const val = document.getElementById('note-input').value.trim();
+      if (!val) return;
+      state.customNotes.unshift({ id: Date.now(), text: val });
+      saveState(); closeNoteModal(); renderCustomNotes(); showToast('Dodano notatkę.');
+    }
+    function deleteCustomNote(id) { state.customNotes = state.customNotes.filter(n => n.id !== id); saveState(); renderCustomNotes(); }
+    function renderCustomNotes() {
+      const container = document.getElementById('custom-notes-container');
+      const list = document.getElementById('custom-notes-list');
+      if (!state.customNotes || state.customNotes.length === 0) { container.classList.add('hidden'); return; }
+      container.classList.remove('hidden'); list.innerHTML = '';
+      state.customNotes.forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'flex items-start justify-between gap-3 bg-cream rounded-xl px-3.5 py-2.5 text-sm text-ink';
+        div.innerHTML = `<span>${n.text}</span><button onclick="deleteCustomNote(${n.id})" class="text-ink-subtle hover:text-terracotta shrink-0">✕</button>`;
+        list.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // ZAKŁADKA 3: VISION BOARD
+    // =========================================================================
+    function openVisionModal() {
+      document.getElementById('vb-img-url').value = '';
+      document.getElementById('vb-img-file').value = '';
+      document.getElementById('vb-caption').value = '';
+      document.getElementById('vision-modal').classList.remove('hidden');
+    }
+
+    function closeVisionModal() {
+      document.getElementById('vision-modal').classList.add('hidden');
+    }
+
+    function saveVisionInterview() {
+      state.visionInterview = {
+        q1: document.getElementById('vb-q1').value || '',
+        q2: document.getElementById('vb-q2').value || '',
+        q3: document.getElementById('vb-q3').value || ''
+      };
+      saveState();
+    }
+
+    function saveVisionCard(e) {
+      e.preventDefault();
+      const url = (document.getElementById('vb-img-url').value || '').trim();
+      const fileInput = document.getElementById('vb-img-file');
+      const caption = (document.getElementById('vb-caption').value || '').trim();
+      const category = document.getElementById('vb-category').value || 'Spokój';
+      if (!caption) return;
+
+      const addCard = (imgSrc) => {
+        if (!Array.isArray(state.visionCards)) state.visionCards = [];
+        state.visionCards.unshift({
+          id: Date.now(),
+          category,
+          caption,
+          img: imgSrc || `https://placehold.co/400x320/EAF1EC/2D2A26?text=${encodeURIComponent(category)}`
+        });
+        saveState();
+        closeVisionModal();
+        renderVisionBoard();
+        renderMandalaGrid();
+        showToast('Dodano inspirację do Vision Board.');
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => addCard(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        addCard(url);
+      }
+    }
+
+    function deleteVisionCard(id) {
+      state.visionCards = (state.visionCards || []).filter(c => c.id !== id);
+      saveState();
+      renderVisionBoard();
+      renderMandalaGrid();
+    }
+
+    function renderVisionBoard() {
+      const iv = state.visionInterview || {};
+      const q1 = document.getElementById('vb-q1');
+      const q2 = document.getElementById('vb-q2');
+      const q3 = document.getElementById('vb-q3');
+      if (q1) q1.value = iv.q1 || '';
+      if (q2) q2.value = iv.q2 || '';
+      if (q3) q3.value = iv.q3 || '';
+
+      const grid = document.getElementById('vision-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      (state.visionCards || []).forEach(card => {
+        const el = document.createElement('div');
+        el.className = 'break-inside-avoid bg-white rounded-2xl border border-[#EAE6DF] overflow-hidden shadow-sm group relative';
+        el.innerHTML = `
+          <img src="${card.img}" alt="${card.caption}" onerror="this.src='https://placehold.co/400x300/EAF1EC/46614F?text=Inspiracja'" class="w-full h-auto object-cover block">
+          <div class="p-3">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-sage-light text-sage-dark px-2 py-0.5 rounded-full">${card.category || 'Spokój'}</span>
+              <button type="button" onclick="deleteVisionCard(${card.id})" class="text-xs text-ink-subtle hover:text-terracotta">✕</button>
+            </div>
+            <p class="text-xs text-ink leading-snug">${card.caption}</p>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    // =========================================================================
+    // ZAKŁADKA 4: ŻYWIENIE I AKTYWNOŚĆ
+    // =========================================================================
+    function updateTodaySteps(val) {
+      state.activitySteps = Math.max(0, Number(val) || 0);
+      saveState();
+      const badge = document.getElementById('activity-steps-badge');
+      if (badge) badge.textContent = `${state.activitySteps} kroków`;
+    }
+
+    function addWorkoutLog(e) {
+      e.preventDefault();
+      const typeEl = document.getElementById('act-type-input');
+      const minEl = document.getElementById('act-min-input');
+      const type = (typeEl.value || '').trim();
+      const minutes = Number(minEl.value) || 0;
+      if (!type || minutes <= 0) return;
+      if (!Array.isArray(state.workoutLogs)) state.workoutLogs = [];
+      state.workoutLogs.unshift({ id: Date.now(), type, minutes, date: state.selectedDate || getTodayISO() });
+      typeEl.value = '';
+      minEl.value = '';
+      saveState();
+      renderActivityLog();
+    }
+
+    function deleteWorkoutLog(id) {
+      state.workoutLogs = (state.workoutLogs || []).filter(w => w.id !== id);
+      saveState();
+      renderActivityLog();
+    }
+
+    function renderActivityLog() {
+      const steps = Number(state.activitySteps) || 0;
+      const inp = document.getElementById('act-steps-input');
+      const badge = document.getElementById('activity-steps-badge');
+      if (inp) inp.value = steps || '';
+      if (badge) badge.textContent = `${steps} kroków`;
+
+      const list = document.getElementById('workout-logs-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const logs = state.workoutLogs || [];
+      if (logs.length === 0) {
+        list.innerHTML = '<div class="text-xs text-ink-subtle">Brak zapisanych treningów.</div>';
+        return;
+      }
+      logs.forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-cream/70 border border-[#EAE6DF] rounded-xl px-3 py-2 text-xs';
+        row.innerHTML = `
+          <span class="text-ink font-medium">${w.type} · <strong class="text-sage-dark">${w.minutes} min</strong> <span class="text-ink-subtle">(${w.date || ''})</span></span>
+          <button type="button" onclick="deleteWorkoutLog(${w.id})" class="text-ink-subtle hover:text-terracotta">✕</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function updateMeal(idx, field, val) {
+      if (state.meals && state.meals[idx]) {
+        state.meals[idx][field] = val;
+        saveState();
+      }
+    }
+
+    function saveImportedMealPlan() {
+      const ta = document.getElementById('monthly-plan-import');
+      state.importedMealPlan = (ta.value || '').trim();
+      saveState();
+      renderNutrition();
+      showToast('Zapisano plan żywieniowy na miesiąc.');
+    }
+
+    function addShoppingItem(e, listKey) {
+      e.preventDefault();
+      const inp = document.getElementById(`shop-input-${listKey}`);
+      const text = (inp.value || '').trim();
+      if (!text) return;
+      if (!state.shopping) state.shopping = { list1: [], list2: [] };
+      state.shopping[listKey].push({ text, done: false });
+      inp.value = '';
+      saveState();
+      renderShoppingLists();
+    }
+
+    function toggleShoppingItem(listKey, idx) {
+      if (state.shopping && state.shopping[listKey] && state.shopping[listKey][idx]) {
+        state.shopping[listKey][idx].done = !state.shopping[listKey][idx].done;
+        saveState();
+        renderShoppingLists();
+      }
+    }
+
+    function deleteShoppingItem(listKey, idx) {
+      if (state.shopping && state.shopping[listKey]) {
+        state.shopping[listKey].splice(idx, 1);
+        saveState();
+        renderShoppingLists();
+      }
+    }
+
+    function renderShoppingLists() {
+      ['list1', 'list2'].forEach(key => {
+        const el = document.getElementById(`shop-${key}`);
+        if (!el) return;
+        el.innerHTML = '';
+        const items = (state.shopping && state.shopping[key]) || [];
+        items.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 bg-cream/70 border border-[#EAE6DF] rounded-xl px-3 py-1.5 text-xs';
+          row.innerHTML = `
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleShoppingItem('${key}', ${idx})" class="accent-sage">
+              <span class="truncate ${item.done ? 'line-through text-ink-muted' : 'text-ink'}">${item.text}</span>
+            </label>
+            <button type="button" onclick="deleteShoppingItem('${key}', ${idx})" class="text-ink-subtle hover:text-terracotta">✕</button>
+          `;
+          el.appendChild(row);
+        });
+      });
+    }
+
+    function renderNutrition() {
+      renderActivityLog();
+
+      const blocks = document.getElementById('meal-blocks-container');
+      if (blocks) {
+        blocks.innerHTML = '';
+        (state.meals || []).forEach((m, idx) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm space-y-2.5';
+          card.innerHTML = `
+            <div class="font-bold text-sm text-ink">${m.block}</div>
+            <div>
+              <label class="block text-[11px] text-ink-muted mb-0.5">Śniadanie</label>
+              <input type="text" value="${(m.breakfast || '').replace(/"/g, '&quot;')}" oninput="updateMeal(${idx}, 'breakfast', this.value)" class="w-full bg-cream border border-[#E2DCD3] rounded-lg px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] text-ink-muted mb-0.5">II śniadanie</label>
+              <input type="text" value="${(m.secondBreakfast || '').replace(/"/g, '&quot;')}" oninput="updateMeal(${idx}, 'secondBreakfast', this.value)" class="w-full bg-cream border border-[#E2DCD3] rounded-lg px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] text-ink-muted mb-0.5">Obiad (pojemniki)</label>
+              <input type="text" value="${(m.lunch || '').replace(/"/g, '&quot;')}" oninput="updateMeal(${idx}, 'lunch', this.value)" class="w-full bg-cream border border-[#E2DCD3] rounded-lg px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] text-ink-muted mb-0.5">Kolacja</label>
+              <input type="text" value="${(m.dinner || '').replace(/"/g, '&quot;')}" oninput="updateMeal(${idx}, 'dinner', this.value)" class="w-full bg-cream border border-[#E2DCD3] rounded-lg px-3 py-1.5 text-xs">
+            </div>
+          `;
+          blocks.appendChild(card);
+        });
+      }
+
+      const ta = document.getElementById('monthly-plan-import');
+      const box = document.getElementById('saved-imported-plan-box');
+      if (ta) ta.value = state.importedMealPlan || '';
+      if (box) {
+        if (state.importedMealPlan) {
+          box.classList.remove('hidden');
+          box.textContent = state.importedMealPlan;
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+      renderShoppingLists();
+    }
+
+    // =========================================================================
+    // ZAKŁADKA 5: FINANSE
+    // =========================================================================
+    function getCurrentMonthData() {
+      const month = state.financeMonth || 'Styczeń 2027';
+      if (!state.financeByMonth) state.financeByMonth = {};
+      if (!state.financeByMonth[month]) {
+        state.financeByMonth[month] = {
+          income: { base: 0, bonus: 0, other: 0 },
+          fixed: [],
+          variable: []
+        };
+      }
+      return state.financeByMonth[month];
+    }
+
+    function changeFinanceMonth(month) {
+      state.financeMonth = month;
+      saveState();
+      renderFinance();
+    }
+
+    function resetFinanceMonth() {
+      const month = state.financeMonth || 'Styczeń 2027';
+      if (!state.financeByMonth) state.financeByMonth = {};
+      state.financeByMonth[month] = {
+        income: { base: 0, bonus: 0, other: 0 },
+        fixed: [],
+        variable: []
+      };
+      state.savingsGoals = [];
+      state.debts = [];
+      saveState();
+      renderFinance();
+      showToast(`Wyzerowano finanse dla: ${month}.`);
+    }
+
+    function updateIncome() {
+      const data = getCurrentMonthData();
+      data.income = {
+        base: Number(document.getElementById('inc-base').value) || 0,
+        bonus: Number(document.getElementById('inc-bonus').value) || 0,
+        other: Number(document.getElementById('inc-other').value) || 0
+      };
+      saveState();
+      renderFinanceKPIs();
+    }
+
+    function addFixedExpense() {
+      const data = getCurrentMonthData();
+      data.fixed.push({ name: 'Nowy rachunek', amount: 0 });
+      saveState();
+      renderFixedExpenses();
+      renderFinanceKPIs();
+    }
+
+    function updateFixedExpense(idx, field, val) {
+      const data = getCurrentMonthData();
+      if (!data.fixed[idx]) return;
+      data.fixed[idx][field] = field === 'amount' ? (Number(val) || 0) : val;
+      saveState();
+      renderFinanceKPIs();
+    }
+
+    function removeFixedExpense(idx) {
+      const data = getCurrentMonthData();
+      data.fixed.splice(idx, 1);
+      saveState();
+      renderFixedExpenses();
+      renderFinanceKPIs();
+    }
+
+    function renderFixedExpenses() {
+      const data = getCurrentMonthData();
+      const list = document.getElementById('fixed-expenses-list');
+      if (!list) return;
+      list.innerHTML = '';
+      (data.fixed || []).forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <input type="text" value="${(item.name || '').replace(/"/g, '&quot;')}" oninput="updateFixedExpense(${idx}, 'name', this.value)" class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-1.5 text-sm text-ink">
+          <input type="number" value="${item.amount || 0}" oninput="updateFixedExpense(${idx}, 'amount', this.value)" class="w-28 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-1.5 text-right text-sm font-semibold text-ink">
+          <button type="button" onclick="removeFixedExpense(${idx})" class="text-ink-subtle hover:text-terracotta px-1.5">✕</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function addVariableExpense(e) {
+      e.preventDefault();
+      const name = (document.getElementById('var-name').value || '').trim();
+      const category = document.getElementById('var-cat').value || 'Inne';
+      const amount = Number(document.getElementById('var-amount').value) || 0;
+      if (!name || amount <= 0) return;
+
+      const data = getCurrentMonthData();
+      data.variable.unshift({ id: Date.now(), name, category, amount });
+      document.getElementById('var-name').value = '';
+      document.getElementById('var-amount').value = '';
+      saveState();
+      renderVariableExpenses();
+      renderFinanceKPIs();
+    }
+
+    function removeVariableExpense(id) {
+      const data = getCurrentMonthData();
+      data.variable = (data.variable || []).filter(v => v.id !== id);
+      saveState();
+      renderVariableExpenses();
+      renderFinanceKPIs();
+    }
+
+    function renderVariableExpenses() {
+      const data = getCurrentMonthData();
+      const list = document.getElementById('variable-expenses-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const items = data.variable || [];
+      if (items.length === 0) {
+        list.innerHTML = '<div class="text-xs text-ink-subtle">Brak wydatków zmiennych w tym miesiącu.</div>';
+        return;
+      }
+      items.forEach(v => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-cream/70 border border-[#EAE6DF] rounded-xl px-3.5 py-2 text-sm';
+        row.innerHTML = `
+          <div>
+            <span class="font-medium text-ink">${v.name}</span>
+            <span class="text-xs text-ink-muted ml-2">${v.category}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-semibold text-terracotta">${formatPLN(v.amount)}</span>
+            <button type="button" onclick="removeVariableExpense(${v.id})" class="text-ink-subtle hover:text-terracotta">✕</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function openDebtModal() {
+      const name = prompt('Nazwa zobowiązania (np. Karta / Pożyczka):');
+      if (!name) return;
+      const total = Number(prompt('Kwota całkowita (zł):', '0')) || 0;
+      const paid = Number(prompt('Już spłacono (zł):', '0')) || 0;
+      const monthly = Number(prompt('Rata miesięczna (zł):', '0')) || 0;
+      if (!Array.isArray(state.debts)) state.debts = [];
+      state.debts.push({ id: Date.now(), name: name.trim(), total, paid, monthly });
+      saveState();
+      renderDebts();
+      renderFinanceKPIs();
+    }
+
+    function payDebtInstallment(id) {
+      const d = (state.debts || []).find(x => x.id === id);
+      if (!d) return;
+      d.paid = Math.min(d.total || 0, (Number(d.paid) || 0) + (Number(d.monthly) || 0));
+      saveState();
+      renderDebts();
+      renderFinanceKPIs();
+      showToast('Zaksięgowano ratę długu.');
+    }
+
+    function removeDebt(id) {
+      state.debts = (state.debts || []).filter(d => d.id !== id);
+      saveState();
+      renderDebts();
+      renderFinanceKPIs();
+    }
+
+    function renderDebts() {
+      const list = document.getElementById('debts-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const debts = state.debts || [];
+      if (debts.length === 0) {
+        list.innerHTML = '<div class="text-xs text-ink-subtle">Brak dodanych zobowiązań.</div>';
+        return;
+      }
+      debts.forEach(d => {
+        const total = Number(d.total) || 0;
+        const paid = Number(d.paid) || 0;
+        const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
+        const card = document.createElement('div');
+        card.className = 'bg-cream/70 border border-[#EAE6DF] rounded-xl p-3.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="font-bold text-sm text-ink">${d.name}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="payDebtInstallment(${d.id})" class="text-xs font-semibold bg-sage-light text-sage-dark px-2.5 py-1 rounded-lg">+ Rata (${formatPLN(d.monthly)})</button>
+              <button type="button" onclick="removeDebt(${d.id})" class="text-ink-subtle hover:text-terracotta text-xs">✕</button>
+            </div>
+          </div>
+          <div class="text-xs text-ink-muted mb-2">Spłacono ${formatPLN(paid)} z ${formatPLN(total)} (${pct}%)</div>
+          <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#EAE6DF]">
+            <div class="h-full bg-sage rounded-full" style="width:${pct}%"></div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function renderFinanceKPIs() {
+      const data = getCurrentMonthData();
+      const inc = data.income || { base: 0, bonus: 0, other: 0 };
+      const totalIncome = (Number(inc.base) || 0) + (Number(inc.bonus) || 0) + (Number(inc.other) || 0);
+      const fixedSum = (data.fixed || []).reduce((s, f) => s + (Number(f.amount) || 0), 0);
+      const varSum = (data.variable || []).reduce((s, v) => s + (Number(v.amount) || 0), 0);
+      const debtMonthly = (state.debts || []).reduce((s, d) => s + (Number(d.monthly) || 0), 0);
+      const savingsMonthly = (state.savingsGoals || []).reduce((s, g) => s + (Number(g.monthlyPlan) || 0), 0);
+      const totalExpenses = fixedSum + varSum;
+      const left = totalIncome - totalExpenses - debtMonthly - savingsMonthly;
+
+      const totalDebt = (state.debts || []).reduce((s, d) => s + (Number(d.total) || 0), 0);
+      const paidDebt = (state.debts || []).reduce((s, d) => s + (Number(d.paid) || 0), 0);
+      const debtPct = totalDebt > 0 ? Math.min(100, Math.round((paidDebt / totalDebt) * 100)) : 0;
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('kpi-income', formatPLN(totalIncome));
+      setText('kpi-expenses', formatPLN(totalExpenses));
+      setText('kpi-debt-monthly', formatPLN(debtMonthly));
+      setText('kpi-savings-monthly', formatPLN(savingsMonthly));
+      setText('kpi-left', formatPLN(left));
+      setText('kpi-debt-progress', `Spłacony dług: ${debtPct}%`);
+      setText('income-sum-badge', formatPLN(totalIncome));
+      setText('fixed-sum-badge', formatPLN(fixedSum));
+      setText('var-sum-badge', formatPLN(varSum));
+
+      setText('summary-fixed', formatPLN(fixedSum));
+      setText('summary-var', formatPLN(varSum));
+      setText('summary-savings', formatPLN(savingsMonthly));
+      setText('summary-debts', formatPLN(debtMonthly));
+    }
+
+    function addSavingsGoal() {
+      const name = prompt('Nazwa celu oszczędnościowego (np. Poduszka / Wakacje):');
+      if (!name) return;
+      const target = Number(prompt('Cel docelowy (zł):', '3000')) || 0;
+      const monthlyPlan = Number(prompt('Planowana wpłata w tym miesiącu (zł):', '150')) || 0;
+      if (!Array.isArray(state.savingsGoals)) state.savingsGoals = [];
+      state.savingsGoals.push({ id: Date.now(), name: name.trim(), target, saved: 0, monthlyPlan });
+      saveState();
+      renderSavingsGoals();
+      renderFinanceKPIs();
+    }
+
+    function depositSavingsGoal(id) {
+      const g = (state.savingsGoals || []).find(x => x.id === id);
+      if (!g) return;
+      const add = Number(g.monthlyPlan) || 100;
+      g.saved = (Number(g.saved) || 0) + add;
+      saveState();
+      renderSavingsGoals();
+      renderFinanceKPIs();
+      showToast(`Wpłacono ${formatPLN(add)} na „${g.name}”.`);
+    }
+
+    function removeSavingsGoal(id) {
+      state.savingsGoals = (state.savingsGoals || []).filter(g => g.id !== id);
+      saveState();
+      renderSavingsGoals();
+      renderFinanceKPIs();
+    }
+
+    function renderSavingsGoals() {
+      const list = document.getElementById('savings-goals-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const goals = state.savingsGoals || [];
+      if (goals.length === 0) {
+        list.innerHTML = '<div class="text-xs text-ink-subtle">Brak celów oszczędnościowych.</div>';
+        return;
+      }
+      goals.forEach(g => {
+        const target = Number(g.target) || 0;
+        const saved = Number(g.saved) || 0;
+        const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+        const card = document.createElement('div');
+        card.className = 'bg-cream/70 border border-[#EAE6DF] rounded-xl p-3.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="font-bold text-sm text-ink">${g.name}</div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="depositSavingsGoal(${g.id})" class="text-xs font-semibold bg-sage-light text-sage-dark px-2.5 py-1 rounded-lg">+ Wpłać (${formatPLN(g.monthlyPlan || 0)})</button>
+              <button type="button" onclick="removeSavingsGoal(${g.id})" class="text-ink-subtle hover:text-terracotta text-xs">✕</button>
+            </div>
+          </div>
+          <div class="text-xs text-ink-muted mb-2">Odkryto ${formatPLN(saved)} / ${formatPLN(target)} (${pct}%)</div>
+          <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-[#EAE6DF]">
+            <div class="h-full bg-sage rounded-full" style="width:${pct}%"></div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function renderFinance() {
+      const sel = document.getElementById('finance-month-select');
+      if (sel && sel.options.length === 0) {
+        MONTHS_2027.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m;
+          sel.appendChild(opt);
+        });
+      }
+      if (sel) sel.value = state.financeMonth || 'Styczeń 2027';
+
+      const data = getCurrentMonthData();
+      const incBase = document.getElementById('inc-base');
+      const incBonus = document.getElementById('inc-bonus');
+      const incOther = document.getElementById('inc-other');
+      if (incBase) incBase.value = data.income?.base || '';
+      if (incBonus) incBonus.value = data.income?.bonus || '';
+      if (incOther) incOther.value = data.income?.other || '';
+
+      renderFixedExpenses();
+      renderSavingsGoals();
+      renderVariableExpenses();
+      renderDebts();
+      renderFinanceKPIs();
+    }
+
+    // =========================================================================
+    // ZAKŁADKA 6: NOTATNIK (CZAT)
+    // =========================================================================
+    function sendJournalMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('journal-chat-input');
+      const tagEl = document.getElementById('journal-tag-select');
+      const text = (input.value || '').trim();
+      if (!text) return;
+
+      if (!Array.isArray(state.journalMessages)) state.journalMessages = [];
+      state.journalMessages.push({
+        id: Date.now(),
+        tag: tagEl ? tagEl.value : 'Myśl',
+        text,
+        time: new Date().toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      });
+      input.value = '';
+      saveState();
+      renderJournalChat();
+      renderMandalaGrid();
+    }
+
+    function deleteJournalMessage(id) {
+      state.journalMessages = (state.journalMessages || []).filter(m => m.id !== id);
+      saveState();
+      renderJournalChat();
+      renderMandalaGrid();
+    }
+
+    function clearJournalChat() {
+      state.journalMessages = [];
+      saveState();
+      renderJournalChat();
+      renderMandalaGrid();
+      showToast('Wyczyszczono notatnik.');
+    }
+
+    function renderJournalChat() {
+      const box = document.getElementById('journal-chat-messages');
+      if (!box) return;
+      box.innerHTML = '';
+      const msgs = Array.isArray(state.journalMessages) ? state.journalMessages : [];
+      if (msgs.length === 0) {
+        box.innerHTML = '<div class="text-xs text-ink-muted text-center py-8">Napisz pierwszą wiadomość do siebie — wszystko zapisze się automatycznie.</div>';
+        return;
+      }
+      msgs.forEach(m => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bg-white border border-[#EAE6DF] rounded-2xl p-3.5 shadow-xs max-w-2xl ml-auto';
+        bubble.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-terracotta-light text-terracotta-dark px-2 py-0.5 rounded-full">${m.tag || 'Myśl'}</span>
+            <div class="flex items-center gap-2 text-[11px] text-ink-subtle">
+              <span>${m.time || ''}</span>
+              <button type="button" onclick="deleteJournalMessage(${m.id})" class="hover:text-terracotta">✕</button>
+            </div>
+          </div>
+          <p class="text-sm text-ink whitespace-pre-wrap leading-relaxed">${m.text}</p>
+        `;
+        box.appendChild(bubble);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // EKSPORT / IMPORT BACKUPU JSON
+    // =========================================================================
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `moj_kompas_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Pobrano plik kopii zapasowej (JSON).');
+    }
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          state = Object.assign(createInitialState(), JSON.parse(e.target.result));
+          saveState();
+          switchTab(state.activeTab || 'dzien');
+          showToast('Wczytano kopię zapasową!');
+        } catch (err) {
+          showToast('Nieprawidłowy plik backupu.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const todayFormatted = new Date().toLocaleDateString('pl-PL', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      const desktopDate = document.getElementById('header-date-desktop');
+      const mobileDate = document.getElementById('header-date-mobile');
+      if (desktopDate) desktopDate.textContent = todayFormatted;
+      if (mobileDate) mobileDate.textContent = todayFormatted;
+      if (window.lucide) lucide.createIcons();
+      switchTab(state.activeTab || 'dzien');
+    });
+  </script>
+</body>
+</html>
