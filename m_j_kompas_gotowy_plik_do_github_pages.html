@@ -1,0 +1,81 @@
+<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mój kompas</title>
+
+  <!-- Meta tagi PWA-ready (dodawanie do ekranu głównego na telefonie) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mój kompas">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F8F7F4">
+  <meta name="description" content="Mój kompas — osobiste centrum dowodzenia na 2027 rok.">
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F8F7F4',
+            greige: '#EAE6DF',
+            surface: '#FFFFFF',
+            terracotta: {
+              DEFAULT: '#7D4E57',
+              light: '#F3EBED',
+              dark: '#633C44',
+            },
+            sage: {
+              DEFAULT: '#5F7A61',
+              light: '#ECF2EC',
+              dark: '#485E4A',
+            },
+            ink: {
+              DEFAULT: '#2D2A26',
+              muted: '#6E6860',
+              subtle: '#9C948A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #2D2A26;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F8F7F4; }
+    ::-webkit-scrollbar-thumb { background: #DCD6CD; border-radius: 999px; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .safe-pb { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    .safe-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<!-- ... existing code ... -->
