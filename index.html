@@ -664,6 +664,15 @@
           </div>
         </div>
 
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-3 sm:p-4 shadow-sm mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="text-ink-muted">
+            Tryb czatu: <span id="mentor-ai-status" class="font-semibold text-sage-dark">lokalny (żywy)</span>
+          </div>
+          <div class="flex items-center gap-2 flex-1 sm:max-w-md">
+            <input type="password" id="gemini-api-key-input" onchange="saveGeminiApiKey(this.value)" placeholder="Opcjonalny klucz Gemini API (tylko w tej przeglądarce)..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm flex flex-col gap-4">
           <div id="notebook-chat-messages" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
 
@@ -760,6 +769,7 @@
       gcalUrl: '',
       visionInterview: { q1: '', q2: '', q3: '' },
       visionGeneratedImage: '',
+      geminiApiKey: '',
       notebook: '',
       notebookChat: []
     };
@@ -794,9 +804,9 @@
 
     async function categorizeExpenseWithAI(title, amount) {
       const fallback = detectCategoryLocal(title);
-      const apiKey = '';
+      const apiKey = (state.geminiApiKey || '').trim();
       if (!apiKey) return fallback;
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       try {
         const res = await fetch(apiUrl, {
@@ -1500,11 +1510,11 @@
       });
 
       const limits = { food: 1485, fun: 500, paypo: 1000, cushion: 800 };
-      const setBar = (key, limId, barId, label) => {
+      const setBar = (key, limId, barId, limitVal) => {
         const limEl = document.getElementById(limId);
         const barEl = document.getElementById(barId);
-        if (limEl) limEl.textContent = `${Math.round(sums[key]).toLocaleString('pl-PL')} / ${lim.toLocaleString('pl-PL')} zł`;
-        if (barEl) barEl.style.width = `${Math.min(100, (sums[key] / label) * 100)}%`;
+        if (limEl) limEl.textContent = `${Math.round(sums[key]).toLocaleString('pl-PL')} / ${limitVal.toLocaleString('pl-PL')} zł`;
+        if (barEl) barEl.style.width = `${Math.min(100, (sums[key] / limitVal) * 100)}%`;
       };
       setBar('food', 'fin-lim-food', 'fin-bar-food', limits.food);
       setBar('fun', 'fin-lim-fun', 'fin-bar-fun', limits.fun);
@@ -1715,17 +1725,17 @@
       body.innerHTML = `
         <div class="p-3 rounded-xl bg-sage-light/70 border border-[#D4E2D8]">
           <div class="text-xs font-bold text-sage-dark mb-1">Co się udało</div>
-          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.succeeded.map(x => `<li>${x}</li>`).join('')}</ul>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.succeeded.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
         </div>
         <div class="p-3 rounded-xl bg-cream border border-[#EAE6DF]">
           <div class="text-xs font-bold text-ink mb-1">Co działało</div>
-          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.worked.map(x => `<li>${x}</li>`).join('')}</ul>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.worked.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
         </div>
-        <div class="p-3 rounded-xl bg-terracotta-light/70 border border-[#E8D6DA]">
-          <div class="text-xs font-bold text-terracotta-dark mb-1">Co nie działało / wymaga uwagi</div>
-          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.struggled.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="p-3 rounded-xl bg-terracotta-light/60 border border-[#E8D6DA]">
+          <div class="text-xs font-bold text-terracotta-dark mb-1">Co wymaga uwagi</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.struggled.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
         </div>
-        <p class="text-xs font-semibold text-ink pt-1">${summary.conclusion}</p>
+        <div class="text-xs font-medium text-ink-muted pt-1">${escapeHtml(summary.conclusion)}</div>
       `;
 
       state.lastWeeklySummaryWeek = weekKey;
@@ -1734,19 +1744,19 @@
     }
 
     function closeWeeklySummaryModal() {
-      const modal = document.getElementById('weekly-summary-modal');
-      if (modal) modal.classList.add('hidden');
+      document.getElementById('weekly-summary-modal')?.classList.add('hidden');
     }
 
     function saveWeeklySummaryToChat() {
-      const s = generateWeeklySummaryData();
+      const summary = generateWeeklySummaryData();
       const text = [
         `Podsumowanie tygodnia (${getWeekKey()}):`,
-        `• Udało się: ${s.succeeded.join(' ')}`,
-        `• Działało: ${s.worked.join(' ')}`,
-        `• Nie działało: ${s.struggled.join(' ')}`,
-        s.conclusion
+        `• Udało się: ${summary.succeeded.join(' ')}`,
+        `• Działało: ${summary.worked.join(' ')}`,
+        `• Wymaga uwagi: ${summary.struggled.join(' ')}`,
+        summary.conclusion
       ].join('\n');
+
       state.notebookChat = Array.isArray(state.notebookChat) ? state.notebookChat : [];
       state.notebookChat.push({
         id: Date.now(),
@@ -1757,18 +1767,61 @@
       saveState();
       renderNotebookChat();
       closeWeeklySummaryModal();
-      showToast('Zapisano podsumowanie w czacie.');
+      showToast('Zapisano podsumowanie tygodnia w czacie.');
+    }
+
+    function saveGeminiApiKey(val) {
+      state.geminiApiKey = (val || '').trim();
+      saveState();
+      updateMentorStatusBadge();
+      showToast(state.geminiApiKey ? 'Zapisano klucz API lokalnie.' : 'Włączono tryb lokalny czatu.');
+    }
+
+    function updateMentorStatusBadge() {
+      const badge = document.getElementById('mentor-ai-status');
+      const input = document.getElementById('gemini-api-key-input');
+      if (input && document.activeElement !== input) {
+        input.value = state.geminiApiKey || '';
+      }
+      if (badge) {
+        if (state.geminiApiKey) {
+          badge.textContent = 'Gemini AI (aktywne)';
+          badge.className = 'font-semibold text-terracotta-dark';
+        } else {
+          badge.textContent = 'lokalny (żywy)';
+          badge.className = 'font-semibold text-sage-dark';
+        }
+      }
     }
 
     function buildLocalMentorReply(userText, snap) {
-      const t = (userText || '').toLowerCase();
+      const t = (userText || '').toLowerCase().trim();
+
+      if (/^(hej|cześć|czesc|siema|witaj|dzień dobry|dzien dobry|yo)\b/.test(t)) {
+        return 'Hej! Jestem tu. Jak Ci mija wieczór — masz dziś więcej energii czy raczej potrzebujesz spokoju?';
+      }
+      if (t.includes('jak się masz') || t.includes('jak sie masz') || t.includes('co u ciebie')) {
+        return 'Trzymam fason i pilnuję Twojego kompasu. A jak u Ciebie po pracy — udało się złapać chwilę oddechu?';
+      }
+      if (t.includes('zmęcz') || t.includes('zmecz') || t.includes('nie mam siły') || t.includes('gorszy dzień') || t.includes('gorszy dzien') || t.includes('dołek') || t.includes('dolek')) {
+        return 'Masz pełne prawo do słabszego dnia. Włącz w „Mój Dzień” tryb minimum, zrób prosty posiłek i nie rozliczaj się dziś za cały rok.';
+      }
+      if (t.includes('dzięk') || t.includes('dziek') || t.includes('super') || t.includes('git')) {
+        return 'Zawsze do usług. Jeśli chcesz, możemy ułożyć jeden mały krok na jutro albo przegadać konkretną decyzję.';
+      }
       if (t.includes('paypo') || t.includes('dług') || t.includes('dlug')) {
-        return `Masz ${snap.paypoDays} dni bez nowych transakcji w PayPo (saldo: ${snap.paypoBalance || 0} zł). Trzymaj bazę 6 300 zł i kieruj 70% górki na spłatę — nie dokładaj nowych pozycji.`;
+        return `Masz już ${snap.paypoDays} dni bez nowych transakcji w PayPo (saldo: ${snap.paypoBalance || 0} zł). Trzymaj bazę 6 300 zł i kieruj 70% górki na spłatę — nie dokładaj nowych pozycji.`;
       }
       if (t.includes('poduszk') || t.includes('bufor') || t.includes('gotów') || t.includes('gotow')) {
         return `Poduszka: ${snap.cushionBalance || 0} zł, bufor na chudszy miesiąc: ${snap.bufferBalance || 0} zł. Najpierw stały przelew na poduszkę, a nadwyżki z górki niech domykają bufor.`;
       }
-      return `Widzę Twoje postępy: Mandala ${snap.mandalaDone}/64, nawyki (7 dni) ${snap.habitPct7d}%, PayPo bez nowych zakupów ${snap.paypoDays} dni. Konkluzja z Twojego wpisu: zapisz to jako 1 mały krok na jutro bez presji.`;
+      if (t.includes('postęp') || t.includes('postep') || t.includes('podsum') || t.includes('statyst') || t.includes('mandala')) {
+        return `Twój stan: Mandala ${snap.mandalaDone}/64, nawyki (7 dni) ${snap.habitPct7d}%, PayPo bez nowych zakupów ${snap.paypoDays} dni. Co z tego najbardziej cieszy Cię w tym tygodniu?`;
+      }
+      if (t.endsWith('?')) {
+        return 'Dobre pytanie. Zróbmy to po ludzku: jaki jest najprostszy wariant tej decyzji na ten tydzień, bez dokładania sobie presji?';
+      }
+      return 'Słyszę Cię. Zostawiam ten wniosek w pamięci czatu — chcesz potraktować to jako decyzję na 2027, czy tylko wygadać się na luzie?';
     }
 
     async function sendNotebookChatMessage(e) {
@@ -1793,10 +1846,10 @@
       const snap = buildCompassContextSnapshot();
       let reply = buildLocalMentorReply(text, snap);
 
-      const apiKey = '';
+      const apiKey = (state.geminiApiKey || '').trim();
       if (apiKey) {
         try {
-          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
           const historyContents = state.notebookChat.slice(-8).map(m => ({
             role: m.role === 'user' ? 'user' : 'model',
             parts: [{ text: m.text }]
@@ -1807,7 +1860,7 @@
             body: JSON.stringify({
               systemInstruction: {
                 parts: [{
-                  text: `Jesteś wspierającym mentorem w aplikacji Mój kompas. Odpowiadaj po polsku, krótko i konkretnie. Uwzględniaj aktualny stan: ${JSON.stringify(snap)}.`
+                  text: `Jesteś wspierającym, naturalnym mentorem w aplikacji Mój kompas. Rozmawiaj po polsku jak żywy człowiek (bez powtarzania podsumowania w każdej wiadomości, chyba że użytkownik o to pyta). Kontekst kompasu: ${JSON.stringify(snap)}.`
                 }]
               },
               contents: historyContents
@@ -1860,8 +1913,9 @@
       }
 
       const msgs = state.notebookChat || [];
+      updateMentorStatusBadge();
       if (!msgs.length) {
-        container.innerHTML = '<div class="text-xs text-ink-subtle text-center py-8">Napisz pierwszą wiadomość — mentor uwzględni Twoje postępy z Dnia, Mandali i Finansów.</div>';
+        container.innerHTML = '<div class="text-xs text-ink-subtle text-center py-8">Napisz pierwszą wiadomość — porozmawiajmy na luzie albo o Twoich postępach.</div>';
         return;
       }
 
@@ -1869,7 +1923,7 @@
         const isUser = m.role === 'user';
         return `
           <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
-            <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${isUser ? 'bg-terracotta text-white' : 'bg-cream border border-[#EAE6DF] text-ink'}">
+            <div class="w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${isUser ? 'bg-terracotta text-white' : 'bg-cream border border-[#EAE6DF] text-ink'}">
               <div>${escapeHtml(m.text)}</div>
               <div class="text-[10px] mt-1 ${isUser ? 'text-white/75' : 'text-ink-subtle'} text-right">${escapeHtml(m.time || '')}</div>
             </div>
