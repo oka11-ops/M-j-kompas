@@ -171,8 +171,11 @@
             <div class="bg-white border border-[#EAE5DD] px-3.5 py-2 rounded-xl text-xs font-medium text-ink shadow-sm">
               Postęp dziś: <span id="day-progress-text" class="font-bold text-sage">0%</span>
             </div>
+            <button type="button" onclick="toggleMinMode()" id="min-mode-btn" class="text-xs font-semibold text-sage-dark bg-sage-light border border-[#D4E2D8] px-3 py-2 rounded-xl shadow-sm transition-colors">
+              Tryb minimum
+            </button>
             <button onclick="resetDayTasks()" class="text-xs font-medium text-ink-muted hover:text-terracotta bg-white border border-[#EAE5DD] px-3 py-2 rounded-xl shadow-sm">
-              Nowy dzień
+              Wyczyść ten dzień
             </button>
           </div>
         </div>
@@ -188,14 +191,14 @@
               Codzienne nawyki z Mandali 2027
             </h3>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="shiftSelectedDate(-1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors">
+              <button type="button" onclick="shiftSelectedDate(-1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors" title="Poprzedni dzień">
                 ← Poprzedni
               </button>
               <input type="date" id="selected-day-input" onchange="setSelectedDate(this.value)" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-white text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
               <button type="button" onclick="jumpToToday()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-sage-light text-sage-dark hover:bg-[#DCE8DD] transition-colors">
                 Dziś
               </button>
-              <button type="button" onclick="shiftSelectedDate(1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors">
+              <button type="button" onclick="shiftSelectedDate(1)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-cream hover:bg-[#EFEBE4] text-ink transition-colors" title="Następny dzień">
                 Następny →
               </button>
               <button type="button" onclick="toggleMandalaPicker()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#EAE6DF] bg-terracotta-light text-terracotta-dark hover:bg-[#EADADF] transition-colors">
@@ -251,6 +254,68 @@
             </button>
           </div>
           <div id="gcal-embed-container" class="hidden w-full rounded-xl overflow-hidden border border-[#EAE5DD] bg-cream"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ZAKŁADKA 5: VISION BOARD ==================== -->
+      <section id="tab-vision" class="tab-view hidden fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Vision Board 2027</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Wywiad + Mandala 2027 → zapytania Pinterest oraz generowane tablice wizualne.</p>
+          </div>
+        </div>
+
+        <!-- Wywiad + integracja z Mandalą 2027 -->
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-base text-ink flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-terracotta"></i>
+              Krótki wywiad do Vision Boardu
+            </h3>
+            <span id="vb-mandala-context" class="text-xs font-medium text-sage-dark bg-sage-light px-3 py-1 rounded-full">
+              Mandala: 0 / 64 kroków
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label for="vb-q1" class="block text-xs font-semibold text-ink-muted mb-1">1. Jaki klimat / estetyka na 2027?</label>
+              <input type="text" id="vb-q1" oninput="saveVisionInterview()" placeholder="Np. ciepły spokój, len, natura..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+            <div>
+              <label for="vb-q2" class="block text-xs font-semibold text-ink-muted mb-1">2. 3 słowa opisujące Twój rok?</label>
+              <input type="text" id="vb-q2" oninput="saveVisionInterview()" placeholder="Np. zdrowie, lekkość, wolność" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+            <div>
+              <label for="vb-q3" class="block text-xs font-semibold text-ink-muted mb-1">3. Co chcesz najczęściej oglądać?</label>
+              <input type="text" id="vb-q3" oninput="saveVisionInterview()" placeholder="Np. spacery z psem, szydełko, wyjazdy" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="buildPinterestQueriesFromMandala()" class="bg-cream hover:bg-[#EFEBE4] border border-[#E2DCD3] text-ink px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-terracotta"></i> Zbuduj hasła z Mandali + wywiadu
+            </button>
+            <button type="button" id="vb-generate-btn" onclick="generateVisionBoardImage()" class="bg-sage hover:bg-sage-dark text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Wygeneruj obraz tablicy (AI)
+            </button>
+          </div>
+
+          <!-- Linki wyszukiwania na Pintereście -->
+          <div class="bg-sage-light/60 border border-[#D4E2D8] rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-sage-dark mb-2">Szybkie wyszukiwanie na Pintereście (otwiera w nowej karcie):</div>
+            <div id="vb-pinterest-links" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Podgląd wygenerowanego obrazu AI -->
+        <div id="vb-generated-wrap" class="hidden bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm mb-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-sm text-ink">Wygenerowana tablica 2027</h3>
+            <button type="button" onclick="clearGeneratedVisionImage()" class="text-xs text-ink-subtle hover:text-terracotta">Usuń obraz</button>
+          </div>
+          <img id="vb-generated-img" alt="Wygenerowany Vision Board 2027" class="w-full max-h-[480px] object-cover rounded-xl border border-[#EAE6DF]">
         </div>
       </section>
 
@@ -382,7 +447,7 @@
                 <i data-lucide="sparkles" class="w-5 h-5 text-terracotta"></i>
                 Szybki wpis wydatku (AI przypisze kategorię)
               </h3>
-              <p class="text-xs text-ink-muted mt-0.5">Wpisz tylko opis i kwotę — AI dopasuje kategorię do limitu i automatycznie przeliczy budżet.</p>
+              <p class="text-xs text-ink-muted mt-0.5">Wpisz opis i kwotę — <span id="fin-ai-mode-badge" class="font-semibold text-sage-dark">tryb lokalny (gotowy)</span>.</p>
             </div>
             <div class="text-xs font-semibold bg-cream border border-[#EAE6DF] px-3 py-1.5 rounded-xl text-ink">
               Wydano w bazie: <span id="fin-spent-total" class="text-terracotta-dark">0 zł</span>
@@ -453,187 +518,188 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <h3 class="font-bold text-base text-ink flex items-center gap-2">
-                <i data-lucide="wallet" class="w-5 h-5 text-sage"></i>
-                Wpływ w tym miesiącu (TIM S.A.)
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+            <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-terracotta"></i>
+                  Stałe zobowiązania
+                </h3>
+                <span class="text-sm font-bold text-ink">2 512,14 zł</span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                  <span class="text-ink-muted">Kredyt hipoteczny (ING)</span>
+                  <span class="font-semibold text-ink">1 568,99 zł</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                  <span class="text-ink-muted">Ubezpieczenia (Allianz + NN)</span>
+                  <span class="font-semibold text-ink">164,00 zł</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                  <span class="text-ink-muted">Kredyt / pożyczka (Credit Agricole)</span>
+                  <span class="font-semibold text-ink">666,66 zł</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                  <span class="text-ink-muted">YouTube Premium</span>
+                  <span class="font-semibold text-ink">59,99 zł</span>
+                </div>
+                <div class="flex justify-between py-1.5">
+                  <span class="text-ink-muted">Play (telefon / doładowanie)</span>
+                  <span class="font-semibold text-ink">52,50 zł</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-sage-dark bg-sage-light/60 rounded-xl p-2.5 mt-3">
+                Glovo Prime, Uber One i Google One zostały już wyczyszczone z budżetu.
+              </p>
+            </div>
+
+            <details class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm group">
+              <summary class="flex items-center justify-between cursor-pointer list-none">
+                <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                  <i data-lucide="pie-chart" class="w-5 h-5 text-sage"></i>
+                  Plan na bazę 6 300 zł (szczegóły)
+                </h3>
+                <span class="text-xs font-semibold text-sage-dark bg-sage-light px-2.5 py-1 rounded-full">100%</span>
+              </summary>
+              <div class="space-y-2.5 text-sm mt-4 pt-3 border-t border-[#F2EFE9]">
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                  <span class="text-ink font-medium">Stałe raty + YouTube + Play (zaokr.)</span>
+                  <span class="font-bold text-ink">2 515 zł</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-terracotta-light/60">
+                  <span class="text-terracotta-dark font-medium">Atak na PayPo (do wyzerowania)</span>
+                  <span class="font-bold text-terracotta-dark">1 000 zł</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                  <span class="text-ink font-medium">Jedzenie domowe, chemia, pies</span>
+                  <span class="font-bold text-ink">1 485 zł</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                  <span class="text-ink font-medium">„Bezkarniakowe” (przyjemności)</span>
+                  <span class="font-bold text-ink">500 zł</span>
+                </div>
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-sage-light/70">
+                  <span class="text-sage-dark font-medium">Automatyczna poduszka (dzień po wypłacie)</span>
+                  <span class="font-bold text-sage-dark">800 zł</span>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Karta 3: Priorytet nr 1 — Wyzerowanie PayPo & Poduszka -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-bold text-sm text-ink flex items-center gap-2">
+                  <i data-lucide="flame" class="w-4 h-4 text-terracotta"></i>
+                  Cel: Zero nowych transakcji w PayPo
+                </h3>
+                <span id="fin-paypo-streak" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark shrink-0">0 dni bez PayPo</span>
+              </div>
+              <p class="text-xs text-ink-muted mb-3">Spłacasz tylko to, co już tam jest. Wpisz obecne saldo, żeby widzieć postęp.</p>
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="number" id="fin-paypo-balance" oninput="saveFinanseField('paypo', this.value)" placeholder="Obecne saldo PayPo" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30">
+                <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-2.5">
+                <div id="fin-paypo-eta" class="text-[11px] text-ink-muted">Szacowany czas spłaty: —</div>
+                <button type="button" onclick="resetPaypoStreakOnPurchase()" class="text-[11px] font-semibold text-terracotta-dark hover:underline shrink-0">Nowy zakup w PayPo (wyzeruj)</button>
+              </div>
+              <div id="fin-paypo-next-step" class="text-[11px] text-sage-dark bg-sage-light/60 rounded-xl px-3 py-2 mt-3">
+                Po wyzerowaniu PayPo: 1 000 zł + 70% górki kieruj na poduszkę / bufor lub nadpłatę Credit Agricole.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm min-w-0">
+              <h3 class="font-bold text-sm text-ink mb-2 flex items-center gap-2">
+                <i data-lucide="piggy-bank" class="w-4 h-4 text-sage"></i>
+                Twoja poduszka i bufor
               </h3>
-              <p class="text-xs text-ink-muted mt-0.5">Wszystko powyżej <strong>6 300 zł</strong> to „górka” — dzielimy ją automatycznie 70/30.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="number" id="fin-income-input" oninput="updateFinanseCalc()" placeholder="np. 7273" class="w-36 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-right font-bold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-              <span class="text-sm font-semibold text-ink-muted">zł</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-cream rounded-xl p-3.5 border border-[#EAE6DF]">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Nadwyżka („górka”)</div>
-              <div id="fin-surplus-val" class="text-lg font-bold text-ink mt-1">0 zł</div>
-              <div class="text-[11px] text-ink-muted mt-0.5">powyżej bazy 6 300 zł</div>
-            </div>
-            <div class="bg-sage-light/70 rounded-xl p-3.5 border border-[#D4E2D8]">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">70% → PayPo / Poduszka</div>
-              <div id="fin-surplus-70" class="text-lg font-bold text-sage-dark mt-1">0 zł</div>
-              <div class="text-[11px] text-ink-muted mt-0.5">natychmiastowy przelew</div>
-            </div>
-            <div class="bg-terracotta-light/70 rounded-xl p-3.5 border border-[#E8D6DA]">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-terracotta-dark">30% → Twoja nagroda</div>
-              <div id="fin-surplus-30" class="text-lg font-bold text-terracotta-dark mt-1">0 zł</div>
-              <div class="text-[11px] text-ink-muted mt-0.5">wyjazd, szydełkowanie, coś miłego</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Karta 2: Podział bazowego budżetu 6 300 zł -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold text-base text-ink flex items-center gap-2">
-                <i data-lucide="shield-check" class="w-5 h-5 text-terracotta"></i>
-                Stałe zobowiązania
-              </h3>
-              <span class="text-sm font-bold text-ink">2 512,14 zł</span>
-            </div>
-            <div class="space-y-2 text-sm">
-              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
-                <span class="text-ink-muted">Kredyt hipoteczny (ING)</span>
-                <span class="font-semibold text-ink">1 568,99 zł</span>
+              <p class="text-xs text-ink-muted mb-3">Automatyczny przelew 800 zł dzień po wypłacie z TIM S.A.</p>
+              <div class="flex items-center gap-2 min-w-0">
+                <input type="number" id="fin-cushion-balance" oninput="saveFinanseField('cushion', this.value)" placeholder="Aktualny stan poduszki" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+                <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
               </div>
-              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
-                <span class="text-ink-muted">Ubezpieczenia (Allianz + NN)</span>
-                <span class="font-semibold text-ink">164,00 zł</span>
-              </div>
-              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
-                <span class="text-ink-muted">Kredyt / pożyczka (Credit Agricole)</span>
-                <span class="font-semibold text-ink">666,66 zł</span>
-              </div>
-              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
-                <span class="text-ink-muted">YouTube Premium</span>
-                <span class="font-semibold text-ink">59,99 zł</span>
-              </div>
-              <div class="flex justify-between py-1.5">
-                <span class="text-ink-muted">Play (telefon / doładowanie)</span>
-                <span class="font-semibold text-ink">52,50 zł</span>
-              </div>
-            </div>
-            <p class="text-[11px] text-sage-dark bg-sage-light/60 rounded-xl p-2.5 mt-3">
-              Glovo Prime, Uber One i Google One zostały już wyczyszczone z budżetu.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-bold text-base text-ink flex items-center gap-2">
-                <i data-lucide="pie-chart" class="w-5 h-5 text-sage"></i>
-                Plan na bazę 6 300 zł
-              </h3>
-              <span class="text-xs font-semibold text-sage-dark bg-sage-light px-2.5 py-1 rounded-full">100%</span>
-            </div>
-            <div class="space-y-2.5 text-sm">
-              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
-                <span class="text-ink font-medium">Stałe raty + YouTube + Play</span>
-                <span class="font-bold text-ink">2 515 zł</span>
-              </div>
-              <div class="flex justify-between items-center p-2.5 rounded-xl bg-terracotta-light/60">
-                <span class="text-terracotta-dark font-medium">Atak na PayPo (do wyzerowania)</span>
-                <span class="font-bold text-terracotta-dark">1 000 zł</span>
-              </div>
-              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
-                <span class="text-ink font-medium">Jedzenie domowe, chemia, pies</span>
-                <span class="font-bold text-ink">1 485 zł</span>
-              </div>
-              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
-                <span class="text-ink font-medium">„Bezkarniakowe” (przyjemności)</span>
-                <span class="font-bold text-ink">500 zł</span>
-              </div>
-              <div class="flex justify-between items-center p-2.5 rounded-xl bg-sage-light/70">
-                <span class="text-sage-dark font-medium">Automatyczna poduszka (dzień po wypłacie)</span>
-                <span class="font-bold text-sage-dark">800 zł</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Karta 3: Priorytet nr 1 — Wyzerowanie PayPo & Poduszka -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm min-w-0">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <h3 class="font-bold text-sm text-ink flex items-center gap-2">
-                <i data-lucide="flame" class="w-4 h-4 text-terracotta"></i>
-                Cel: Zero nowych transakcji w PayPo
-              </h3>
-              <span id="fin-paypo-streak" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark shrink-0">0 dni bez PayPo</span>
-            </div>
-            <p class="text-xs text-ink-muted mb-3">Spłacasz tylko to, co już tam jest. Wpisz obecne saldo, żeby widzieć postęp.</p>
-            <div class="flex items-center gap-2 min-w-0">
-              <input type="number" id="fin-paypo-balance" oninput="saveFinanseField('paypo', this.value)" placeholder="Obecne saldo PayPo" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30">
-              <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
-            </div>
-            <div class="flex items-center justify-between gap-2 mt-2.5">
-              <div id="fin-paypo-eta" class="text-[11px] text-ink-muted">Szacowany czas spłaty: —</div>
-              <button type="button" onclick="resetPaypoStreakOnPurchase()" class="text-[11px] font-semibold text-terracotta-dark hover:underline shrink-0">Nowy zakup w PayPo (wyzeruj)</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm min-w-0">
-            <h3 class="font-bold text-sm text-ink mb-2 flex items-center gap-2">
-              <i data-lucide="piggy-bank" class="w-4 h-4 text-sage"></i>
-              Twoja poduszka finansowa
-            </h3>
-            <p class="text-xs text-ink-muted mb-3">Automatyczny przelew 800 zł dzień po wypłacie z TIM S.A.</p>
-            <div class="flex items-center gap-2 min-w-0">
-              <input type="number" id="fin-cushion-balance" oninput="saveFinanseField('cushion', this.value)" placeholder="Aktualny stan poduszki" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-              <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
-            </div>
-            <div class="mt-2.5">
-              <div class="flex justify-between text-[11px] text-ink-muted mb-1">
+              <div class="flex justify-between text-[11px] text-ink-muted mt-2">
                 <span>Cel: 3 mies. bazy (18 900 zł)</span>
                 <span id="fin-cushion-pct" class="font-semibold text-sage-dark">0%</span>
               </div>
-              <div class="w-full h-2 bg-cream rounded-full overflow-hidden border border-[#EAE6DF]">
-                <div id="fin-cushion-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+              <div class="w-full h-2 bg-cream rounded-full overflow-hidden border border-[#EAE6DF] mt-1 mb-4">
+                <div id="fin-cushion-bar" class="h-full bg-sage transition-all duration-300" style="width: 0%"></div>
               </div>
-            </div>
 
-            <!-- Bufor na chudszy miesiąc -->
-            <div class="mt-4 pt-3 border-t border-[#EAE6DF] min-w-0">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs font-semibold text-ink">Bufor na chudszy miesiąc</span>
-                <span id="fin-buffer-status" class="text-[11px] font-medium text-ink-muted">cel: 1 500 zł</span>
-              </div>
-              <div class="flex items-center gap-2 min-w-0">
-                <input type="number" id="fin-buffer-balance" oninput="saveFinanseField('buffer', this.value)" placeholder="Stan bufora" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-1.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-                <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
+              <div class="pt-3 border-t border-[#EAE6DF]">
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-ink">Bufor na chudszy miesiąc</span>
+                  <span id="fin-buffer-pct" class="text-sage-dark">0% z 1 500 zł</span>
+                </div>
+                <div class="flex items-center gap-2 min-w-0">
+                  <input type="number" id="fin-buffer-balance" oninput="saveFinanseField('buffer', this.value)" placeholder="Stan bufora" class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+                  <span class="text-xs font-semibold text-ink-muted shrink-0">zł</span>
+                </div>
+                <div class="w-full h-2 bg-cream rounded-full overflow-hidden border border-[#EAE6DF] mt-2">
+                  <div id="fin-buffer-bar" class="h-full bg-sage-dark transition-all duration-300" style="width: 0%"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== ZAKŁADKA 5: VISION BOARD ==================== -->
-      <section id="tab-vision" class="tab-view hidden fade-in">
+      <!-- ==================== ZAKŁADKA 6: NOTATNIK (CZAT Z MENTOREM) ==================== -->
+      <section id="tab-notatnik" class="tab-view hidden fade-in">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-2xl font-bold text-ink tracking-tight">Vision Board 2027</h2>
-            <p class="text-sm text-ink-muted mt-0.5">Twoja tablica inspiracji i kierunków na 2027 rok.</p>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Notatnik · Czat z mentorem</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Rozmawiaj o postępach i konkluzjach — czat zapisuje się lokalnie i czyta Twój kompas.</p>
           </div>
-          <button onclick="addVisionItem()" class="self-start sm:self-auto bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
-            <i data-lucide="image-plus" class="w-4 h-4"></i> Dodaj inspirację
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openWeeklySummaryModal(true)" class="text-xs font-semibold bg-sage-light text-sage-dark hover:bg-[#DCE8DD] border border-[#D4E2D8] px-3 py-2 rounded-xl transition-colors">
+              Podsumowanie tygodnia
+            </button>
+            <button type="button" onclick="clearNotebookChat()" class="text-xs font-medium text-ink-muted hover:text-terracotta bg-white border border-[#EAE6DF] px-3 py-2 rounded-xl transition-colors">
+              Wyczyść czat
+            </button>
+          </div>
         </div>
-        <div id="vision-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </section>
 
-      <!-- ==================== ZAKŁADKA 6: NOTATNIK ==================== -->
-      <section id="tab-notatnik" class="tab-view hidden fade-in">
-        <div class="mb-5">
-          <h2 class="text-2xl font-bold text-ink tracking-tight">Notatnik</h2>
-          <p class="text-sm text-ink-muted mt-0.5">Luźne myśli, listy i wnioski zapisywane lokalnie.</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
-          <textarea id="notebook-textarea" rows="10" oninput="saveNotebook(this.value)" placeholder="Napisz cokolwiek..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-4 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm flex flex-col gap-4">
+          <div id="notebook-chat-messages" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+
+          <form onsubmit="sendNotebookChatMessage(event)" class="flex gap-2 pt-3 border-t border-[#EAE6DF]">
+            <input type="text" id="notebook-chat-input" placeholder="Napisz myśl, konkluzję albo zapytaj o postępy..." class="flex-1 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <button type="submit" id="notebook-chat-send" class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0">
+              Wyślij
+            </button>
+          </form>
         </div>
       </section>
     </main>
+
+    <!-- Modal cotygodniowego podsumowania -->
+    <div id="weekly-summary-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-[#EAE6DF] max-w-lg w-full p-5 sm:p-6 shadow-xl fade-in">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">Cotygodniowy przegląd</span>
+            <h3 class="text-lg font-bold text-ink mt-0.5">Podsumowanie tygodnia</h3>
+          </div>
+          <button type="button" onclick="closeWeeklySummaryModal()" class="text-xs font-semibold text-ink-muted hover:text-ink px-2 py-1 rounded-lg hover:bg-cream">
+            Zamknij
+          </button>
+        </div>
+        <div id="weekly-summary-body" class="space-y-3 text-sm text-ink"></div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button type="button" onclick="saveWeeklySummaryToChat()" class="text-xs font-semibold bg-sage text-white hover:bg-sage-dark px-3.5 py-2 rounded-xl transition-colors">
+            Zapisz w czacie
+          </button>
+          <button type="button" onclick="closeWeeklySummaryModal()" class="text-xs font-semibold bg-cream hover:bg-[#EFEBE4] text-ink border border-[#EAE6DF] px-3.5 py-2 rounded-xl transition-colors">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Dolna nawigacja na telefonie -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EAE6DF] safe-bottom-nav">
@@ -678,10 +744,11 @@
     const DEFAULT_STATE = {
       activeTab: 'dzien',
       selectedDate: new Date().toISOString().slice(0, 10),
+      minMode: false,
       habits: [
-        { id: 'h1', text: 'Woda jako baza (min. 6 szklanek)', done: false },
-        { id: 'h2', text: 'Spacer z psem + ruch', done: false },
-        { id: 'h3', text: 'Zero nowych zakupów w PayPo', done: false }
+        { id: 'h1', text: 'Woda jako baza (min. 6 szklanek)', minText: 'Woda jako baza (3 szklanki)', done: false },
+        { id: 'h2', text: 'Spacer z psem + ruch', minText: 'Krótki spacer z psem (15 min)', done: false },
+        { id: 'h3', text: 'Zero nowych zakupów w PayPo', minText: 'Zero nowych zakupów w PayPo', done: false }
       ],
       days: {},
       mandalaChecks: {},
@@ -691,12 +758,20 @@
       steps: '',
       mealNotes: '',
       gcalUrl: '',
-      visionItems: [
-        { title: 'Spokojny poranek', desc: 'Kawa, cisza i 5 minut dla siebie przed startem.' },
-        { title: 'Wolność od PayPo', desc: 'Cała wypłata pracuje na poduszkę i podróże.' }
-      ],
-      notebook: ''
+      visionInterview: { q1: '', q2: '', q3: '' },
+      visionGeneratedImage: '',
+      notebook: '',
+      notebookChat: []
     };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
 
     let state = (() => {
       try {
@@ -882,20 +957,36 @@
       setSelectedDate(new Date().toISOString().slice(0, 10));
     }
 
+    function toggleMinMode() {
+      state.minMode = !state.minMode;
+      saveState();
+      renderDayTab();
+      showToast(state.minMode ? 'Włączono tryb minimum (wersja B).' : 'Wrócono do pełnych nawyków.');
+    }
+
     function renderDayTab() {
       const day = getDayData(state.selectedDate);
       const habitsList = document.getElementById('daily-habits-list');
       habitsList.innerHTML = '';
 
+      const minBtn = document.getElementById('min-mode-btn');
+      if (minBtn) {
+        minBtn.classList.toggle('bg-terracotta', !!state.minMode);
+        minBtn.classList.toggle('text-white', !!state.minMode);
+        minBtn.classList.toggle('bg-sage-light', !state.minMode);
+        minBtn.classList.toggle('text-sage-dark', !state.minMode);
+      }
+
       let doneCount = 0;
       state.habits.forEach(h => {
         const checked = !!day.habitDone[h.id];
         if (checked) doneCount++;
+        const labelText = state.minMode && h.minText ? h.minText : h.text;
         const row = document.createElement('label');
         row.className = 'flex items-center gap-3 p-3 rounded-xl bg-cream border border-[#EAE6DF] cursor-pointer hover:bg-[#F2EFE9] transition-colors';
         row.innerHTML = `
           <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-sage rounded">
-          <span class="text-sm ${checked ? 'line-through text-ink-muted' : 'text-ink font-medium'}">${h.text}</span>
+          <span class="text-sm ${checked ? 'line-through text-ink-muted' : 'text-ink font-medium'}">${escapeHtml(labelText)}</span>
         `;
         row.querySelector('input').addEventListener('change', (e) => {
           day.habitDone[h.id] = e.target.checked;
@@ -916,7 +1007,7 @@
         item.innerHTML = `
           <label class="flex items-center gap-2.5 cursor-pointer flex-1">
             <input type="checkbox" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-terracotta">
-            <span class="${t.done ? 'line-through text-ink-muted' : 'text-ink'}">${t.text}</span>
+            <span class="${t.done ? 'line-through text-ink-muted' : 'text-ink'}">${escapeHtml(t.text)}</span>
           </label>
           <button class="text-xs text-ink-subtle hover:text-terracotta px-2">Usuń</button>
         `;
@@ -947,173 +1038,277 @@
       }
     }
 
-    function saveDailyWins(val) {
-      getDayData(state.selectedDate).wins = val;
-      saveState();
-    }
-
-    function addExtraDayTask(e) {
-      e.preventDefault();
-      const input = document.getElementById('extra-task-input');
-      const text = input.value.trim();
-      if (!text) return;
-      getDayData(state.selectedDate).extraTasks.push({ text, done: false });
-      input.value = '';
-      saveState();
-      renderDayTab();
-    }
-
-    function resetDayTasks() {
-      state.days[state.selectedDate] = { habitDone: {}, wins: '', extraTasks: [] };
-      saveState();
-      renderDayTab();
-      showToast('Wyzerowano zadania dla wybranego dnia.');
-    }
-
-    function toggleMandalaPicker() {
-      const picker = document.getElementById('mandala-habit-picker');
-      const list = document.getElementById('mandala-picker-list');
-      picker.classList.toggle('hidden');
-      if (picker.classList.contains('hidden')) return;
-
-      list.innerHTML = '';
-      PILLARS.forEach(p => {
-        p.steps.forEach((step, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'text-left text-xs p-2 rounded-lg bg-white border border-[#EAE6DF] hover:border-sage transition-colors';
-          btn.textContent = `${p.icon} ${step}`;
-          btn.onclick = () => {
-            const id = `m_${p.id}_${idx}`;
-            if (!state.habits.some(h => h.id === id)) {
-              state.habits.push({ id, text: `${step} (${p.title})`, done: false });
-              saveState();
-              renderDayTab();
-              showToast('Dodano nawyk do planu dnia.');
-            }
-          };
-          list.appendChild(btn);
+    function getMandalaFocusSummary() {
+      let totalDone = 0;
+      const pillarScores = PILLARS.map((p) => {
+        let done = 0;
+        p.steps.forEach((_, idx) => {
+          if (state.mandalaChecks?.[`${p.id}_${idx}`]) done++;
         });
+        totalDone += done;
+        return { pillar: p, done };
       });
+      pillarScores.sort((a, b) => b.done - a.done);
+      return {
+        totalDone,
+        topPillars: pillarScores.slice(0, 3).map((x) => x.pillar)
+      };
     }
 
-    function saveGcalUrl() {
-      const url = document.getElementById('gcal-embed-url').value.trim();
-      state.gcalUrl = url;
+    function saveVisionInterview() {
+      state.visionInterview = {
+        q1: document.getElementById('vb-q1')?.value || '',
+        q2: document.getElementById('vb-q2')?.value || '',
+        q3: document.getElementById('vb-q3')?.value || ''
+      };
       saveState();
-      renderDayTab();
-      showToast('Zapisano widok kalendarza.');
+      renderPinterestLinks();
+    }
+
+    function buildPinterestQueriesFromMandala() {
+      const vi = state.visionInterview || {};
+      const { topPillars } = getMandalaFocusSummary();
+      const queries = [];
+
+      if (vi.q1?.trim()) queries.push(`${vi.q1.trim()} aesthetic`);
+      if (vi.q2?.trim()) queries.push(`${vi.q2.trim()} vision board`);
+      if (vi.q3?.trim()) queries.push(vi.q3.trim());
+
+      topPillars.forEach((p) => {
+        queries.push(`${p.title.replace(/^\d+\.\s*/, '')} aesthetic`);
+      });
+
+      const unique = [...new Set(queries.map((q) => q.trim()).filter(Boolean))].slice(0, 5);
+      state.visionPinterestQueries = unique.length
+        ? unique
+        : ['cozy living room plants', 'slow morning aesthetic', 'crochet evening cozy'];
+      saveState();
+      renderPinterestLinks();
+      showToast('Zbudowano hasła na Pinterest z Mandali i wywiadu.');
+    }
+
+    function renderPinterestLinks() {
+      const wrap = document.getElementById('vb-pinterest-links');
+      if (!wrap) return;
+
+      const queries = Array.isArray(state.visionPinterestQueries) && state.visionPinterestQueries.length
+        ? state.visionPinterestQueries
+        : ['cozy living room plants', 'slow morning aesthetic', 'crochet evening cozy'];
+
+      wrap.innerHTML = queries
+        .map((q) => {
+          const url = `https://pl.pinterest.com/search/pins/?q=${encodeURIComponent(q)}`;
+          return `<a href="${url}" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">${escapeHtml(q)}</a>`;
+        })
+        .join('');
+    }
+
+    async function generateVisionBoardImage() {
+      const btn = document.getElementById('vb-generate-btn');
+      const vi = state.visionInterview || {};
+      const { totalDone, topPillars } = getMandalaFocusSummary();
+      const focusNames = topPillars.map((p) => p.title).join(', ');
+
+      const prompt = [
+        'Aesthetic 2027 vision board collage, warm cream and sage palette, calm editorial photography.',
+        vi.q1 ? `Mood: ${vi.q1}.` : '',
+        vi.q2 ? `Keywords: ${vi.q2}.` : '',
+        vi.q3 ? `Subjects: ${vi.q3}.` : '',
+        `Mandala progress: ${totalDone}/64, focus pillars: ${focusNames}.`
+      ].filter(Boolean).join(' ');
+
+      const apiKey = '';
+      if (!apiKey) {
+        showToast('Brak klucza API — użyj linków Pinterest powyżej lub wklej backup.');
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Generuję...';
+      }
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseModalities: ['IMAGE'] }
+            })
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const imgPart = parts.find((p) => p.inlineData?.data);
+          if (imgPart) {
+            const mime = imgPart.inlineData.mimeType || 'image/png';
+            state.visionGeneratedImage = `data:${mime};base64,${imgPart.inlineData.data}`;
+            saveState();
+            renderVisionBoard();
+            showToast('Wygenerowano tablicę Vision Board.');
+          }
+        }
+      } catch (e) {
+        showToast('Nie udało się wygenerować obrazu.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Wygeneruj obraz tablicy (AI)';
+        }
+      }
+    }
+
+    function clearGeneratedVisionImage() {
+      state.visionGeneratedImage = '';
+      saveState();
+      renderVisionBoard();
     }
 
     function renderMandalaGrid() {
       const grid = document.getElementById('mandala-3x3');
+      if (!grid) return;
       grid.innerHTML = '';
-      let totalDone = 0;
 
-      const cells = [PILLARS[0], PILLARS[1], PILLARS[2], PILLARS[3], null, PILLARS[4], PILLARS[5], PILLARS[6], PILLARS[7]];
-      cells.forEach((pillar) => {
-        const card = document.createElement('div');
-        if (!pillar) {
-          card.className = 'rounded-2xl bg-terracotta text-white p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-sm min-h-[110px]';
-          card.innerHTML = `<div class="text-xs uppercase tracking-wider opacity-80">Cel 2027</div><div class="text-sm sm:text-base font-bold mt-1">Pokochać siebie i swoje życie</div>`;
-        } else {
-          let done = 0;
-          pillar.steps.forEach((_, sIdx) => {
-            if (state.mandalaChecks[`${pillar.id}_${sIdx}`]) done++;
-          });
-          totalDone += done;
-          card.className = 'rounded-2xl bg-white border border-[#EAE6DF] p-3 sm:p-4 flex flex-col justify-between cursor-pointer hover:border-sage transition-all shadow-sm min-h-[110px]';
-          card.onclick = () => openPillarDetail(pillar.id);
-          card.innerHTML = `
-            <div class="text-xl">${pillar.icon}</div>
-            <div>
-              <div class="text-xs sm:text-sm font-bold text-ink leading-snug">${pillar.title}</div>
-              <div class="text-[11px] text-sage-dark font-semibold mt-1">${done} / 8</div>
-            </div>
-          `;
-        }
-        grid.appendChild(card);
+      let totalDone = 0;
+      const pillarCells = PILLARS.map((p) => {
+        let done = 0;
+        p.steps.forEach((_, idx) => {
+          if (state.mandalaChecks?.[`${p.id}_${idx}`]) done++;
+        });
+        totalDone += done;
+        const pct = Math.round((done / p.steps.length) * 100);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => openPillarDetail(p.id);
+        btn.className = 'bg-white hover:bg-cream border border-[#EAE6DF] rounded-2xl p-3 sm:p-4 text-left shadow-sm transition-all flex flex-col justify-between min-h-[104px]';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-lg sm:text-xl">${escapeHtml(p.icon)}</span>
+            <span class="text-[11px] font-bold text-sage-dark bg-sage-light px-2 py-0.5 rounded-full">${done}/8</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-ink leading-snug mt-2">${escapeHtml(p.title)}</div>
+          <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden mt-2 border border-[#EAE6DF]">
+            <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+        `;
+        return btn;
       });
 
-      document.getElementById('mandala-total-counter').textContent = `${totalDone} / 64`;
+      const order = [
+        pillarCells[0], pillarCells[1], pillarCells[2],
+        pillarCells[3], null, pillarCells[4],
+        pillarCells[5], pillarCells[6], pillarCells[7]
+      ];
+
+      order.forEach((cell) => {
+        if (!cell) {
+          const center = document.createElement('div');
+          center.className = 'bg-terracotta text-white rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-sm';
+          center.innerHTML = `
+            <span class="text-[10px] uppercase tracking-wider opacity-85 font-semibold">Cel 2027</span>
+            <span class="text-xs sm:text-sm font-bold leading-tight mt-1">Pokochać siebie i swoje życie</span>
+          `;
+          grid.appendChild(center);
+        } else {
+          grid.appendChild(cell);
+        }
+      });
+
+      const totalCounter = document.getElementById('mandala-total-counter');
+      if (totalCounter) totalCounter.textContent = `${totalDone} / 64`;
 
       const notesWrap = document.getElementById('custom-notes-container');
       const notesList = document.getElementById('custom-notes-list');
-      if (state.customNotes.length) {
-        notesWrap.classList.remove('hidden');
-        notesList.innerHTML = state.customNotes.map((n, i) => `
-          <div class="flex items-center justify-between text-sm bg-cream p-2.5 rounded-xl border border-[#EAE6DF]">
-            <span>${n}</span>
-            <button onclick="removeCustomNote(${i})" class="text-xs text-ink-subtle hover:text-terracotta">Usuń</button>
-          </div>
-        `).join('');
-      } else {
-        notesWrap.classList.add('hidden');
+      const notes = Array.isArray(state.customNotes) ? state.customNotes : [];
+      if (notesWrap && notesList) {
+        if (!notes.length) {
+          notesWrap.classList.add('hidden');
+        } else {
+          notesWrap.classList.remove('hidden');
+          notesList.innerHTML = notes.map((n, idx) => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-[#EAE6DF] text-sm">
+              <span class="text-ink">${escapeHtml(n)}</span>
+              <button type="button" onclick="removeCustomNote(${idx})" class="text-xs text-ink-subtle hover:text-terracotta px-2">Usuń</button>
+            </div>
+          `).join('');
+        }
       }
     }
 
-    function addCustomNoteQuick() {
-      const note = prompt('Wpisz krótką notatkę do Mandali:');
-      if (!note || !note.trim()) return;
-      state.customNotes.push(note.trim());
-      saveState();
-      renderMandalaGrid();
-    }
-
-    function removeCustomNote(i) {
-      state.customNotes.splice(i, 1);
-      saveState();
-      renderMandalaGrid();
-    }
-
     function openPillarDetail(id) {
-      currentPillarId = id;
-      const pillar = PILLARS.find(p => p.id === id);
+      const pillar = PILLARS.find((p) => p.id === id);
       if (!pillar) return;
+      currentPillarId = id;
 
-      document.getElementById('mandala-grid-view').classList.add('hidden');
-      document.getElementById('mandala-detail-view').classList.remove('hidden');
+      document.getElementById('mandala-grid-view')?.classList.add('hidden');
+      document.getElementById('mandala-detail-view')?.classList.remove('hidden');
+
       document.getElementById('detail-icon').textContent = pillar.icon;
+      document.getElementById('detail-badge').textContent = `Filar ${pillar.id} z 8`;
       document.getElementById('detail-title').textContent = pillar.title;
-      document.getElementById('pillar-note-input').value = state.pillarNotes[id] || '';
 
-      const list = document.getElementById('detail-steps-list');
-      list.innerHTML = '';
       let done = 0;
-
-      pillar.steps.forEach((step, idx) => {
-        const key = `${id}_${idx}`;
-        const checked = !!state.mandalaChecks[key];
-        if (checked) done++;
-        const row = document.createElement('label');
-        row.className = 'flex items-center gap-3 p-3 rounded-xl bg-cream border border-[#EAE6DF] cursor-pointer';
-        row.innerHTML = `
-          <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-sage">
-          <span class="text-sm ${checked ? 'line-through text-ink-muted' : 'text-ink font-medium'}">${step}</span>
+      const list = document.getElementById('detail-steps-list');
+      list.innerHTML = pillar.steps.map((step, idx) => {
+        const isDone = !!state.mandalaChecks?.[`${pillar.id}_${idx}`];
+        if (isDone) done++;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-[#EAE6DF]">
+            <span class="text-sm ${isDone ? 'text-sage-dark font-medium' : 'text-ink'}">${escapeHtml(step)}</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isDone ? 'bg-sage-light text-sage-dark' : 'bg-white text-ink-subtle border border-[#EAE6DF]'}">${isDone ? 'W toku' : 'Krok'}</span>
+          </div>
         `;
-        row.querySelector('input').addEventListener('change', (e) => {
-          state.mandalaChecks[key] = e.target.checked;
-          saveState();
-          openPillarDetail(id);
-        });
-        list.appendChild(row);
-      });
+      }).join('');
 
-      document.getElementById('detail-progress-text').textContent = `${done}/8`;
-      document.getElementById('detail-progress-bar').style.width = `${(done / 8) * 100}%`;
+      const pct = Math.round((done / pillar.steps.length) * 100);
+      document.getElementById('detail-progress-text').textContent = `${done}/${pillar.steps.length}`;
+      document.getElementById('detail-progress-bar').style.width = `${pct}%`;
+
+      const noteEl = document.getElementById('pillar-note-input');
+      if (noteEl) noteEl.value = state.pillarNotes?.[pillar.id] || '';
     }
 
     function closePillarDetail() {
       currentPillarId = null;
-      document.getElementById('mandala-detail-view').classList.add('hidden');
-      document.getElementById('mandala-grid-view').classList.remove('hidden');
+      document.getElementById('mandala-detail-view')?.classList.add('hidden');
+      document.getElementById('mandala-grid-view')?.classList.remove('hidden');
       renderMandalaGrid();
     }
 
     function savePillarNote(val) {
-      if (currentPillarId == null) return;
+      if (!currentPillarId) return;
+      state.pillarNotes = state.pillarNotes || {};
       state.pillarNotes[currentPillarId] = val;
       saveState();
+    }
+
+    function addCustomNoteQuick() {
+      const input = prompt('Dodaj krótki cel lub notatkę do Mandali:');
+      if (!input || !input.trim()) return;
+      state.customNotes = Array.isArray(state.customNotes) ? state.customNotes : [];
+      state.customNotes.unshift(input.trim());
+      saveState();
+      renderMandalaGrid();
+      showToast('Dodano notatkę.');
+    }
+
+    function removeCustomNote(idx) {
+      state.customNotes.splice(idx, 1);
+      saveState();
+      renderMandalaGrid();
+    }
+
+    function renderNutritionTab() {
+      const waterEl = document.getElementById('water-counter');
+      if (waterEl) waterEl.textContent = `${state.water || 0} / 8`;
+      const stepsEl = document.getElementById('steps-input');
+      if (stepsEl && document.activeElement !== stepsEl) stepsEl.value = state.steps || '';
+      const mealEl = document.getElementById('meal-plan-notes');
+      if (mealEl && document.activeElement !== mealEl) mealEl.value = state.mealNotes || '';
     }
 
     function changeWater(delta) {
@@ -1132,55 +1327,107 @@
       saveState();
     }
 
-    function renderNutritionTab() {
-      document.getElementById('water-counter').textContent = `${state.water || 0} / 8`;
-      document.getElementById('steps-input').value = state.steps || '';
-      document.getElementById('meal-plan-notes').value = state.mealNotes || '';
+    function saveDailyWins(val) {
+      const day = getDayData(state.selectedDate);
+      day.wins = val;
+      saveState();
     }
 
-    function loadFinanseV2() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(FIN_STORAGE_KEY) || '{}');
-        if (!saved.paypoCleanDate) {
-          saved.paypoCleanDate = '2026-12-13';
-          localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-        }
-        const incEl = document.getElementById('fin-income-input');
-        const paypoEl = document.getElementById('fin-paypo-balance');
-        const cushionEl = document.getElementById('fin-cushion-balance');
-        const bufferEl = document.getElementById('fin-buffer-balance');
-        if (incEl && saved.income !== undefined) incEl.value = saved.income;
-        if (paypoEl && saved.paypo !== undefined) paypoEl.value = saved.paypo;
-        if (cushionEl && saved.cushion !== undefined) cushionEl.value = saved.cushion;
-        if (bufferEl && saved.buffer !== undefined) bufferEl.value = saved.buffer;
-      } catch (e) {}
-      updateFinanseCalc();
-      renderFinExpenses();
+    function addExtraDayTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('extra-task-input');
+      const text = input?.value.trim();
+      if (!text) return;
+      const day = getDayData(state.selectedDate);
+      day.extraTasks = day.extraTasks || [];
+      day.extraTasks.push({ text, done: false });
+      input.value = '';
+      saveState();
+      renderDayTab();
+    }
+
+    function resetDayTasks() {
+      state.days[state.selectedDate] = { habitDone: {}, wins: '', extraTasks: [] };
+      saveState();
+      renderDayTab();
+      showToast('Wyczyszczono ten dzień.');
+    }
+
+    function saveGcalUrl() {
+      const input = document.getElementById('gcal-embed-url');
+      state.gcalUrl = input?.value.trim() || '';
+      saveState();
+      renderDayTab();
+      showToast('Zapisano widok kalendarza.');
+    }
+
+    function toggleMandalaPicker() {
+      const picker = document.getElementById('mandala-habit-picker');
+      const list = document.getElementById('mandala-picker-list');
+      if (!picker || !list) return;
+      const willOpen = picker.classList.contains('hidden');
+      picker.classList.toggle('hidden', !willOpen);
+      if (!willOpen) return;
+
+      list.innerHTML = PILLARS.flatMap((p) =>
+        p.steps.map((step) => `
+          <button type="button" onclick="addMandalaStepToDay(${JSON.stringify(step)})" class="text-left text-xs p-2.5 rounded-xl bg-white hover:bg-sage-light/60 border border-[#EAE6DF] text-ink transition-colors">
+            <span class="text-ink-subtle mr-1">${escapeHtml(p.icon)}</span>${escapeHtml(step)}
+          </button>
+        `)
+      ).join('');
+    }
+
+    function addMandalaStepToDay(stepText) {
+      const day = getDayData(state.selectedDate);
+      day.extraTasks = day.extraTasks || [];
+      day.extraTasks.push({ text: stepText, done: false });
+      saveState();
+      renderDayTab();
+      showToast('Dodano krok z Mandali do dnia.');
     }
 
     function getFinanseData() {
       try {
-        return JSON.parse(localStorage.getItem(FIN_STORAGE_KEY) || '{}');
+        return JSON.parse(localStorage.getItem(FIN_STORAGE_KEY) || '{}') || {};
       } catch (e) {
         return {};
       }
     }
 
-    function saveFinanseField(key, val) {
+    function loadFinanseV2() {
       const saved = getFinanseData();
-      saved[key] = val;
-      try {
+      if (!saved.paypoCleanDate) {
+        saved.paypoCleanDate = '2026-12-13';
         localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-      } catch (e) {}
+      }
+
+      const incEl = document.getElementById('fin-income-input');
+      const paypoEl = document.getElementById('fin-paypo-balance');
+      const cushionEl = document.getElementById('fin-cushion-balance');
+      const bufferEl = document.getElementById('fin-buffer-balance');
+      if (incEl && saved.income !== undefined) incEl.value = saved.income;
+      if (paypoEl && saved.paypo !== undefined) paypoEl.value = saved.paypo;
+      if (cushionEl && saved.cushion !== undefined) cushionEl.value = saved.cushion;
+      if (bufferEl && saved.buffer !== undefined) bufferEl.value = saved.buffer;
+
+      renderFinExpenses();
       updateFinanseCalc();
     }
 
-    function removeFinExpense(id) {
+    function saveFinanseField(key, val) {
       const saved = getFinanseData();
-      saved.expenses = (saved.expenses || []).filter(item => item.id !== id);
+      saved[key] = val;
       localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-      renderFinExpenses();
       updateFinanseCalc();
+    }
+
+    function resetPaypoStreakOnPurchase() {
+      const saved = getFinanseData();
+      saved.paypoCleanDate = new Date().toISOString().slice(0, 10);
+      localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
+      updateFinanseCalc();
+      showToast('Wyzerowano licznik dni bez PayPo.');
     }
 
     function renderFinExpenses() {
@@ -1196,143 +1443,159 @@
       };
 
       if (!expenses.length) {
-        list.innerHTML = '<div class="text-xs text-ink-subtle text-center py-3">Brak wpisów w tym miesiącu.</div>';
+        list.innerHTML = '<div class="text-xs text-ink-subtle text-center py-4">Brak wpisów w tym miesiącu.</div>';
         return;
       }
 
-      list.innerHTML = expenses.map(item => `
-        <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-cream border border-[#EAE6DF] text-xs">
+      list.innerHTML = expenses.map((exp, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-[#EAE6DF] text-xs">
           <div class="min-w-0">
-            <span class="font-semibold text-ink">${item.title}</span>
-            <span class="text-ink-muted ml-1.5">· ${labels[item.cat] || item.cat} (${item.date})</span>
+            <span class="font-semibold text-ink">${escapeHtml(exp.title)}</span>
+            <span class="ml-2 px-2 py-0.5 rounded-full bg-white border border-[#EAE6DF] text-ink-muted">${escapeHtml(labels[exp.cat] || exp.cat)}</span>
+            <span class="ml-1.5 text-ink-subtle">${escapeHtml(exp.date || '')}</span>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <span class="font-bold text-ink">${Number(item.amount).toLocaleString('pl-PL', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} zł</span>
-            <button onclick="removeFinExpense(${item.id})" class="text-ink-subtle hover:text-terracotta">Usuń</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-bold text-ink">${Number(exp.amount || 0).toLocaleString('pl-PL')} zł</span>
+            <button type="button" onclick="deleteFinExpense(${idx})" class="text-ink-subtle hover:text-terracotta">✕</button>
           </div>
         </div>
       `).join('');
     }
 
-    function updateFinanseCalc() {
-      const incEl = document.getElementById('fin-income-input');
-      if (!incEl) return;
-      const income = parseFloat(incEl.value) || 0;
+    function deleteFinExpense(idx) {
       const saved = getFinanseData();
-      saved.income = incEl.value;
-      try {
-        localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-      } catch (e) {}
+      const expenses = Array.isArray(saved.expenses) ? saved.expenses : [];
+      expenses.splice(idx, 1);
+      saved.expenses = expenses;
+      localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
+      renderFinExpenses();
+      updateFinanseCalc();
+    }
+
+    function updateFinanseCalc() {
+      const saved = getFinanseData();
+      const incEl = document.getElementById('fin-income-input');
+      const income = incEl ? (parseFloat(incEl.value) || 0) : (parseFloat(saved.income) || 0);
+      saved.income = incEl ? incEl.value : saved.income;
+      localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
 
       const floor = 6300;
       const surplus = Math.max(0, income - floor);
       const s70 = Math.round(surplus * 0.7);
       const s30 = Math.round(surplus * 0.3);
-
       const fmt = (n) => Math.round(n).toLocaleString('pl-PL') + ' zł';
-      document.getElementById('fin-surplus-val').textContent = fmt(surplus);
-      document.getElementById('fin-surplus-70').textContent = fmt(s70);
-      document.getElementById('fin-surplus-30').textContent = fmt(s30);
+
+      const surplusEl = document.getElementById('fin-surplus-val');
+      const s70El = document.getElementById('fin-surplus-70');
+      const s30El = document.getElementById('fin-surplus-30');
+      if (surplusEl) surplusEl.textContent = fmt(surplus);
+      if (s70El) s70El.textContent = fmt(s70);
+      if (s30El) s30El.textContent = fmt(s30);
 
       const expenses = Array.isArray(saved.expenses) ? saved.expenses : [];
       const sums = { food: 0, fun: 0, paypo: 0, cushion: 0 };
-      expenses.forEach(e => {
-        if (sums[e.cat] !== undefined) sums[e.cat] += parseFloat(e.amount) || 0;
+      expenses.forEach((e) => {
+        const amt = parseFloat(e.amount) || 0;
+        if (sums[e.cat] !== undefined) sums[e.cat] += amt;
       });
 
       const limits = { food: 1485, fun: 500, paypo: 1000, cushion: 800 };
-      ['food', 'fun', 'paypo', 'cushion'].forEach(k => {
-        const pct = Math.min(100, Math.round((sums[k] / limits[k]) * 100));
-        const limEl = document.getElementById(`fin-lim-${k}`);
-        const barEl = document.getElementById(`fin-bar-${k}`);
-        if (limEl) limEl.textContent = `${fmt(sums[k])} / ${limits[k].toLocaleString('pl-PL')} zł`;
-        if (barEl) barEl.style.width = `${pct}%`;
-      });
+      const setBar = (key, limId, barId, label) => {
+        const limEl = document.getElementById(limId);
+        const barEl = document.getElementById(barId);
+        if (limEl) limEl.textContent = `${Math.round(sums[key]).toLocaleString('pl-PL')} / ${lim.toLocaleString('pl-PL')} zł`;
+        if (barEl) barEl.style.width = `${Math.min(100, (sums[key] / label) * 100)}%`;
+      };
+      setBar('food', 'fin-lim-food', 'fin-bar-food', limits.food);
+      setBar('fun', 'fin-lim-fun', 'fin-bar-fun', limits.fun);
+      setBar('paypo', 'fin-lim-paypo', 'fin-bar-paypo', limits.paypo);
+      setBar('cushion', 'fin-lim-cushion', 'fin-bar-cushion', limits.cushion);
 
-      const fixedBase = 2515;
-      const variableSpent = sums.food + sums.fun + sums.paypo + sums.cushion;
-      const remainingBase = floor - fixedBase - variableSpent;
-      const spentEl = document.getElementById('fin-spent-total');
-      const remEl = document.getElementById('fin-base-remaining');
-      if (spentEl) spentEl.textContent = fmt(fixedBase + variableSpent);
-      if (remEl) {
-        remEl.textContent = fmt(remainingBase);
-        remEl.className = `text-sm font-bold ${remainingBase < 0 ? 'text-terracotta-dark' : 'text-ink'}`;
+      const totalSpent = sums.food + sums.fun + sums.paypo + sums.cushion;
+      const spentTotalEl = document.getElementById('fin-spent-total');
+      if (spentTotalEl) spentTotalEl.textContent = fmt(totalSpent);
+      const baseRemEl = document.getElementById('fin-base-remaining');
+      if (baseRemEl) baseRemEl.textContent = fmt(Math.max(0, 6300 - 2515 - totalSpent));
+
+      const paypoBal = parseFloat(saved.paypo) || 0;
+      const etaEl = document.getElementById('fin-paypo-eta');
+      if (etaEl) {
+        if (paypoBal <= 0) {
+          etaEl.textContent = 'PayPo wyzerowane — świetna robota!';
+        } else {
+          const months = Math.max(1, Math.ceil(paypoBal / 1000));
+          etaEl.textContent = `Szacowany czas spłaty: ~${months} mies. (przy 1 000 zł/mies.)`;
+        }
       }
 
-      const cushionVal = parseFloat(saved.cushion) || 0;
-      const cushionTarget = 18900;
-      const cushionPct = Math.min(100, Math.round((cushionVal / cushionTarget) * 100));
-      const cPctEl = document.getElementById('fin-cushion-pct');
-      const cBarEl = document.getElementById('fin-cushion-bar');
-      if (cPctEl) cPctEl.textContent = `${cushionPct}%`;
-      if (cBarEl) cBarEl.style.width = `${cushionPct}%`;
-
-      const bufferVal = parseFloat(saved.buffer) || 0;
-      const bufStatusEl = document.getElementById('fin-buffer-status');
-      if (bufStatusEl) {
-        bufStatusEl.textContent = bufferVal >= 1500 ? 'gotowy na dołek' : `${Math.round((bufferVal / 1500) * 100)}% z 1 500 zł`;
+      const nextStepEl = document.getElementById('fin-paypo-next-step');
+      if (nextStepEl) {
+        nextStepEl.textContent = paypoBal <= 0
+          ? 'Stan po wyzerowaniu PayPo: 1 000 zł + 70% górki kieruj na poduszkę / bufor lub nadpłatę Credit Agricole.'
+          : 'Po wyzerowaniu PayPo: 1 000 zł + 70% górki kieruj na poduszkę / bufor lub nadpłatę Credit Agricole.';
       }
 
       const streakEl = document.getElementById('fin-paypo-streak');
       if (streakEl) {
-        const lastClean = saved.paypoCleanDate ? new Date(saved.paypoCleanDate + 'T12:00:00') : null;
-        let days = 0;
-        if (lastClean && !Number.isNaN(lastClean.getTime())) {
-          const today = new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00');
-          days = Math.max(0, Math.round((today - lastClean) / (1000 * 60 * 60 * 24)));
-        }
-        streakEl.textContent = `${days} ${days === 1 ? 'dzień' : 'dni'} bez PayPo`;
+        const cleanDate = saved.paypoCleanDate ? new Date(saved.paypoCleanDate + 'T12:00:00') : null;
+        const todayMid = new Date(new Date().toISOString().slice(0, 10) + 'T12:00:00');
+        const days = cleanDate && !Number.isNaN(cleanDate.getTime())
+          ? Math.max(0, Math.round((todayMid - cleanDate) / 86400000))
+          : 0;
+        streakEl.textContent = `${days} dni bez PayPo`;
       }
 
-      const paypoVal = parseFloat(saved.paypo) || 0;
-      const etaEl = document.getElementById('fin-paypo-eta');
-      if (etaEl) {
-        if (paypoVal <= 0) {
-          etaEl.textContent = 'PayPo wyzerowane — świetna robota!';
-        } else {
-          const monthlyAttack = 1000 + s70;
-          const months = Math.max(1, Math.ceil(paypoVal / monthlyAttack));
-          etaEl.textContent = `Szacowany czas spłaty: ~${months} mies.`;
-        }
-      }
+      const cushionBal = parseFloat(saved.cushion) || 0;
+      const cushionPct = Math.min(100, Math.round((cushionBal / 18900) * 100));
+      const cushionPctEl = document.getElementById('fin-cushion-pct');
+      const cushionBarEl = document.getElementById('fin-cushion-bar');
+      if (cushionPctEl) cushionPctEl.textContent = `${cushionPct}%`;
+      if (cushionBarEl) cushionBarEl.style.width = `${cushionPct}%`;
+
+      const bufferBal = parseFloat(saved.buffer) || 0;
+      const bufferPct = Math.min(100, Math.round((bufferBal / 1500) * 100));
+      const bufferPctEl = document.getElementById('fin-buffer-pct');
+      const bufferBarEl = document.getElementById('fin-buffer-bar');
+      if (bufferPctEl) bufferPctEl.textContent = `${bufferPct}% z 1 500 zł`;
+      if (bufferBarEl) bufferBarEl.style.width = `${bufferPct}%`;
     }
 
-    function markPaypoCleanToday() {
+    function resetFinanseMonth() {
       const saved = getFinanseData();
-      saved.paypoCleanDate = new Date().toISOString().slice(0, 10);
-      try {
-        localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-      } catch (e) {}
+      saved.income = '';
+      saved.expenses = [];
+      localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
+      const incEl = document.getElementById('fin-income-input');
+      if (incEl) incEl.value = '';
+      renderFinExpenses();
       updateFinanseCalc();
-      showToast('Zapisano dzień bez PayPo.');
-    }
-
-    function resetPaypoStreakOnPurchase() {
-      const saved = getFinanseData();
-      saved.paypoCleanDate = new Date().toISOString().slice(0, 10);
-      try {
-        localStorage.setItem(FIN_STORAGE_KEY, JSON.stringify(saved));
-      } catch (e) {}
-      updateFinanseCalc();
-      showToast('Wyzerowano serię dni bez PayPo.');
+      showToast('Rozpoczęto nowy miesiąc w finansach.');
     }
 
     function renderVisionBoard() {
-      const grid = document.getElementById('vision-grid');
-      grid.innerHTML = '';
-      (state.visionItems || []).forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm flex flex-col justify-between';
-        card.innerHTML = `
-          <div>
-            <div class="text-sm font-bold text-ink">${item.title}</div>
-            <p class="text-xs text-ink-muted mt-1.5">${item.desc}</p>
-          </div>
-          <button onclick="removeVisionItem(${idx})" class="mt-4 self-end text-[11px] text-ink-subtle hover:text-terracotta">Usuń</button>
-        `;
-        grid.appendChild(card);
-      });
+      const { totalDone } = getMandalaFocusSummary();
+      const ctxEl = document.getElementById('vb-mandala-context');
+      if (ctxEl) ctxEl.textContent = `Mandala: ${totalDone} / 64 kroków`;
+
+      const vi = state.visionInterview || { q1: '', q2: '', q3: '' };
+      const q1 = document.getElementById('vb-q1');
+      const q2 = document.getElementById('vb-q2');
+      const q3 = document.getElementById('vb-q3');
+      if (q1 && document.activeElement !== q1) q1.value = vi.q1 || '';
+      if (q2 && document.activeElement !== q2) q2.value = vi.q2 || '';
+      if (q3 && document.activeElement !== q3) q3.value = vi.q3 || '';
+      renderPinterestLinks();
+
+      const genWrap = document.getElementById('vb-generated-wrap');
+      const genImg = document.getElementById('vb-generated-img');
+      if (genWrap && genImg) {
+        if (state.visionGeneratedImage) {
+          genImg.src = state.visionGeneratedImage;
+          genWrap.classList.remove('hidden');
+        } else {
+          genWrap.classList.add('hidden');
+        }
+      }
     }
 
     function addVisionItem() {
@@ -1353,6 +1616,267 @@
     function saveNotebook(val) {
       state.notebook = val;
       saveState();
+    }
+
+    function getWeekKey(dateObj = new Date()) {
+      const d = new Date(Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function buildCompassContextSnapshot() {
+      const mandalaDone = Object.values(state.mandalaChecks || {}).filter(Boolean).length;
+      const fin = getFinanseData();
+      const expenses = Array.isArray(fin.expenses) ? fin.expenses : [];
+      const spentSum = expenses.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0);
+
+      const now = new Date();
+      const last7Days = [];
+      let habitChecks7d = 0;
+      let habitTotal7d = 0;
+      const winsList = [];
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const day = state.days?.[key];
+        last7Days.push(key);
+        if (day) {
+          if (day.wins && day.wins.trim()) winsList.push(`${key.slice(5)}: ${day.wins.trim()}`);
+          const hCount = state.habits.length;
+          habitTotal7d += hCount;
+          habitChecks7d += Object.values(day.habitDone || {}).filter(Boolean).length;
+        } else {
+          habitTotal7d += state.habits.length;
+        }
+      }
+
+      const lastClean = fin.paypoCleanDate ? new Date(fin.paypoCleanDate + 'T12:00:00') : null;
+      const paypoDays = lastClean && !Number.isNaN(lastClean.getTime())
+        ? Math.max(0, Math.round((new Date(now.toISOString().slice(0, 10) + 'T12:00:00') - lastClean) / 86400000))
+        : 0;
+
+      return {
+        mandalaDone,
+        habitChecks7d,
+        habitTotal7d,
+        habitPct7d: habitTotal7d ? Math.round((habitChecks7d / habitTotal7d) * 100) : 0,
+        winsList,
+        water: state.water || 0,
+        steps: state.steps || 'brak',
+        paypoBalance: fin.paypo || '0',
+        paypoDays,
+        cushionBalance: fin.cushion || '0',
+        bufferBalance: fin.buffer || '0',
+        expensesCount: expenses.length,
+        spentSum: Math.round(spentSum)
+      };
+    }
+
+    function generateWeeklySummaryData() {
+      const snap = buildCompassContextSnapshot();
+      const succeeded = [];
+      const worked = [];
+      const struggled = [];
+
+      if (snap.paypoDays >= 7) succeeded.push(`Seria ${snap.paypoDays} dni bez nowych zakupów w PayPo.`);
+      if (snap.winsList.length) succeeded.push(`Zapisane małe sukcesy: ${snap.winsList.slice(0, 2).join(' · ')}.`);
+      if (snap.mandalaDone > 0) succeeded.push(`Postęp w Mandali 2027: ${snap.mandalaDone}/64 kroków.`);
+      if (!succeeded.length) succeeded.push('Utrzymujesz kompas pod ręką i wracasz do przeglądu.');
+
+      if (snap.habitPct7d >= 50) worked.push(`Codzienne nawyki na poziomie ${snap.habitPct7d}% (${snap.habitChecks7d}/${snap.habitTotal7d}).`);
+      else worked.push('Podział finansów na bazę 6 300 zł i „górkę” 70/30.');
+      if (snap.expensesCount > 0) worked.push(`Kontrola wpisów w tym miesiącu (${snap.expensesCount} pozycji, ${snap.spentSum} zł).`);
+
+      if (snap.habitPct7d < 50) struggled.push(`Nawyki w ostatnich 7 dniach: ${snap.habitPct7d}% — warto zejść do wersji minimum na gorsze dni.`);
+      if (Number(snap.paypoBalance) > 0) struggled.push(`Saldo PayPo nadal wynosi ${snap.paypoBalance} zł — trzymaj atak 1 000 zł + 70% górki.`);
+      if (!struggled.length) struggled.push('Brak wyraźnych blokad — pilnuj tylko backupu JSON w niedzielę.');
+
+      const conclusion = snap.habitPct7d >= 60
+        ? 'Konkluzja: rytm działa. Nie dokładaj nowych celów, tylko domknij bieżący tydzień.'
+        : 'Konkluzja: mniej ambicji na start dnia, więcej ciągłości w trybie minimum.';
+
+      return { succeeded, worked, struggled, conclusion };
+    }
+
+    function openWeeklySummaryModal(force = false) {
+      const weekKey = getWeekKey();
+      const modal = document.getElementById('weekly-summary-modal');
+      const body = document.getElementById('weekly-summary-body');
+      if (!modal || !body) return;
+
+      if (!force && state.lastWeeklySummaryWeek === weekKey) return;
+
+      const summary = generateWeeklySummaryData();
+      body.innerHTML = `
+        <div class="p-3 rounded-xl bg-sage-light/70 border border-[#D4E2D8]">
+          <div class="text-xs font-bold text-sage-dark mb-1">Co się udało</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.succeeded.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="p-3 rounded-xl bg-cream border border-[#EAE6DF]">
+          <div class="text-xs font-bold text-ink mb-1">Co działało</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.worked.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="p-3 rounded-xl bg-terracotta-light/70 border border-[#E8D6DA]">
+          <div class="text-xs font-bold text-terracotta-dark mb-1">Co nie działało / wymaga uwagi</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs">${summary.struggled.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <p class="text-xs font-semibold text-ink pt-1">${summary.conclusion}</p>
+      `;
+
+      state.lastWeeklySummaryWeek = weekKey;
+      saveState();
+      modal.classList.remove('hidden');
+    }
+
+    function closeWeeklySummaryModal() {
+      const modal = document.getElementById('weekly-summary-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveWeeklySummaryToChat() {
+      const s = generateWeeklySummaryData();
+      const text = [
+        `Podsumowanie tygodnia (${getWeekKey()}):`,
+        `• Udało się: ${s.succeeded.join(' ')}`,
+        `• Działało: ${s.worked.join(' ')}`,
+        `• Nie działało: ${s.struggled.join(' ')}`,
+        s.conclusion
+      ].join('\n');
+      state.notebookChat = Array.isArray(state.notebookChat) ? state.notebookChat : [];
+      state.notebookChat.push({
+        id: Date.now(),
+        role: 'mentor',
+        text,
+        time: new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveState();
+      renderNotebookChat();
+      closeWeeklySummaryModal();
+      showToast('Zapisano podsumowanie w czacie.');
+    }
+
+    function buildLocalMentorReply(userText, snap) {
+      const t = (userText || '').toLowerCase();
+      if (t.includes('paypo') || t.includes('dług') || t.includes('dlug')) {
+        return `Masz ${snap.paypoDays} dni bez nowych transakcji w PayPo (saldo: ${snap.paypoBalance || 0} zł). Trzymaj bazę 6 300 zł i kieruj 70% górki na spłatę — nie dokładaj nowych pozycji.`;
+      }
+      if (t.includes('poduszk') || t.includes('bufor') || t.includes('gotów') || t.includes('gotow')) {
+        return `Poduszka: ${snap.cushionBalance || 0} zł, bufor na chudszy miesiąc: ${snap.bufferBalance || 0} zł. Najpierw stały przelew na poduszkę, a nadwyżki z górki niech domykają bufor.`;
+      }
+      return `Widzę Twoje postępy: Mandala ${snap.mandalaDone}/64, nawyki (7 dni) ${snap.habitPct7d}%, PayPo bez nowych zakupów ${snap.paypoDays} dni. Konkluzja z Twojego wpisu: zapisz to jako 1 mały krok na jutro bez presji.`;
+    }
+
+    async function sendNotebookChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('notebook-chat-input');
+      const btn = document.getElementById('notebook-chat-send');
+      const text = input?.value.trim();
+      if (!text) return;
+
+      state.notebookChat = Array.isArray(state.notebookChat) ? state.notebookChat : [];
+      const time = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+      state.notebookChat.push({ id: Date.now(), role: 'user', text, time });
+      input.value = '';
+      saveState();
+      renderNotebookChat();
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '...';
+      }
+
+      const snap = buildCompassContextSnapshot();
+      let reply = buildLocalMentorReply(text, snap);
+
+      const apiKey = '';
+      if (apiKey) {
+        try {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const historyContents = state.notebookChat.slice(-8).map(m => ({
+            role: m.role === 'user' ? 'user' : 'model',
+            parts: [{ text: m.text }]
+          }));
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{
+                  text: `Jesteś wspierającym mentorem w aplikacji Mój kompas. Odpowiadaj po polsku, krótko i konkretnie. Uwzględniaj aktualny stan: ${JSON.stringify(snap)}.`
+                }]
+              },
+              contents: historyContents
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (aiText && aiText.trim()) reply = aiText.trim();
+          }
+        } catch (err) {}
+      }
+
+      state.notebookChat.push({
+        id: Date.now() + 1,
+        role: 'mentor',
+        text: reply,
+        time: new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveState();
+      renderNotebookChat();
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Wyślij';
+      }
+    }
+
+    function clearNotebookChat() {
+      state.notebookChat = [];
+      saveState();
+      renderNotebookChat();
+      showToast('Wyczyszczono historię czatu.');
+    }
+
+    function renderNotebookChat() {
+      const container = document.getElementById('notebook-chat-messages');
+      if (!container) return;
+
+      if (!Array.isArray(state.notebookChat) || !state.notebookChat.length) {
+        if (state.notebook && state.notebook.trim()) {
+          state.notebookChat = [{
+            id: Date.now(),
+            role: 'user',
+            text: state.notebook.trim(),
+            time: 'wcześniej'
+          }];
+          saveState();
+        }
+      }
+
+      const msgs = state.notebookChat || [];
+      if (!msgs.length) {
+        container.innerHTML = '<div class="text-xs text-ink-subtle text-center py-8">Napisz pierwszą wiadomość — mentor uwzględni Twoje postępy z Dnia, Mandali i Finansów.</div>';
+        return;
+      }
+
+      container.innerHTML = msgs.map(m => {
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${isUser ? 'bg-terracotta text-white' : 'bg-cream border border-[#EAE6DF] text-ink'}">
+              <div>${escapeHtml(m.text)}</div>
+              <div class="text-[10px] mt-1 ${isUser ? 'text-white/75' : 'text-ink-subtle'} text-right">${escapeHtml(m.time || '')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
     }
 
     function exportData() {
@@ -1383,7 +1907,7 @@
           renderNutritionTab();
           renderVisionBoard();
           loadFinanseV2();
-          document.getElementById('notebook-textarea').value = state.notebook || '';
+          renderNotebookChat();
           showToast('Wczytano backup.');
         } catch (e) {
           showToast('Nie udało się wczytać pliku backupu.');
@@ -1398,8 +1922,9 @@
       renderMandalaGrid();
       renderNutritionTab();
       renderVisionBoard();
-      document.getElementById('notebook-textarea').value = state.notebook || '';
+      renderNotebookChat();
       switchTab(state.activeTab || 'dzien');
+      openWeeklySummaryModal(false);
       if (window.lucide) lucide.createIcons();
     });
   </script>
