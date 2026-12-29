@@ -38,24 +38,26 @@
         body { background-color: #FAF8F5; color: #2D2A26; font-family: 'Inter', sans-serif; }
         .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0.5rem); }
         .hidden { display: none !important; }
+        html, body { overflow-x: hidden; }
+        button, input, textarea { touch-action: manipulation; }
     </style>
 </head>
 <body class="min-h-screen pb-24 md:pb-10 antialiased">
     <!-- GÓRNY PASEK -->
     <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/70">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
-            <div class="flex items-center gap-3">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 md:py-3 flex items-center justify-between gap-2 md:gap-3 flex-wrap">
+            <div class="flex items-center gap-2.5 md:gap-3">
                 <div class="w-9 h-9 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm">
                     <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg font-semibold leading-tight tracking-tight">Mój kompas</h1>
+                    <h1 class="text-base md:text-lg font-semibold leading-tight tracking-tight">Mój kompas</h1>
                     <p class="text-[11px] text-muted leading-none">2027 • v2.1 • Lokalne centrum</p>
                 </div>
             </div>
 
-            <!-- Nawigacja zawsze widoczna na górze -->
-            <nav class="flex items-center gap-1 bg-white p-1 rounded-2xl shadow-soft border border-stone-100 overflow-x-auto max-w-full">
+            <!-- Nawigacja górna (tylko tablet/desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-white p-1 rounded-2xl shadow-soft border border-stone-100 overflow-x-auto max-w-full">
                 <button onclick="switchTab('today')" data-nav="today" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
                     <i data-lucide="sun" class="w-4 h-4"></i> Dziś
                 </button>
@@ -74,14 +76,12 @@
             </nav>
 
             <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream border border-stone-200 text-xs font-medium text-muted hover:text-ink transition flex items-center gap-1.5">
-                <i data-lucide="save" class="w-3.5 h-3.5"></i> Kopia JSON
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Kopia JSON</span><span class="sm:hidden">Kopia</span>
             </button>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
-        <!-- 1. ZAKŁADKA: DZIŚ -->
-        <section id="tab-today" class="tab-content space-y-5">
+    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-5">
             <!-- Przypomnienie o hipotece (20-25 dzień miesiąca) -->
             <div id="mortgage-reminder" class="hidden bg-ochre-light/80 border border-ochre/40 rounded-2xl p-4 flex items-center gap-3 text-xs text-ink">
                 <span class="text-lg">🏠</span>
@@ -367,9 +367,18 @@
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark">Wiszę rodzicom</p>
                     <p id="bucket-parents-debt" class="text-2xl font-bold">4 500,00 zł</p>
                     <div class="flex items-center gap-1.5 pt-1">
-                        <input type="number" id="input-parents-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="w-24 bg-cream border border-stone-200 rounded-lg px-2 py-1 text-xs outline-none focus:border-ochre">
-                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', -1)" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-xs font-bold hover:bg-sage hover:text-white transition" title="Odejmij">−</button>
-                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', 1)" class="px-2.5 py-1 rounded-lg bg-rose-light text-rose-dark text-xs font-bold hover:bg-rose hover:text-white transition" title="Dodaj">+</button>
+                        <input type="number" id="input-parents-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="flex-1 min-w-0 bg-cream border border-stone-200 rounded-xl px-2.5 py-2 text-xs outline-none focus:border-ochre">
+                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', -1)" class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark text-sm font-bold hover:bg-sage hover:text-white transition flex items-center justify-center flex-shrink-0" title="Odejmij">−</button>
+                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', 1)" class="w-9 h-9 rounded-xl bg-rose-light text-rose-dark text-sm font-bold hover:bg-rose hover:text-white transition flex items-center justify-center flex-shrink-0" title="Dodaj">+</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">PayPo do spłaty</p>
+                    <p id="bucket-paypo-debt" class="text-2xl font-bold">3 000,00 zł</p>
+                    <div class="flex items-center gap-1.5 pt-1">
+                        <input type="number" id="input-paypo-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="flex-1 min-w-0 bg-cream border border-stone-200 rounded-xl px-2.5 py-2 text-xs outline-none focus:border-rose">
+                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', -1)" class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark text-sm font-bold hover:bg-sage hover:text-white transition flex items-center justify-center flex-shrink-0" title="Odejmij">−</button>
+                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', 1)" class="w-9 h-9 rounded-xl bg-rose-light text-rose-dark text-sm font-bold hover:bg-rose hover:text-white transition flex items-center justify-center flex-shrink-0" title="Dodaj">+</button>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
@@ -460,7 +469,28 @@
     </div>
 
     <!-- TOAST -->
-    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+    <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+    <!-- DOLNY PASEK NAWIGACJI (TELEFON) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/80 shadow-nav pb-safe">
+        <div class="grid grid-cols-5 px-1 py-1.5">
+            <button onclick="switchTab('today')" data-nav-mobile="today" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
+                <i data-lucide="sun" class="w-5 h-5"></i><span>Dziś</span>
+            </button>
+            <button onclick="switchTab('mandala')" data-nav-mobile="mandala" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
+                <i data-lucide="grid" class="w-5 h-5"></i><span>Mandala</span>
+            </button>
+            <button onclick="switchTab('vision')" data-nav-mobile="vision" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
+                <i data-lucide="sparkles" class="w-5 h-5"></i><span>Vision</span>
+            </button>
+            <button onclick="switchTab('food')" data-nav-mobile="food" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
+                <i data-lucide="utensils" class="w-5 h-5"></i><span>Jedzenie</span>
+            </button>
+            <button onclick="switchTab('finance')" data-nav-mobile="finance" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
+                <i data-lucide="wallet" class="w-5 h-5"></i><span>Finanse</span>
+            </button>
+        </div>
+    </nav>
 
     <script>
         const STORAGE_KEY = 'moj_kompas_v2_data';
@@ -553,6 +583,10 @@
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
                 const active = btn.dataset.nav === tab;
                 btn.className = `nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap ${active ? 'bg-sage text-white shadow-sm' : 'text-muted hover:text-ink hover:bg-cream'}`;
+            });
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                const active = btn.dataset.navMobile === tab;
+                btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition ${active ? 'text-sage-dark bg-sage-light/70' : 'text-muted hover:text-ink'}`;
             });
             if (tab === 'today') renderTodayTab();
             if (tab === 'mandala') renderMandalaTab();
