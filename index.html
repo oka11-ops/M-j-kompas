@@ -1719,7 +1719,8 @@
       const body = document.getElementById('weekly-summary-body');
       if (!modal || !body) return;
 
-      if (!force && state.lastWeeklySummaryWeek === weekKey) return;
+      const isSunday = new Date().getDay() === 0;
+      if (!force && (!isSunday || state.lastWeeklySummaryWeek === weekKey)) return;
 
       const summary = generateWeeklySummaryData();
       body.innerHTML = `
@@ -1891,28 +1892,39 @@
 
     function clearNotebookChat() {
       state.notebookChat = [];
+      state.notebook = '';
       saveState();
       renderNotebookChat();
       showToast('Wyczyszczono historię czatu.');
+    }
+
+    function deleteNotebookChatMessage(msgId) {
+      state.notebookChat = (state.notebookChat || []).filter(m => m.id !== msgId);
+      if (!state.notebookChat.length) {
+        state.notebook = '';
+      }
+      saveState();
+      renderNotebookChat();
+      showToast('Usunięto wiadomość.');
     }
 
     function renderNotebookChat() {
       const container = document.getElementById('notebook-chat-messages');
       if (!container) return;
 
-      if (!Array.isArray(state.notebookChat) || !state.notebookChat.length) {
-        if (state.notebook && state.notebook.trim()) {
-          state.notebookChat = [{
-            id: Date.now(),
-            role: 'user',
-            text: state.notebook.trim(),
-            time: 'wcześniej'
-          }];
-          saveState();
-        }
+      // Migracja jednorazowa — tylko gdy w tym stanie nie było jeszcze wyczyszczonego czatu
+      if (!Array.isArray(state.notebookChat) && state.notebook && state.notebook.trim()) {
+        state.notebookChat = [{
+          id: Date.now(),
+          role: 'user',
+          text: state.notebook.trim(),
+          time: 'wcześniej'
+        }];
+        state.notebook = '';
+        saveState();
       }
 
-      const msgs = state.notebookChat || [];
+      const msgs = Array.isArray(state.notebookChat) ? state.notebookChat : [];
       updateMentorStatusBadge();
       if (!msgs.length) {
         container.innerHTML = '<div class="text-xs text-ink-subtle text-center py-8">Napisz pierwszą wiadomość — porozmawiajmy na luzie albo o Twoich postępach.</div>';
@@ -1925,7 +1937,10 @@
           <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
             <div class="w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${isUser ? 'bg-terracotta text-white' : 'bg-cream border border-[#EAE6DF] text-ink'}">
               <div>${escapeHtml(m.text)}</div>
-              <div class="text-[10px] mt-1 ${isUser ? 'text-white/75' : 'text-ink-subtle'} text-right">${escapeHtml(m.time || '')}</div>
+              <div class="flex items-center justify-end gap-2 text-[10px] mt-1 ${isUser ? 'text-white/75' : 'text-ink-subtle'}">
+                <span>${escapeHtml(m.time || '')}</span>
+                <button type="button" onclick="deleteNotebookChatMessage(${Number(m.id) || 0})" class="hover:underline opacity-80 hover:opacity-100">Usuń</button>
+              </div>
             </div>
           </div>
         `;
