@@ -2,8 +2,8 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mój kompas — 2027</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mój kompas — Osobista aplikacja 2027</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,953 +16,835 @@
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         cream: '#FAF8F5',
-                        ink: '#2D2A26',
-                        muted: '#78716C',
-                        sage: { DEFAULT: '#7C9885', light: '#EBF2EE', dark: '#5A7563' },
-                        peach: { DEFAULT: '#D98A6C', light: '#FBECE6', dark: '#B86A4D' },
-                        sky: { DEFAULT: '#6C9BB8', light: '#E8F1F6', dark: '#4B7A96' },
-                        lavender: { DEFAULT: '#9B8AB4', light: '#F1EDF7', dark: '#766591' },
-                        ochre: { DEFAULT: '#C9A25B', light: '#FBF3E4', dark: '#A37E3B' },
-                        rose: { DEFAULT: '#C97B84', light: '#FAECEE', dark: '#A35A63' },
-                        olive: { DEFAULT: '#8F9B76', light: '#EFF2EA', dark: '#6C7754' }
-                    },
-                    boxShadow: {
-                        soft: '0 2px 12px rgba(45, 42, 38, 0.05)',
-                        nav: '0 -4px 16px rgba(45, 42, 38, 0.06)'
+                        sage: {
+                            50: '#F2F5F2',
+                            100: '#E2E9E1',
+                            200: '#C5D3C3',
+                            500: '#789276',
+                            600: '#5F785D',
+                            700: '#4B604A'
+                        },
+                        peach: { 50: '#FDF5F0', 100: '#F9E6DA', 600: '#B86B43' },
+                        lav: { 50: '#F6F3FA', 100: '#EBE3F5', 600: '#6D4C93' },
+                        skysoft: { 50: '#F0F6FA', 100: '#DCEBF4', 600: '#3D7396' },
+                        roseSoft: { 50: '#FBF2F4', 100: '#F5E0E5', 600: '#A65466' }
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #FAF8F5; color: #2D2A26; font-family: 'Inter', sans-serif; }
-        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0.5rem); }
-        .hidden { display: none !important; }
-        html, body { overflow-x: hidden; }
-        button, input, textarea { touch-action: manipulation; }
+        html, body { background-color: #FAF8F5; color: #292524; overflow-x: hidden; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
     </style>
 </head>
-<body class="min-h-screen pb-24 md:pb-10 antialiased">
-    <!-- GÓRNY PASEK -->
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/70">
-        <div class="max-w-5xl mx-auto px-4 py-2.5 md:py-3 flex items-center justify-between gap-2 md:gap-3 flex-wrap">
-            <div class="flex items-center gap-2.5 md:gap-3">
-                <div class="w-9 h-9 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm">
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Nagłówek -->
+    <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200/70">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
-                <div>
-                    <h1 class="text-base md:text-lg font-semibold leading-tight tracking-tight">Mój kompas</h1>
-                    <p class="text-[11px] text-muted leading-none">2027 • v2.1 • Lokalne centrum</p>
+                <div class="min-w-0">
+                    <h1 class="text-lg font-bold text-stone-800 leading-tight truncate">Mój kompas</h1>
+                    <p class="text-xs text-stone-500 truncate">2027 • v2.1 • Lokalne centrum</p>
                 </div>
             </div>
 
-            <!-- Nawigacja górna (tylko tablet/desktop) -->
-            <nav class="hidden md:flex items-center gap-1 bg-white p-1 rounded-2xl shadow-soft border border-stone-100 overflow-x-auto max-w-full">
-                <button onclick="switchTab('today')" data-nav="today" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="sun" class="w-4 h-4"></i> Dziś
-                </button>
-                <button onclick="switchTab('mandala')" data-nav="mandala" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="grid" class="w-4 h-4"></i> Mandala
-                </button>
-                <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> VisionBoard
-                </button>
-                <button onclick="switchTab('food')" data-nav="food" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="utensils" class="w-4 h-4"></i> Odżywianie
-                </button>
-                <button onclick="switchTab('finance')" data-nav="finance" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="wallet" class="w-4 h-4"></i> Finanse
-                </button>
+            <!-- Nawigacja dla komputera / tabletu -->
+            <nav class="hidden md:flex items-center gap-1 bg-white/80 border border-stone-200/80 rounded-2xl p-1 shadow-sm">
+                <button type="button" onclick="switchTab('today')" data-tab-btn="today" class="tab-btn px-3 py-1.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">Dziś</button>
+                <button type="button" onclick="switchTab('mandala')" data-tab-btn="mandala" class="tab-btn px-3 py-1.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">Mandala</button>
+                <button type="button" onclick="switchTab('vision')" data-tab-btn="vision" class="tab-btn px-3 py-1.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">VisionBoard</button>
+                <button type="button" onclick="switchTab('food')" data-tab-btn="food" class="tab-btn px-3 py-1.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">Odżywianie</button>
+                <button type="button" onclick="switchTab('finance')" data-tab-btn="finance" class="tab-btn px-3 py-1.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100 transition">Finanse</button>
             </nav>
 
-            <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-cream border border-stone-200 text-xs font-medium text-muted hover:text-ink transition flex items-center gap-1.5">
-                <i data-lucide="save" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Kopia JSON</span><span class="sm:hidden">Kopia</span>
+            <button type="button" onclick="exportData()" title="Pobierz kopię zapasową JSON" class="p-2.5 rounded-xl bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition shadow-sm shrink-0">
+                <i data-lucide="save" class="w-4 h-4"></i>
             </button>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-5">
-            <!-- Przypomnienie o hipotece (20-25 dzień miesiąca) -->
-            <div id="mortgage-reminder" class="hidden bg-ochre-light/80 border border-ochre/40 rounded-2xl p-4 flex items-center gap-3 text-xs text-ink">
-                <span class="text-lg">🏠</span>
-                <p>Zbliża się <strong>25. dzień miesiąca</strong> — sprawdź, czy na koncie czeka <strong>1 732,64 zł</strong> na hipotekę.</p>
-            </div>
+    <!-- Główna treść -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-28 md:pb-12">
 
-            <!-- Kafelek Bez Monsterów + Słoik małych przyjemności -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                <div id="monster-card" class="md:col-span-8 bg-white rounded-2xl p-4 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-sage-light text-sage-dark flex flex-col items-center justify-center flex-shrink-0">
-                            <span id="monster-streak-count" class="text-xl font-bold leading-none">0</span>
-                            <span class="text-[10px] font-medium mt-0.5">dni</span>
+        <!-- ================= ZAKŁADKA: DZIŚ ================= -->
+        <section id="tab-today" class="space-y-4">
+            <!-- Górny pasek: Bez Monsterów (mniejsza) + Słoik małych przyjemności (prawy róg) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2 bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-sage-50 border border-sage-200/70 flex flex-col items-center justify-center shrink-0">
+                            <span id="monster-days" class="text-lg font-bold text-sage-700 leading-none">0</span>
+                            <span class="text-[10px] text-sage-600 font-medium">dni</span>
                         </div>
-                        <div>
-                            <span class="text-[10px] font-semibold uppercase tracking-wider text-sage-dark bg-sage-light px-2 py-0.5 rounded-full">Passa trwa</span>
-                            <h2 class="text-sm font-semibold mt-1">Bez Monsterów</h2>
-                            <p id="monster-meta" class="text-[11px] text-muted">Rekord: 0 dni</p>
+                        <div class="min-w-0">
+                            <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage-100 text-sage-700 mb-1">Passa trwa</span>
+                            <h2 class="text-base font-bold text-stone-800 leading-tight">Bez Monsterów</h2>
+                            <p class="text-xs text-stone-500 mt-0.5 truncate">Rekord: <span id="monster-record">0</span> dni • Start: <span id="monster-start"></span></p>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="confirmMonsterSlip()" class="px-3.5 py-2 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">Wypiłam</button>
-                        <button id="monster-undo-btn" onclick="undoMonsterSlip()" class="hidden px-3 py-2 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-xs font-medium text-muted">Cofnij</button>
-                    </div>
+                    <button type="button" onclick="resetMonsterStreak()" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-roseSoft-50 hover:bg-roseSoft-100 text-roseSoft-600 text-xs font-semibold border border-roseSoft-100 transition shrink-0">
+                        Wypiłam
+                    </button>
                 </div>
 
-                <!-- Klikalna grafika Słoika małych przyjemności -->
-                <button onclick="openPleasuresModal()" class="md:col-span-4 bg-white hover:bg-ochre-light/30 rounded-2xl p-3.5 shadow-soft border border-stone-100 hover:border-ochre/40 transition flex items-center gap-3 text-left group">
-                    <div class="w-14 h-14 flex-shrink-0 flex items-center justify-center">
-                        <svg viewBox="0 0 64 72" class="w-12 h-14 group-hover:scale-105 transition-transform" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Pokrywka słoika -->
-                            <rect x="19" y="5" width="26" height="8" rx="3" fill="#C9A25B"/>
-                            <rect x="17" y="11" width="30" height="4" rx="2" fill="#A37E3B"/>
-                            <!-- Szkło słoika -->
-                            <rect x="11" y="16" width="42" height="50" rx="12" fill="#FAF8F5" stroke="#D6CFC4" stroke-width="2.5"/>
-                            <!-- Odblask na szkle -->
-                            <path d="M18 24C16 29 16 41 18 48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                            <!-- Małe kolorowe "karteczki/perełki" przyjemności w środku -->
-                            <circle cx="24" cy="54" r="5" fill="#7C9885" fill-opacity="0.75"/>
-                            <circle cx="35" cy="56" r="4.5" fill="#D98A6C" fill-opacity="0.8"/>
-                            <circle cx="43" cy="51" r="4" fill="#9B8AB4" fill-opacity="0.75"/>
-                            <circle cx="28" cy="45" r="4" fill="#C9A25B" fill-opacity="0.8"/>
-                            <circle cx="38" cy="44" r="3.5" fill="#C97B84" fill-opacity="0.75"/>
-                            <circle cx="21" cy="49" r="3" fill="#6C9BB8" fill-opacity="0.7"/>
+                <!-- Słoik małych przyjemności -->
+                <button type="button" onclick="openJarModal()" class="bg-white rounded-3xl p-4 sm:p-5 border border-stone-200/70 shadow-sm hover:border-amber-300 hover:shadow-md transition flex items-center gap-3.5 text-left w-full">
+                    <div class="w-14 h-14 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 64 64" class="w-12 h-12">
+                            <rect x="20" y="6" width="24" height="7" rx="3" fill="#D6C7B2"/>
+                            <rect x="14" y="13" width="36" height="43" rx="11" fill="#FFFDF8" stroke="#E2D9CC" stroke-width="2.5"/>
+                            <circle cx="26" cy="46" r="4.5" fill="#F2B8A2"/>
+                            <circle cx="38" cy="45" r="5" fill="#B8D4BE"/>
+                            <circle cx="32" cy="37" r="4.2" fill="#D7C9EB"/>
+                            <circle cx="25" cy="34" r="3.2" fill="#F7DC94"/>
+                            <circle cx="40" cy="35" r="3.5" fill="#B6D8EE"/>
+                            <path d="M20 21 C20 19 22 18 24 18" stroke="#E9E2D8" stroke-width="2.5" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-xs font-semibold text-ink leading-tight">Słoik małych przyjemności</p>
-                        <p id="pleasures-count-label" class="text-[11px] text-muted mt-1">0 zapisanych chwil</p>
-                        <span class="inline-block text-[10px] font-medium text-ochre-dark mt-0.5">Kliknij, aby zajrzeć →</span>
+                        <h3 class="text-sm font-bold text-stone-800 leading-tight">Słoik małych przyjemności</h3>
+                        <p class="text-xs text-stone-500 mt-1"><span id="jar-count">0</span> zapisanych chwil</p>
+                        <p class="text-[11px] font-medium text-amber-700 mt-1">Kliknij, aby zajrzeć →</p>
                     </div>
                 </button>
             </div>
 
-            <!-- Woda + Nastrój -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-semibold text-sm flex items-center gap-2"><i data-lucide="droplets" class="w-4 h-4 text-sky-dark"></i> Woda dzisiaj</h3>
-                        <span id="water-label" class="text-xs font-semibold text-sky-dark bg-sky-light px-2.5 py-0.5 rounded-full">0 / 8 szklanek</span>
+            <!-- Woda i Nastrój -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2 text-stone-800 font-bold text-sm">
+                            <i data-lucide="droplets" class="w-4 h-4 text-skysoft-600"></i>
+                            <span>Woda dzisiaj</span>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-skysoft-50 text-skysoft-600">
+                            <span id="water-count">0</span> / 8 szklanek
+                        </span>
                     </div>
-                    <div id="water-glasses" class="flex flex-wrap gap-2"></div>
-                    <div class="flex gap-2 pt-1">
-                        <button onclick="changeWater(-1)" class="px-3 py-1.5 rounded-xl bg-cream border border-stone-200 text-xs font-medium hover:bg-stone-100">−1</button>
-                        <button onclick="changeWater(1)" class="px-4 py-1.5 rounded-xl bg-sky text-white text-xs font-semibold hover:bg-sky-dark">+1 szklanka</button>
+                    <div id="water-glasses" class="grid grid-cols-8 gap-1.5 mb-3"></div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeWater(-1)" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition">−1</button>
+                        <button type="button" onclick="changeWater(1)" class="px-4 py-2 min-h-[40px] rounded-xl bg-skysoft-600 hover:opacity-90 text-white text-xs font-semibold transition">+1 szklanka</button>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
-                    <h3 class="font-semibold text-sm flex items-center gap-2"><i data-lucide="smile" class="w-4 h-4 text-peach-dark"></i> Jak się dziś czujesz?</h3>
-                    <div id="mood-buttons" class="grid grid-cols-5 gap-2"></div>
-                    <div id="gentle-support-box" class="hidden bg-lavender-light/70 border border-lavender/30 rounded-xl p-3 text-xs text-ink">
-                        Gorszy dzień nie kasuje Twoich postępów. Dziś wystarczy woda, spacer z psem i odpoczynek bez wyrzutów sumienia.
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                    <div class="flex items-center gap-2 text-stone-800 font-bold text-sm mb-3">
+                        <i data-lucide="smile" class="w-4 h-4 text-amber-600"></i>
+                        <span>Jak się dziś czujesz?</span>
                     </div>
+                    <div id="mood-buttons" class="grid grid-cols-5 gap-2"></div>
                 </div>
             </div>
 
-            <!-- 20 minut dla domu + Masaż żuchwy -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex items-center justify-between flex-wrap gap-2">
+            <!-- Codzienna rutyna: dom i ja -->
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                <div class="flex items-start justify-between gap-2 mb-3">
                     <div>
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark bg-ochre-light px-2.5 py-0.5 rounded-full">Codzienna rutyna • dom i ja</span>
-                        <h3 id="home-zone-title" class="text-base font-semibold mt-1.5">Ładowanie...</h3>
+                        <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 mb-2">Codzienna rutyna • dom i ja</span>
+                        <h3 id="cleaning-zone" class="text-lg font-bold text-stone-800">Salon</h3>
                     </div>
-                    <span id="home-zone-day" class="text-xs text-muted"></span>
+                    <span id="cleaning-day-name" class="text-xs font-medium text-stone-400"></span>
                 </div>
-                <ul id="home-zone-tasks" class="space-y-1.5 text-xs text-ink/90"></ul>
+                <ul id="cleaning-tasks" class="text-sm text-stone-600 space-y-1 mb-4 list-disc list-inside marker:text-amber-500"></ul>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <div class="bg-cream rounded-2xl p-4 border border-stone-100 flex items-center justify-between gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Minutnik 20:00 Sprzątanie -->
+                    <div class="bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200/60 flex items-center justify-between gap-3">
                         <div>
-                            <p class="text-[11px] text-muted font-medium">Sprzątanie</p>
-                            <p id="timer-home-display" class="text-2xl font-bold tabular-nums mt-0.5">20:00</p>
+                            <p class="text-xs text-stone-500 font-medium">Sprzątanie</p>
+                            <p id="timer-clean-display" class="text-2xl font-bold text-stone-800 tabular-nums mt-0.5">20:00</p>
                         </div>
-                        <div class="flex gap-1.5">
-                            <button onclick="toggleTimer('home')" id="timer-home-btn" class="px-3 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark">Start</button>
-                            <button onclick="resetTimer('home')" class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs text-muted">↺</button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="timer-clean-btn" onclick="toggleTimer('clean')" class="px-4 py-2 min-h-[40px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">Start</button>
+                            <button type="button" onclick="resetTimer('clean')" title="Resetuj" class="p-2.5 min-h-[40px] min-w-[40px] rounded-xl bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="bg-cream rounded-2xl p-4 border border-stone-100 space-y-2">
+                    <!-- Minutnik 05:00 Masaż żuchwy + link -->
+                    <div class="bg-[#FAF8F5] rounded-2xl p-4 border border-stone-200/60">
                         <div class="flex items-center justify-between gap-3">
                             <div>
-                                <p class="text-[11px] text-muted font-medium">Masaż żuchwy</p>
-                                <p id="timer-jaw-display" class="text-2xl font-bold tabular-nums mt-0.5">05:00</p>
+                                <p class="text-xs text-stone-500 font-medium">Masaż żuchwy</p>
+                                <p id="timer-jaw-display" class="text-2xl font-bold text-stone-800 tabular-nums mt-0.5">05:00</p>
                             </div>
-                            <div class="flex gap-1.5">
-                                <button onclick="toggleTimer('jaw')" id="timer-jaw-btn" class="px-3 py-2 rounded-xl bg-lavender text-white text-xs font-semibold hover:bg-lavender-dark">Start</button>
-                                <button onclick="resetTimer('jaw')" class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs text-muted">↺</button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="timer-jaw-btn" onclick="toggleTimer('jaw')" class="px-4 py-2 min-h-[40px] rounded-xl bg-lav-600 hover:opacity-90 text-white text-xs font-semibold transition">Start</button>
+                                <button type="button" onclick="resetTimer('jaw')" title="Resetuj" class="p-2.5 min-h-[40px] min-w-[40px] rounded-xl bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 transition">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                </button>
                             </div>
                         </div>
-                        <div id="jaw-video-area" class="flex items-center gap-2 text-[11px]"></div>
+                        <div id="jaw-link-area" class="mt-2.5 text-xs"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Dziennik końca dnia -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-semibold text-base flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-sage-dark"></i> Dziennik końca dnia</h3>
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-2 text-stone-800 font-bold">
+                        <i data-lucide="book-open" class="w-4 h-4 text-sage-600"></i>
+                        <h3>Dziennik końca dnia</h3>
+                    </div>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="shiftDate(-1)" class="p-1.5 rounded-lg bg-cream border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                        <input type="date" id="date-picker" onchange="onDatePickerChange(this.value)" class="bg-cream border border-stone-200 rounded-lg px-2 py-1 text-xs font-medium outline-none">
-                        <button onclick="shiftDate(1)" class="p-1.5 rounded-lg bg-cream border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="shiftDate(-1)" class="w-9 h-9 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-center hover:bg-stone-100 transition">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <input type="date" id="entry-date" onchange="onDateInputChange(this.value)" class="h-9 px-2.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-stone-700 focus:outline-none focus:ring-2 focus:ring-sage-200">
+                        <button type="button" onclick="shiftDate(1)" class="w-9 h-9 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-center hover:bg-stone-100 transition">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
 
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-xs font-medium text-ink mb-1">Jak minął dzień? Co robiłam?</label>
-                        <textarea id="journal-main" rows="3" placeholder="Opisz krótko swój dzień..." class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Jak minął dzień? Co robiłam?</label>
+                        <textarea id="journal-day" rows="3" placeholder="Opisz krótko swój dzień..." class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sage-200"></textarea>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-medium text-sage-dark mb-1">Co się udało / miły moment?</label>
-                            <textarea id="journal-wins" rows="2" placeholder="Nawet jedna mała rzecz..." class="w-full bg-sage-light/40 border border-sage/30 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                            <label class="block text-xs font-semibold text-sage-700 mb-1">Co się udało / miły moment? (trafi też do słoika ✨)</label>
+                            <textarea id="journal-win" rows="2" placeholder="Nawet jedna mała rzecz..." class="w-full rounded-2xl border border-sage-200 bg-sage-50/30 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sage-200"></textarea>
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-rose-dark mb-1">Co odpuściłam / co nie wyszło?</label>
-                            <textarea id="journal-missed" rows="2" placeholder="Bez biczowania — tylko fakt..." class="w-full bg-rose-light/40 border border-rose/30 rounded-xl p-3 text-xs outline-none focus:border-rose resize-y"></textarea>
+                            <label class="block text-xs font-semibold text-roseSoft-600 mb-1">Co odpuściłam / co nie wyszło?</label>
+                            <textarea id="journal-letgo" rows="2" placeholder="Bez biczowania — tylko fakt..." class="w-full rounded-2xl border border-roseSoft-100 bg-roseSoft-50/30 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-roseSoft-100"></textarea>
                         </div>
                     </div>
-                    <button onclick="saveJournalEntry()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm">
-                        Zapisz wpis
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. ZAKŁADKA: MANDALA -->
-        <section id="tab-mandala" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-lavender-dark bg-lavender-light px-2.5 py-1 rounded-full">Mandala Chart 2027</span>
-                <h2 class="text-xl font-semibold mt-2">Pokochać siebie i swoje życie</h2>
-                <p class="text-xs text-muted mt-0.5">Kliknij dowolny filar, żeby zobaczyć 8 konkretnych kroków.</p>
-            </div>
-            <div id="mandala-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-            <div id="sunday-summary-card" class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100"></div>
-        </section>
-
-        <!-- 2A. ZAKŁADKA: VISIONBOARD -->
-        <section id="tab-vision" class="tab-content hidden space-y-5">
-            <div class="bg-gradient-to-br from-white via-cream to-lavender-light/50 rounded-2xl p-5 sm:p-6 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-lavender-dark bg-lavender-light px-2.5 py-1 rounded-full">Tablica marzeń 2027</span>
-                    <h2 class="text-xl sm:text-2xl font-semibold mt-2">POKOCHAĆ SIEBIE 2027 ✨</h2>
-                    <p class="text-xs text-muted mt-1">Twoja wizualna mapa spokoju i małych kroków. Kliknij zdjęcie na kafelku, żeby wgrać własną inspirację.</p>
-                </div>
-                <button onclick="addCustomVisionTile()" class="px-4 py-2.5 rounded-xl bg-lavender hover:bg-lavender-dark text-white text-xs font-semibold transition shadow-sm flex items-center gap-1.5 self-start sm:self-center">
-                    <i data-lucide="plus" class="w-4 h-4"></i> Dodaj kafelkę
-                </button>
-            </div>
-            <div id="vision-board-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- 2B. ZAKŁADKA: ODŻYWIANIE -->
-        <section id="tab-food" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark bg-sage-light px-2.5 py-1 rounded-full">Zdrowie i energia</span>
-                    <h2 class="text-xl font-semibold mt-2">Menu na tydzień i lista zakupów</h2>
-                    <p class="text-xs text-muted mt-0.5">Wgraj plan posiłków z listą zakupów — wyświetli się czytelnie na telefonie.</p>
-                </div>
-                <button onclick="toggleFoodImportBox()" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm flex items-center gap-1.5 self-start sm:self-center">
-                    <i data-lucide="upload" class="w-4 h-4"></i> Wgraj menu / listę
-                </button>
-            </div>
-
-            <div id="food-import-box" class="bg-white rounded-2xl p-5 shadow-soft border border-sage/30 space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-semibold text-sm flex items-center gap-2">
-                        <i data-lucide="file-text" class="w-4 h-4 text-sage-dark"></i> Wklej lub wgraj menu na tydzień
-                    </h3>
-                    <button onclick="toggleFoodImportBox()" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
-                </div>
-                <p class="text-[11px] text-muted leading-relaxed">
-                    Wklej tekst z dniami tygodnia (np. <strong>Poniedziałek:</strong> ...) oraz sekcją <strong>Lista zakupów:</strong> pod spodem, albo wgraj plik <code>.txt</code>.
-                </p>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div>
-                        <label for="food-menu-input" class="block text-xs font-medium text-ink mb-1">Menu na tydzień</label>
-                        <textarea id="food-menu-input" rows="6" placeholder="Poniedziałek:&#10;- Śniadanie: Owsianka z jabłkiem&#10;- Obiad: Kurczak z ryżem" class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
-                    </div>
-                    <div>
-                        <label for="food-shop-input" class="block text-xs font-medium text-ink mb-1">Lista zakupów (1 produkt na linię)</label>
-                        <textarea id="food-shop-input" rows="6" placeholder="Płatki owsiane&#10;Jabłka 1 kg&#10;Pierś z kurczaka 600 g" class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                    <div class="flex items-center gap-3 pt-1">
+                        <button type="button" onclick="saveJournalEntry()" class="px-5 py-2.5 min-h-[42px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition shadow-sm">Zapisz wpis</button>
+                        <span id="journal-saved-msg" class="text-xs text-sage-700 font-medium hidden">Zapisano! ✨</span>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ================= ZAKŁADKA: MANDALA ================= -->
+        <section id="tab-mandala" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm text-center">
+                <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 mb-2">Mandala Chart 2027</span>
+                <h2 class="text-2xl font-bold text-stone-800">POKOCHAĆ SIEBIE 2027</h2>
+                <p class="text-xs text-stone-500 mt-1">Kliknij dowolny filar, aby odhaczać kroki. Ogólny postęp: <span id="mandala-total-pct" class="font-bold text-sage-700">0%</span></p>
+                <div class="w-full max-w-md mx-auto h-2.5 bg-stone-100 rounded-full overflow-hidden mt-3">
+                    <div id="mandala-total-bar" class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+            <div id="mandala-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- ================= ZAKŁADKA: VISIONBOARD ================= -->
+        <section id="tab-vision" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-lav-100 text-lav-600 mb-1">Tablica intencji</span>
+                    <h2 class="text-xl font-bold text-stone-800">VisionBoard 2027</h2>
+                    <p class="text-xs text-stone-500">Wgraj własne zdjęcia lub edytuj afirmacje dla każdego z 8 filarów.</p>
+                </div>
+            </div>
+            <div id="vision-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- ================= ZAKŁADKA: ODŻYWIANIE ================= -->
+        <section id="tab-food" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 mb-1">Zdrowie i energia</span>
+                    <h2 class="text-xl font-bold text-stone-800">Menu na tydzień i lista zakupów</h2>
+                    <p class="text-xs text-stone-500">Wgraj plik .txt lub wklej plan — wyświetli się czytelnie na telefonie.</p>
+                </div>
+                <button type="button" onclick="toggleFoodImportBox()" class="px-4 py-2 min-h-[40px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">
+                    Wgraj menu / listę
+                </button>
+            </div>
+
+            <!-- Panel importu -->
+            <div id="food-import-box" class="hidden bg-white rounded-3xl p-5 border border-sage-200 shadow-sm space-y-3">
+                <h3 class="text-sm font-bold text-stone-800">Wklej lub wgraj menu na tydzień</h3>
+                <p class="text-xs text-stone-500">Format: dni tygodnia np. <strong>Poniedziałek:</strong> oraz pod spodem <strong>Lista zakupów:</strong> (1 produkt na linię).</p>
+                <textarea id="food-import-text" rows="7" placeholder="Poniedziałek:&#10;- Śniadanie: Owsianka (~450 kcal)&#10;&#10;Lista zakupów:&#10;Płatki owsiane 500 g&#10;Jabłka 1 kg" class="w-full rounded-2xl border border-stone-200 bg-stone-50 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sage-200"></textarea>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="saveFoodPlanFromImport()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm">
-                        Zapisz i wyświetl
-                    </button>
-                    <label class="px-4 py-2.5 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-ink text-xs font-medium transition cursor-pointer flex items-center gap-1.5">
-                        <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Wgraj plik .txt
-                        <input type="file" accept=".txt,.md" onchange="importFoodTxtFile(event)" class="hidden">
+                    <button type="button" onclick="saveFoodPlanFromImport()" class="px-4 py-2 min-h-[40px] rounded-xl bg-sage-600 text-white text-xs font-semibold hover:bg-sage-700 transition">Zapisz i wyświetl</button>
+                    <label class="px-4 py-2 min-h-[40px] rounded-xl bg-stone-100 text-stone-700 text-xs font-semibold hover:bg-stone-200 transition cursor-pointer flex items-center">
+                        Wgraj plik .txt
+                        <input type="file" accept=".txt" onchange="importFoodTxtFile(event)" class="hidden">
                     </label>
-                    <button onclick="loadSampleFoodPlan()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream border border-stone-200 text-muted hover:text-ink text-xs font-medium transition">
-                        Wstaw przykład
-                    </button>
+                    <button type="button" onclick="insertExampleFoodPlan()" class="px-3 py-2 min-h-[40px] rounded-xl bg-white border border-stone-200 text-stone-600 text-xs font-medium hover:bg-stone-50 transition">Wstaw przykład</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4 h-fit">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-peach-light text-peach-dark flex items-center justify-center">
-                                <i data-lucide="shopping-basket" class="w-4 h-4"></i>
-                            </span>
-                            <div>
-                                <h3 class="font-semibold text-sm leading-tight">Lista zakupów</h3>
-                                <p id="shopping-progress-label" class="text-[11px] text-muted">0 / 0 kupione</p>
-                            </div>
-                        </div>
-                        <button onclick="clearCheckedShopping()" class="text-[11px] font-medium text-muted hover:text-rose-dark transition">Usuń kupione</button>
+            <!-- Lista zakupów -->
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-base font-bold text-stone-800">Lista zakupów</h3>
+                        <p class="text-xs text-stone-500"><span id="shop-done-count">0</span> / <span id="shop-total-count">0</span> kupione</p>
                     </div>
-                    <form onsubmit="addShoppingItem(event)" class="flex gap-2">
-                        <input type="text" id="shopping-add-input" placeholder="Dodaj produkt..." class="flex-1 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-peach">
-                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-peach hover:bg-peach-dark text-white text-xs font-semibold transition flex-shrink-0">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-                    <div id="shopping-list-container" class="space-y-2 max-h-[28rem] overflow-y-auto pr-1"></div>
+                    <button type="button" onclick="clearCheckedShopping()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-medium transition">Usuń kupione</button>
                 </div>
+                <div class="flex gap-2 mb-3">
+                    <input type="text" id="new-shop-item" onkeydown="if(event.key==='Enter') addShoppingItem()" placeholder="Dodaj produkt..." class="flex-1 min-h-[40px] rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-sage-200">
+                    <button type="button" onclick="addShoppingItem()" class="px-4 min-h-[40px] rounded-xl bg-sage-600 text-white text-sm font-semibold hover:bg-sage-700 transition">+</button>
+                </div>
+                <ul id="shopping-list" class="space-y-1.5"></ul>
+            </div>
 
-                <div class="lg:col-span-7 space-y-3">
-                    <div class="flex items-center justify-between px-1">
-                        <h3 class="font-semibold text-sm flex items-center gap-2 text-ink">
-                            <span class="w-7 h-7 rounded-lg bg-sage-light text-sage-dark flex items-center justify-center text-sm">🥗</span>
-                            Plan posiłków na tydzień
-                        </h3>
-                        <button onclick="clearFoodMenu()" class="text-[11px] text-muted hover:text-rose-dark transition">Wyczyść menu</button>
-                    </div>
-                    <div id="food-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                </div>
+            <!-- Plan posiłków -->
+            <div class="space-y-3">
+                <h3 class="text-base font-bold text-stone-800 px-1">Plan posiłków na tydzień</h3>
+                <div id="food-days-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
         </section>
 
-        <!-- 3. ZAKŁADKA: FINANSE -->
-        <section id="tab-finance" class="tab-content hidden space-y-5">
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 rounded-2xl bg-lavender-light text-lavender-dark flex flex-col items-center justify-center flex-shrink-0">
-                        <span id="paypo-streak-count" class="text-2xl font-bold leading-none">0</span>
-                        <span class="text-[10px] font-medium mt-0.5">dni</span>
-                    </div>
-                    <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-lavender-dark bg-lavender-light px-2 py-0.5 rounded-full">Od 13 grudnia 2026</span>
-                        <h2 class="text-base font-semibold mt-1">Bez PayPo</h2>
-                        <p class="text-xs text-muted">Ostatni zakup: 13.12.2026</p>
-                    </div>
-                </div>
-                <button onclick="resetPaypoStreak()" class="px-4 py-2.5 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">Kupiłam na PayPo</button>
+        <!-- ================= ZAKŁADKA: FINANSE ================= -->
+        <section id="tab-finance" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm">
+                <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 mb-1">Spokój finansowy</span>
+                <h2 class="text-xl font-bold text-stone-800">Moje zobowiązania</h2>
+                <p class="text-xs text-stone-500">Wpisz dowolną kwotę i kliknij <strong>−</strong> (spłata) lub <strong>+</strong> (dopisanie).</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">Kasa od rodziców (reszta)</p>
-                    <p id="bucket-parents-reserve" class="text-2xl font-bold">7 900,00 zł</p>
-                    <p class="text-[11px] text-muted">Wyłącznie na mieszkanie siostry</p>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark">Wiszę rodzicom</p>
-                    <p id="bucket-parents-debt" class="text-2xl font-bold">4 500,00 zł</p>
-                    <div class="flex items-center gap-1.5 pt-1">
-                        <input type="number" id="input-parents-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="flex-1 min-w-0 bg-cream border border-stone-200 rounded-xl px-2.5 py-2 text-xs outline-none focus:border-ochre">
-                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', -1)" class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark text-sm font-bold hover:bg-sage hover:text-white transition flex items-center justify-center flex-shrink-0" title="Odejmij">−</button>
-                        <button onclick="adjustDebt('parentsDebt', 'input-parents-debt', 1)" class="w-9 h-9 rounded-xl bg-rose-light text-rose-dark text-sm font-bold hover:bg-rose hover:text-white transition flex items-center justify-center flex-shrink-0" title="Dodaj">+</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Wiszę rodzicom -->
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm space-y-3">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-700">Wiszę rodzicom</span>
+                    <p id="debt-parents-display" class="text-3xl font-bold text-stone-800 tabular-nums">4500,00 zł</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <input type="number" id="debt-parents-input" min="0" step="0.01" placeholder="Kwota (zł)" class="flex-1 min-h-[42px] rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-200">
+                        <button type="button" onclick="adjustDebt('parents', -1)" class="w-11 min-h-[42px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-lg font-bold transition">−</button>
+                        <button type="button" onclick="adjustDebt('parents', 1)" class="w-11 min-h-[42px] rounded-xl bg-roseSoft-600 hover:opacity-90 text-white text-lg font-bold transition">+</button>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">PayPo do spłaty</p>
-                    <p id="bucket-paypo-debt" class="text-2xl font-bold">3 000,00 zł</p>
-                    <div class="flex items-center gap-1.5 pt-1">
-                        <input type="number" id="input-paypo-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="flex-1 min-w-0 bg-cream border border-stone-200 rounded-xl px-2.5 py-2 text-xs outline-none focus:border-rose">
-                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', -1)" class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark text-sm font-bold hover:bg-sage hover:text-white transition flex items-center justify-center flex-shrink-0" title="Odejmij">−</button>
-                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', 1)" class="w-9 h-9 rounded-xl bg-rose-light text-rose-dark text-sm font-bold hover:bg-rose hover:text-white transition flex items-center justify-center flex-shrink-0" title="Dodaj">+</button>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">PayPo do spłaty</p>
-                    <p id="bucket-paypo-debt" class="text-2xl font-bold">3 000,00 zł</p>
-                    <div class="flex items-center gap-1.5 pt-1">
-                        <input type="number" id="input-paypo-debt" step="0.01" min="0" placeholder="Kwota (zł)" class="w-24 bg-cream border border-stone-200 rounded-lg px-2 py-1 text-xs outline-none focus:border-rose">
-                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', -1)" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-xs font-bold hover:bg-sage hover:text-white transition" title="Odejmij">−</button>
-                        <button onclick="adjustDebt('paypoDebt', 'input-paypo-debt', 1)" class="px-2.5 py-1 rounded-lg bg-rose-light text-rose-dark text-xs font-bold hover:bg-rose hover:text-white transition" title="Dodaj">+</button>
-                    </div>
-                    <div class="pt-1">
-                        <button onclick="markPaypoPaidOff()" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-[11px] font-semibold hover:bg-sage hover:text-white transition">Spłacone (0 zł) 🎉</button>
-                    </div>
-                </div>
-            </div>
 
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-semibold text-base">Podłoga finansowa (baza 6 300 zł)</h3>
-                        <p class="text-xs text-muted">Wszystko ponad 6 300 zł dzielimy: <strong>70% spłata/oszczędności</strong> i <strong>30% przyjemności</strong>.</p>
+                <!-- PayPo -->
+                <div class="bg-white rounded-3xl p-5 border border-stone-200/70 shadow-sm space-y-3">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-lav-600">PayPo do spłaty</span>
+                    <p id="debt-paypo-display" class="text-3xl font-bold text-stone-800 tabular-nums">0,00 zł</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <input type="number" id="debt-paypo-input" min="0" step="0.01" placeholder="Kwota (zł)" class="flex-1 min-h-[42px] rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-lav-100">
+                        <button type="button" onclick="adjustDebt('paypo', -1)" class="w-11 min-h-[42px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-lg font-bold transition">−</button>
+                        <button type="button" onclick="adjustDebt('paypo', 1)" class="w-11 min-h-[42px] rounded-xl bg-roseSoft-600 hover:opacity-90 text-white text-lg font-bold transition">+</button>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <label class="text-xs text-muted">Wpływ w mies.:</label>
-                        <input type="number" id="floor-income-input" value="6800" oninput="renderFloorModule()" class="w-28 bg-cream border border-stone-200 rounded-xl px-3 py-1.5 text-sm font-semibold outline-none focus:border-sage">
-                    </div>
+                    <button type="button" onclick="setPaypoZero()" class="w-full min-h-[40px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 text-xs font-semibold transition">
+                        Spłacone (0 zł) 🎉
+                    </button>
                 </div>
-                <div id="floor-result" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                    <h3 class="font-semibold text-base">Poczekaj 48h (zachcianki)</h3>
-                    <span id="wait48-stats" class="text-[11px] text-muted"></span>
-                </div>
-                <form onsubmit="addWait48Item(event)" class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="wait48-name" placeholder="Co chcesz kupić?" class="flex-1 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-sage">
-                    <input type="number" id="wait48-price" placeholder="Kwota (zł)" class="w-full sm:w-28 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-sage">
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Dodaj</button>
-                </form>
-                <div id="wait48-list" class="space-y-2"></div>
             </div>
         </section>
     </main>
 
-    <!-- MODAL: KOPIA ZAPASOWA JSON -->
-    <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl">
-            <div class="flex items-center justify-between">
-                <h3 class="font-semibold text-base">Kopia zapasowa danych</h3>
-                <button onclick="closeBackupModal()" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-muted bg-cream px-3 py-2 rounded-xl border border-stone-100">
-                <span>Wersja aplikacji</span>
-                <span class="font-semibold text-ink">v2.1 (grudzień 2026)</span>
-            </div>
-            <div class="space-y-2">
-                <button onclick="exportData()" class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Pobierz kopię JSON</button>
-                <label class="w-full py-2.5 rounded-xl bg-cream border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-100 transition flex items-center justify-center cursor-pointer">
-                    Wczytaj z pliku JSON
-                    <input type="file" accept=".json" onchange="importData(event)" class="hidden">
-                </label>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL: SZCZEGÓŁY FILARU MANDALI -->
-    <div id="modal-pillar" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
-            <div class="flex items-center justify-between">
-                <h3 id="modal-pillar-title" class="font-semibold text-base"></h3>
-                <button onclick="document.getElementById('modal-pillar').classList.add('hidden')" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <ul id="modal-pillar-steps" class="space-y-2 text-xs text-ink"></ul>
-        </div>
-    </div>
-
-    <!-- MODAL: SŁOIK MAŁYCH PRZYJEMNOŚCI -->
-    <div id="modal-pleasures" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
-            <div class="flex items-center justify-between">
-                <h3 class="font-semibold text-base flex items-center gap-2"><span>🫙</span> Słoik małych przyjemności</h3>
-                <button onclick="document.getElementById('modal-pleasures').classList.add('hidden')" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
-            </div>
-            <p class="text-[11px] text-muted">Wszystkie miłe momenty zapisane w polu „Co się udało?” w Twoim dzienniku.</p>
-            <div id="pleasures-modal-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
-        </div>
-    </div>
-
-    <!-- TOAST -->
-    <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
-
-    <!-- DOLNY PASEK NAWIGACJI (TELEFON) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/80 shadow-nav pb-safe">
-        <div class="grid grid-cols-5 px-1 py-1.5">
-            <button onclick="switchTab('today')" data-nav-mobile="today" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
-                <i data-lucide="sun" class="w-5 h-5"></i><span>Dziś</span>
+    <!-- Dolny pasek nawigacji (tylko telefon) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200 pb-safe">
+        <div class="grid grid-cols-5 gap-1 px-2 py-1.5">
+            <button type="button" onclick="switchTab('today')" data-tab-btn="today" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-600 transition">
+                <i data-lucide="sun" class="w-4 h-4 mb-0.5"></i><span>Dziś</span>
             </button>
-            <button onclick="switchTab('mandala')" data-nav-mobile="mandala" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
-                <i data-lucide="grid" class="w-5 h-5"></i><span>Mandala</span>
+            <button type="button" onclick="switchTab('mandala')" data-tab-btn="mandala" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-600 transition">
+                <i data-lucide="grid-3x3" class="w-4 h-4 mb-0.5"></i><span>Mandala</span>
             </button>
-            <button onclick="switchTab('vision')" data-nav-mobile="vision" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
-                <i data-lucide="sparkles" class="w-5 h-5"></i><span>Vision</span>
+            <button type="button" onclick="switchTab('vision')" data-tab-btn="vision" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-600 transition">
+                <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i><span>Vision</span>
             </button>
-            <button onclick="switchTab('food')" data-nav-mobile="food" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
-                <i data-lucide="utensils" class="w-5 h-5"></i><span>Jedzenie</span>
+            <button type="button" onclick="switchTab('food')" data-tab-btn="food" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-600 transition">
+                <i data-lucide="utensils" class="w-4 h-4 mb-0.5"></i><span>Jedzenie</span>
             </button>
-            <button onclick="switchTab('finance')" data-nav-mobile="finance" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition">
-                <i data-lucide="wallet" class="w-5 h-5"></i><span>Finanse</span>
+            <button type="button" onclick="switchTab('finance')" data-tab-btn="finance" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-600 transition">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i><span>Finanse</span>
             </button>
         </div>
     </nav>
 
+    <!-- Modal: Słoik małych przyjemności -->
+    <div id="jar-modal" class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full max-h-[80vh] flex flex-col shadow-xl overflow-hidden">
+            <div class="p-4 border-b border-stone-100 flex items-center justify-between">
+                <h3 class="font-bold text-stone-800">Słoik małych przyjemności ✨</h3>
+                <button type="button" onclick="closeJarModal()" class="p-1.5 rounded-lg hover:bg-stone-100 text-stone-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="jar-list" class="p-4 overflow-y-auto space-y-2 text-sm"></div>
+        </div>
+    </div>
+
     <script>
+        function getLocalTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
         const STORAGE_KEY = 'moj_kompas_v2_data';
         let currentTab = 'today';
-        let currentDate = new Date().toISOString().slice(0, 10);
+        let currentDate = getLocalTodayStr();
+        let lastSeenToday = getLocalTodayStr();
 
-        const MANDALA_PILLARS = [
-            { id: 'health', title: '1. Zdrowie i energia', color: 'bg-sage-light border-sage/30', icon: '💚', steps: ['10 000 kroków dziennie', 'Joga / pilates na plecy i lędźwie', 'Zero Monsterów', 'Woda jako baza', 'Masaż twarzy i żuchwy (5 min)', 'Przerwy od biurka', 'Gotowanie na 2-3 dni', 'Regularny sen i regeneracja'] },
-            { id: 'selfcare', title: '2. Dbanie o siebie i wygląd', color: 'bg-rose-light border-rose/30', icon: '🌸', steps: ['Domowe spa na dłonie i paznokcie', 'Świadoma pielęgnacja włosów', 'Prosta pielęgnacja twarzy', 'Ubrania, które dobrze leżą teraz', 'Zasada bez hejtu w lustrze', 'Małe poprawiacze humoru rano', 'Świadoma prosta postawa', 'Domowe rytuały relaksu'] },
-            { id: 'money', title: '3. Praca, rozwój i pieniądze', color: 'bg-ochre-light border-ochre/30', icon: '💰', steps: ['Konkretny plan spłaty długów', 'Miesięczny budżet', 'Pierwsza mała poduszka finansowa', 'Cięcie zbędnych subskrypcji', 'Dodatkowe źródło dochodu', 'Sprzedaż rzeczy z szafy', 'Rozmowa o podwyżce', 'Rozwój z darmowych źródeł'] },
-            { id: 'home', title: '4. Dom i przestrzeń', color: 'bg-peach-light border-peach/30', icon: '🏡', steps: ['20 minut sprzątania dziennie', 'Podział zadań na dni', 'Mniej rzeczy = mniej bałaganu', 'Spacery z psem', 'Odkładanie rzeczy na miejsce', 'Stała rutyna na pranie', 'Czysty zlew i blaty przed snem', 'Codzienne wietrzenie mieszkania'] },
-            { id: 'center', title: 'POKOCHAĆ SIEBIE 2027', color: 'bg-white border-sage ring-2 ring-sage/30', icon: '🧭', isCenter: true, steps: ['Realizacja mniejszych kroków dzień po dniu', 'Łagodność zamiast presji'] },
-            { id: 'relations', title: '5. Bliscy i relacje', color: 'bg-sky-light border-sky/30', icon: '☕', steps: ['Krótkie wyjścia bez presji', 'Mówienie wprost, jak się czuję', 'Docenianie siebie po wyjściu', '1 spotkanie z bliską osobą / mies.', 'Odpuszczanie porównywania się', 'Mały kontakt zamiast izolacji', 'Spokojne miejsca', 'Wspólny czas bez telefonu'] },
-            { id: 'passions', title: '6. Czas dla siebie i pasje', color: 'bg-lavender-light border-lavender/30', icon: '🧶', steps: ['Szydełkowanie bez presji', 'Własny projekt szydełkowy', 'Spacery jako oddech', 'Chwila ciszy bez ekranu', 'Zauważanie 1 małej przyjemności', 'Przytulne detale', 'Szydełkowanie jako reset', 'Prawdziwy odpoczynek'] },
-            { id: 'mind', title: '7. Głowa i emocje', color: 'bg-olive-light border-olive/30', icon: '🌿', steps: ['Łagodny ton w głowie', 'Wyłączanie pracy o stałej porze', 'Zapisywanie, co daje radość', 'Stop dla samokrytyki', 'Stawianie granic', 'Miesięczny przegląd', 'Pozwolenie na gorszy dzień', 'Odpoczynek bez wyrzutów sumienia'] },
-            { id: 'memories', title: '8. Wrażenia i wspomnienia', color: 'bg-sky-light border-sky/30', icon: '🚗', steps: ['1 wycieczka samochodowa / mies.', 'Wykorzystanie firmowego paliwa', 'Lista ciekawych miejsc', 'Wyjazdy z psem', 'Spontaniczne wypady', 'Robienie zdjęć miłych chwil', 'Miasteczka, lasy i jeziora', 'Planowanie rzeczy, na które czekam'] }
+        const CLEANING_SCHEDULE = {
+            0: { name: 'Niedziela', zone: 'Odpoczynek', tasks: ['Lekkie ogarnięcie po tygodniu', 'Chwila dla siebie bez wyrzutów'] },
+            1: { name: 'Poniedziałek', zone: 'Kuchnia', tasks: ['Blaty i zlew', 'Przetarcie stołu', 'Wyrzucenie śmieci'] },
+            2: { name: 'Wtorek', zone: 'Łazienka', tasks: ['Umywalka i lustro', 'Szybkie przetarcie kabiny/wanny', 'Wymiana ręczników'] },
+            3: { name: 'Środa', zone: 'Salon', tasks: ['Odkurzenie podłogi', 'Odkładanie rzeczy na miejsce', 'Przetarcie stolika i półek'] },
+            4: { name: 'Czwartek', zone: 'Sypialnia', tasks: ['Przewietrzenie i zmiana poszewek', 'Porządek na szafce nocnej'] },
+            5: { name: 'Piątek', zone: 'Przedpokój', tasks: ['Ułożenie butów', 'Szybkie zamiecenie / odkurzenie'] },
+            6: { name: 'Sobota', zone: 'Pranie i reset', tasks: ['1–2 prania', 'Odłożenie czystych ubrań'] }
+        };
+
+        const DEFAULT_MANDALA = [
+            { id: 'home', title: 'Dom i przestrzeń', color: 'amber', steps: [{ t: '20 minut dziennie dla domu', done: false }, { t: 'Czysta kuchnia wieczorem', done: false }, { t: 'Odkładanie rzeczy na miejsce', done: false }] },
+            { id: 'health', title: 'Zdrowie i ciało', color: 'sage', steps: [{ t: '8 szklanek wody dziennie', done: false }, { t: 'Masaż żuchwy 5 min', done: false }, { t: 'Regularne posiłki 1800 kcal', done: false }] },
+            { id: 'mind', title: 'Głowa i emocje', color: 'lav', steps: [{ t: 'Dziennik końca dnia', done: false }, { t: 'Bez biczowania za potknięcia', done: false }, { t: 'Małe przyjemności do słoika', done: false }] },
+            { id: 'passion', title: 'Wrażenia i pasje', color: 'peach', steps: [{ t: 'Czas na szydełko', done: false }, { t: 'Wycieczka za miasto z psem', done: false }, { t: 'Próbowanie nowych rzeczy', done: false }] },
+            { id: 'family', title: 'Bliscy', color: 'roseSoft', steps: [{ t: 'Kawa i rozmowa bez telefonu', done: false }, { t: 'Ciepły kontakt z rodziną', done: false }] },
+            { id: 'finance', title: 'Finanse i spokój', color: 'sage', steps: [{ t: 'Systematyczna spłata rodziców', done: false }, { t: 'PayPo na zero', done: false }, { t: 'Zakupy z listą w budżecie', done: false }] },
+            { id: 'work', title: 'Praca i rozwój', color: 'skysoft', steps: [{ t: 'Małe kroki każdego dnia', done: false }, { t: 'Przerwy w ciągu dnia', done: false }] },
+            { id: 'rest', title: 'Czas wolny i regeneracja', color: 'lav', steps: [{ t: 'Książka pod kocem', done: false }, { t: 'Sen bez scrollowania', done: false }] }
         ];
 
-        const HOME_ZONES = [
-            { day: 'Niedziela', zone: 'Lekki reset i odpoczynek', tasks: ['Wietrzenie mieszkania', 'Ogarnięcie zlewu przed snem'] },
-            { day: 'Poniedziałek', zone: 'Kuchnia', tasks: ['Przetarcie blatów i stołu', 'Zmywarka / zlew na czysto', 'Szybki przegląd lodówki'] },
-            { day: 'Wtorek', zone: 'Łazienka', tasks: ['Umywalka i lustro', 'Szybkie przetarcie kabiny/wanny', 'Wymiana ręczników'] },
-            { day: 'Środa', zone: 'Salon', tasks: ['Odkurzenie podłogi', 'Odkładanie rzeczy na miejsce', 'Przetarcie stolika i półek'] },
-            { day: 'Czwartek', zone: 'Przedpokój i ogromna szafa', tasks: ['Ułożenie butów i kurtek', '1 półka w szafie na błysk', 'Przetarcie podłogi w przedpokoju'] },
-            { day: 'Piątek', zone: 'Toaleta', tasks: ['Mycie toalety i podłogi', 'Uzupełnienie papieru i mydła', 'Wynoszenie śmieci'] },
-            { day: 'Sobota', zone: 'Sypialnia', tasks: ['Zmiana/przewietrzenie pościeli', 'Odkurzenie wokół łóżka', 'Porządek na szafkach nocnych'] }
-        ];
-
-        function createDefaultData() {
+        function defaultState() {
             return {
-                entries: {},
-                monsterStart: new Date().toISOString().slice(0, 10),
-                monsterBest: 0,
-                monsterPrevStart: null,
-                paypoStart: '2026-12-13',
-                finance: { parentsReserve: 7900, parentsDebt: 4500, paypoDebt: 3000, wait48: [] },
-                pleasures: [],
-                food: { menuDays: [], shoppingList: [] },
-                mandalaDone: {},
-                visionBoard: [],
-                jawVideoUrl: ''
+                monsterStart: getLocalTodayStr(),
+                monsterRecord: 0,
+                jawVideoUrl: '',
+                days: {},
+                jar: [],
+                mandala: JSON.parse(JSON.stringify(DEFAULT_MANDALA)),
+                vision: DEFAULT_MANDALA.map(m => ({ id: m.id, title: m.title, note: 'Małe kroki każdego dnia', img: '' })),
+                foodDays: [],
+                shoppingList: [],
+                debts: { parents: 4500, paypo: 0 }
             };
         }
 
-        function createDefaultVisionBoard() {
-            return [
-                { id: 'v_health', title: 'Zdrowie i energia', quote: 'Woda jako baza, spacery, zero Monsterów i spokojny sen.', icon: '💚', color: 'from-sage-light to-emerald-50 border-sage/30', image: '' },
-                { id: 'v_selfcare', title: 'Dbanie o siebie', quote: 'Bez hejtu w lustrze. Domowe spa i ubrania, w których czuję się dobrze teraz.', icon: '🌸', color: 'from-rose-light to-pink-50 border-rose/30', image: '' },
-                { id: 'v_money', title: 'Spokój finansowy', quote: 'Krok po kroku do zera na PayPo i pierwszej poduszki bezpieczeństwa.', icon: '💰', color: 'from-ochre-light to-amber-50 border-ochre/30', image: '' },
-                { id: 'v_home', title: 'Przytulny dom', quote: '20 minut dziennie i czysty zlew przed snem. Mniej rzeczy, więcej oddechu.', icon: '🏡', color: 'from-peach-light to-orange-50 border-peach/30', image: '' },
-                { id: 'v_relations', title: 'Bliscy i relacje', quote: '1 spotkanie z bliską osobą w miesiącu. Mały kontakt zamiast izolacji.', icon: '☕', color: 'from-sky-light to-blue-50 border-sky/30', image: '' },
-                { id: 'v_passions', title: 'Czas dla siebie i pasje', quote: 'Szydełkowanie bez presji, cisza bez ekranu i małe przyjemności.', icon: '🧶', color: 'from-lavender-light to-purple-50 border-lavender/30', image: '' },
-                { id: 'v_mind', title: 'Łagodna głowa', quote: 'Stop dla samokrytyki. Gorszy dzień nie kasuje moich postępów.', icon: '🌿', color: 'from-olive-light to-lime-50 border-olive/30', image: '' },
-                { id: 'v_memories', title: 'Wrażenia i wspomnienia', quote: '1 wycieczka samochodowa z psem miesięcznie — lasy, jeziora, miasteczka.', icon: '🚗', color: 'from-sky-light to-cyan-50 border-sky/30', image: '' }
-            ];
-        }
-
+        let state = loadState();
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return createDefaultData();
-                const p = JSON.parse(raw);
-                return { ...createDefaultData(), ...p, finance: { ...createDefaultData().finance, ...(p.finance||{}) }, food: { ...createDefaultData().food, ...(p.food||{}) }, mandalaDone: p.mandalaDone || {}, visionBoard: Array.isArray(p.visionBoard) ? p.visionBoard : [] };
-            } catch (e) { return createDefaultData(); }
+                if (!raw) return defaultState();
+                return Object.assign(defaultState(), JSON.parse(raw));
+            } catch {
+                return defaultState();
+            }
+        }
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
         }
 
-        let state = loadState();
-        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-        function daysSince(dateStr) {
-            if (!dateStr) return 0;
-            const d1 = new Date(dateStr + 'T00:00:00');
-            const d2 = new Date(new Date().toISOString().slice(0,10) + 'T00:00:00');
-            return Math.max(0, Math.floor((d2 - d1) / 86400000));
-        }
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('hidden');
-            setTimeout(() => t.classList.add('hidden'), 2600);
+        function getDayData(dateStr) {
+            if (!state.days[dateStr]) state.days[dateStr] = { water: 0, mood: '', dayText: '', win: '', letgo: '' };
+            return state.days[dateStr];
         }
 
-        window.switchTab = function switchTab(tab) {
-            if (!['today', 'mandala', 'vision', 'food', 'finance'].includes(tab)) tab = 'today';
+        // Przełączanie zakładek
+        function switchTab(tab) {
             currentTab = tab;
-            ['today', 'mandala', 'vision', 'food', 'finance'].forEach(id => {
-                const el = document.getElementById(`tab-${id}`);
-                if (el) el.classList.toggle('hidden', id !== tab);
+            document.querySelectorAll('[id^="tab-"]').forEach(el => {
+                el.classList.toggle('hidden', el.id !== `tab-${tab}`);
             });
-            document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
-                const active = btn.dataset.nav === tab;
-                btn.className = `nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition whitespace-nowrap ${active ? 'bg-sage text-white shadow-sm' : 'text-muted hover:text-ink hover:bg-cream'}`;
-            });
-            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-                const active = btn.dataset.navMobile === tab;
-                btn.className = `nav-btn-mobile flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-medium transition ${active ? 'text-sage-dark bg-sage-light/70' : 'text-muted hover:text-ink'}`;
+            document.querySelectorAll('[data-tab-btn]').forEach(btn => {
+                const isActive = btn.getAttribute('data-tab-btn') === tab;
+                btn.classList.toggle('bg-sage-600', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('shadow-sm', isActive);
+                btn.classList.toggle('text-stone-600', !isActive);
             });
             if (tab === 'today') renderTodayTab();
             if (tab === 'mandala') renderMandalaTab();
             if (tab === 'vision') renderVisionTab();
             if (tab === 'food') renderFoodTab();
             if (tab === 'finance') renderFinanceTab();
-            if (window.lucide) lucide.createIcons();
-        };
+            if (window.lucide) window.lucide.createIcons();
+        }
+        window.switchTab = switchTab;
 
+        // ===== DZIŚ =====
         function renderTodayTab() {
-            const dayNum = new Date().getDate();
-            const mortgageEl = document.getElementById('mortgage-reminder');
-            if (mortgageEl) mortgageEl.classList.toggle('hidden', !(dayNum >= 20 && dayNum <= 25));
-            const streak = daysSince(state.monsterStart);
-            if (streak > (state.monsterBest || 0)) { state.monsterBest = streak; saveState(); }
-            document.getElementById('monster-streak-count').textContent = streak;
-            document.getElementById('monster-meta').textContent = `Rekord: ${state.monsterBest} dni • Start: ${state.monsterStart}`;
-            document.getElementById('monster-undo-btn').classList.toggle('hidden', !state.monsterPrevStart);
+            const d = getDayData(currentDate);
+            const dateEl = document.getElementById('entry-date');
+            if (dateEl) dateEl.value = currentDate;
 
-            document.getElementById('date-picker').value = currentDate;
-            const entry = state.entries[currentDate] || { water: 0, mood: '', main: '', wins: '', missed: '' };
-            document.getElementById('water-label').textContent = `${entry.water || 0} / 8 szklanek`;
-            document.getElementById('water-glasses').innerHTML = Array.from({length:8}, (_,i) => `<button onclick="setWater(${i+1})" class="w-8 h-8 rounded-xl text-sm transition ${i < (entry.water||0) ? 'bg-sky text-white' : 'bg-cream border border-stone-200 text-muted'}">💧</button>`).join('');
+            // Monster
+            const start = new Date(state.monsterStart + 'T00:00:00');
+            const now = new Date(getLocalTodayStr() + 'T00:00:00');
+            const diffDays = Math.max(0, Math.floor((now - start) / 86400000));
+            if (diffDays > state.monsterRecord) { state.monsterRecord = diffDays; saveState(); }
+            document.getElementById('monster-days').textContent = diffDays;
+            document.getElementById('monster-record').textContent = state.monsterRecord;
+            document.getElementById('monster-start').textContent = state.monsterStart;
+            document.getElementById('jar-count').textContent = state.jar.length;
 
-            const moods = [{k:'super',e:'😄'},{k:'ok',e:'🙂'},{k:'meh',e:'😐'},{k:'tired',e:'😴'},{k:'low',e:'😔'}];
-            document.getElementById('mood-buttons').innerHTML = moods.map(m => `<button onclick="setMood('${m.k}')" class="py-2 rounded-xl text-lg border transition ${entry.mood===m.k ? 'bg-peach-light border-peach' : 'bg-cream border-stone-200'}">${m.e}</button>`).join('');
-            document.getElementById('gentle-support-box').classList.toggle('hidden', !(entry.mood==='tired' || entry.mood==='low'));
+            // Woda
+            document.getElementById('water-count').textContent = d.water;
+            const wg = document.getElementById('water-glasses');
+            wg.innerHTML = '';
+            for (let i = 1; i <= 8; i++) {
+                const filled = i <= d.water;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = `h-10 rounded-xl border text-base transition ${filled ? 'bg-skysoft-100 border-skysoft-600/30' : 'bg-stone-50 border-stone-200 opacity-50'}`;
+                b.textContent = '💧';
+                b.onclick = () => { d.water = i; saveState(); renderTodayTab(); };
+                wg.appendChild(b);
+            }
 
-            const hz = HOME_ZONES[new Date().getDay()];
-            document.getElementById('home-zone-title').textContent = hz.zone;
-            document.getElementById('home-zone-day').textContent = hz.day;
-            document.getElementById('home-zone-tasks').innerHTML = hz.tasks.map(t => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>${escapeHtml(t)}</li>`).join('');
+            // Nastrój
+            const moods = ['😄', '🙂', '😐', '😴', '😔'];
+            const mb = document.getElementById('mood-buttons');
+            mb.innerHTML = '';
+            moods.forEach(m => {
+                const active = d.mood === m;
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = `h-11 rounded-xl border text-xl transition ${active ? 'bg-amber-50 border-amber-400 scale-105 shadow-sm' : 'bg-stone-50 border-stone-200 hover:bg-stone-100'}`;
+                b.textContent = m;
+                b.onclick = () => { d.mood = m; saveState(); renderTodayTab(); };
+                mb.appendChild(b);
+            });
 
-            const vidArea = document.getElementById('jaw-video-area');
-            vidArea.innerHTML = state.jawVideoUrl
-                ? `<a href="${escapeHtml(state.jawVideoUrl)}" target="_blank" class="text-lavender-dark font-medium underline">Otwórz filmik</a><button onclick="editJawVideo()" class="text-muted hover:text-ink">Zmień</button>`
-                : `<button onclick="editJawVideo()" class="text-lavender-dark font-medium hover:underline">+ Dodaj link do filmiku</button>`;
+            // Rutyna domowa
+            const dow = new Date(currentDate + 'T12:00:00').getDay();
+            const sched = CLEANING_SCHEDULE[dow] || CLEANING_SCHEDULE[0];
+            document.getElementById('cleaning-day-name').textContent = sched.name;
+            document.getElementById('cleaning-zone').textContent = sched.zone;
+            document.getElementById('cleaning-tasks').innerHTML = sched.tasks.map(t => `<li>${t}</li>`).join('');
 
-            document.getElementById('journal-main').value = entry.main || '';
-            document.getElementById('journal-wins').value = entry.wins || '';
-            document.getElementById('journal-missed').value = entry.missed || '';
-            const pCount = (state.pleasures || []).length;
-            const pLabel = document.getElementById('pleasures-count-label');
-            if (pLabel) pLabel.textContent = `${pCount} ${pCount === 1 ? 'zapisana chwila' : (pCount >= 2 && pCount <= 4 ? 'zapisane chwile' : 'zapisanych chwil')}`;
+            // Link do masażu żuchwy
+            const jawArea = document.getElementById('jaw-link-area');
+            if (state.jawVideoUrl) {
+                jawArea.innerHTML = `<a href="${state.jawVideoUrl}" target="_blank" rel="noopener" class="text-lav-600 font-semibold hover:underline">Otwórz filmik z masażem ↗</a> <button type="button" onclick="editJawLink()" class="ml-2 text-stone-400 hover:text-stone-600">Zmień</button>`;
+            } else {
+                jawArea.innerHTML = `<button type="button" onclick="editJawLink()" class="text-lav-600 font-medium hover:underline">+ Dodaj link do filmiku</button>`;
+            }
+
+            // Dziennik
+            document.getElementById('journal-day').value = d.dayText || '';
+            document.getElementById('journal-win').value = d.win || '';
+            document.getElementById('journal-letgo').value = d.letgo || '';
         }
 
-        function openPleasuresModal() {
-            const listEl = document.getElementById('pleasures-modal-list');
-            const items = state.pleasures || [];
-            listEl.innerHTML = items.length
-                ? items.map(p => `<div class="p-3 rounded-xl bg-sage-light/40 border border-sage/20 text-xs text-ink">${escapeHtml(p.text)} <span class="block text-muted text-[10px] mt-1">${escapeHtml(p.date)}</span></div>`).join('')
-                : '<p class="text-xs text-muted py-4 text-center">Słoik jest jeszcze pusty. Zapisz coś w polu „Co się udało?”, a trafi tutaj ✨</p>';
-            document.getElementById('modal-pleasures').classList.remove('hidden');
+        function resetMonsterStreak() {
+            state.monsterStart = getLocalTodayStr();
+            saveState();
+            renderTodayTab();
         }
-        function confirmMonsterSlip() { state.monsterPrevStart = state.monsterStart; state.monsterStart = new Date().toISOString().slice(0,10); saveState(); renderTodayTab(); showToast('Passa wyzerowana — jutro zaczynamy od nowa!'); }
-        function undoMonsterSlip() { if (!state.monsterPrevStart) return; state.monsterStart = state.monsterPrevStart; state.monsterPrevStart = null; saveState(); renderTodayTab(); }
-        function setWater(n) { state.entries[currentDate] = { ...(state.entries[currentDate]||{}), water: n }; saveState(); renderTodayTab(); }
-        function changeWater(d) { const cur = (state.entries[currentDate]?.water)||0; setWater(Math.max(0, Math.min(12, cur + d))); }
-        function setMood(m) { state.entries[currentDate] = { ...(state.entries[currentDate]||{}), mood: m }; saveState(); renderTodayTab(); }
-        function shiftDate(d) { const dt = new Date(currentDate + 'T00:00:00'); dt.setDate(dt.getDate() + d); currentDate = dt.toISOString().slice(0,10); renderTodayTab(); }
-        window.onDatePickerChange = function(v) { if (v) { currentDate = v; renderTodayTab(); } };
-        function editJawVideo() {
-            const url = prompt('Wklej link do filmiku z masażem żuchwy:', state.jawVideoUrl || 'https://');
-            if (url !== null) { state.jawVideoUrl = url.trim(); saveState(); renderTodayTab(); }
+        function changeWater(delta) {
+            const d = getDayData(currentDate);
+            d.water = Math.max(0, Math.min(8, (d.water || 0) + delta));
+            saveState();
+            renderTodayTab();
+        }
+        function shiftDate(delta) {
+            const dt = new Date(currentDate + 'T12:00:00');
+            dt.setDate(dt.getDate() + delta);
+            currentDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            renderTodayTab();
+        }
+        function onDateInputChange(val) {
+            if (val) { currentDate = val; renderTodayTab(); }
+        }
+        function editJawLink() {
+            const url = prompt('Wklej link do filmiku z masażem żuchwy:', state.jawVideoUrl || '');
+            if (url !== null) {
+                state.jawVideoUrl = url.trim();
+                saveState();
+                renderTodayTab();
+            }
         }
         function saveJournalEntry() {
-            const wins = document.getElementById('journal-wins').value.trim();
-            state.entries[currentDate] = { ...(state.entries[currentDate]||{}), main: document.getElementById('journal-main').value.trim(), wins, missed: document.getElementById('journal-missed').value.trim() };
-            if (wins) state.pleasures.unshift({ id: Date.now(), date: currentDate, text: wins });
-            saveState(); renderTodayTab(); showToast('Wpis zapisany!');
+            const d = getDayData(currentDate);
+            d.dayText = document.getElementById('journal-day').value.trim();
+            const newWin = document.getElementById('journal-win').value.trim();
+            d.letgo = document.getElementById('journal-letgo').value.trim();
+            if (newWin && newWin !== d.win) {
+                state.jar.unshift({ date: currentDate, text: newWin });
+            }
+            d.win = newWin;
+            saveState();
+            renderTodayTab();
+            const msg = document.getElementById('journal-saved-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 2000);
         }
 
-        const timers = { home: { left: 1200, init: 1200, id: null }, jaw: { left: 300, init: 300, id: null } };
-        function fmtTimer(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+        // Słoik modal
+        function openJarModal() {
+            const list = document.getElementById('jar-list');
+            if (!state.jar.length) {
+                list.innerHTML = '<p class="text-stone-400 text-center py-6">Słoik jest jeszcze pusty. Zapisz miły moment w dzienniku! ✨</p>';
+            } else {
+                list.innerHTML = state.jar.map(item => `
+                    <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-100">
+                        <p class="text-[10px] font-semibold text-amber-700">${item.date}</p>
+                        <p class="text-stone-700 mt-0.5">${item.text}</p>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('jar-modal').classList.remove('hidden');
+        }
+        function closeJarModal() {
+            document.getElementById('jar-modal').classList.add('hidden');
+        }
+
+        // Minutniki
+        const timers = {
+            clean: { total: 1200, left: 1200, id: null },
+            jaw: { total: 300, left: 300, id: null }
+        };
+        function fmtTime(sec) {
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }
         function toggleTimer(key) {
             const t = timers[key];
             const btn = document.getElementById(`timer-${key}-btn`);
-            if (t.id) { clearInterval(t.id); t.id = null; btn.textContent = 'Start'; return; }
-            btn.textContent = 'Pauza';
-            t.id = setInterval(() => {
-                t.left--;
-                document.getElementById(`timer-${key}-display`).textContent = fmtTimer(Math.max(0, t.left));
-                if (t.left <= 0) { clearInterval(t.id); t.id = null; btn.textContent = 'Start'; showToast('Brawo! Czas minął 🎉'); }
-            }, 1000);
+            if (t.id) {
+                clearInterval(t.id); t.id = null; btn.textContent = 'Start';
+            } else {
+                btn.textContent = 'Pauza';
+                t.id = setInterval(() => {
+                    if (t.left > 0) {
+                        t.left--;
+                        document.getElementById(`timer-${key}-display`).textContent = fmtTime(t.left);
+                    } else {
+                        clearInterval(t.id); t.id = null; btn.textContent = 'Gotowe!';
+                    }
+                }, 1000);
+            }
         }
         function resetTimer(key) {
             const t = timers[key];
             if (t.id) { clearInterval(t.id); t.id = null; }
-            t.left = t.init;
-            document.getElementById(`timer-${key}-display`).textContent = fmtTimer(t.left);
+            t.left = t.total;
+            document.getElementById(`timer-${key}-display`).textContent = fmtTime(t.left);
             document.getElementById(`timer-${key}-btn`).textContent = 'Start';
         }
 
+        // ===== MANDALA =====
         function renderMandalaTab() {
-            document.getElementById('mandala-grid').innerHTML = MANDALA_PILLARS.map(p => {
-                if (p.isCenter) {
-                    const totalSteps = MANDALA_PILLARS.filter(x => !x.isCenter).reduce((s, x) => s + x.steps.length, 0);
-                    const totalDone = MANDALA_PILLARS.filter(x => !x.isCenter).reduce((s, x) => s + x.steps.filter((_, i) => state.mandalaDone?.[`${x.id}_${i}`]).length, 0);
-                    const pct = totalSteps ? Math.round((totalDone / totalSteps) * 100) : 0;
-                    return `
-                    <button onclick="openPillarModal('${p.id}')" class="text-left p-4 rounded-2xl border shadow-soft hover:shadow-md transition ${p.color} flex flex-col items-center justify-center text-center">
-                        <span class="text-2xl">${p.icon}</span>
-                        <h3 class="font-semibold text-sm mt-2 text-ink">${escapeHtml(p.title)}</h3>
-                        <p class="text-[11px] text-muted mt-1">Postęp ogólny: ${totalDone} / ${totalSteps} (${pct}%)</p>
-                        <div class="w-full h-2 bg-stone-200/70 rounded-full overflow-hidden mt-2">
-                            <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            let totalSteps = 0, doneSteps = 0;
+            const grid = document.getElementById('mandala-grid');
+            grid.innerHTML = '';
+            state.mandala.forEach((p, pi) => {
+                const pDone = p.steps.filter(s => s.done).length;
+                const pTotal = p.steps.length;
+                const pct = pTotal ? Math.round((pDone / pTotal) * 100) : 0;
+                totalSteps += pTotal; doneSteps += pDone;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-4 border border-stone-200/70 shadow-sm flex flex-col gap-3';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <h3 class="text-sm font-bold text-stone-800">${p.title}</h3>
+                            <span class="text-xs font-semibold text-sage-700">${pct}%</span>
                         </div>
-                    </button>`;
-                }
-                const doneCount = p.steps.filter((_, i) => state.mandalaDone?.[`${p.id}_${i}`]).length;
-                const pct = p.steps.length ? Math.round((doneCount / p.steps.length) * 100) : 0;
-                return `
-                <button onclick="openPillarModal('${p.id}')" class="text-left p-4 rounded-2xl border shadow-soft hover:shadow-md transition ${p.color}">
-                    <span class="text-2xl">${p.icon}</span>
-                    <h3 class="font-semibold text-sm mt-2 text-ink">${escapeHtml(p.title)}</h3>
-                    <div class="flex items-center justify-between text-[11px] text-muted mt-2">
-                        <span>Postęp</span>
-                        <span class="font-semibold text-ink">${doneCount} / ${p.steps.length}</span>
+                        <div class="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                        </div>
                     </div>
-                    <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden mt-1 border border-stone-200/40">
-                        <div class="h-full bg-sage rounded-full transition-all duration-300" style="width:${pct}%"></div>
-                    </div>
-                </button>`;
-            }).join('');
-            document.getElementById('sunday-summary-card').innerHTML = `<h3 class="font-semibold text-sm mb-2">📊 Podsumowanie tygodnia</h3><p class="text-xs text-muted">Passa bez Monsterów: <strong class="text-ink">${daysSince(state.monsterStart)} dni</strong> • Passa bez PayPo: <strong class="text-ink">${daysSince(state.paypoStart)} dni</strong> • Liczba wpisów w dzienniku: <strong class="text-ink">${Object.keys(state.entries).length}</strong></p>`;
+                    <ul class="space-y-2 text-xs">
+                        ${p.steps.map((s, si) => `
+                            <li>
+                                <button type="button" onclick="toggleMandalaStep(${pi}, ${si})" class="w-full text-left flex items-start gap-2 group">
+                                    <span class="w-4 h-4 mt-0.5 rounded-md border flex items-center justify-center shrink-0 ${s.done ? 'bg-sage-600 border-sage-600 text-white' : 'border-stone-300 group-hover:border-sage-500'}">${s.done ? '✓' : ''}</span>
+                                    <span class="${s.done ? 'line-through text-stone-400' : 'text-stone-700'}">${s.t}</span>
+                                </button>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                grid.appendChild(card);
+            });
+            const totalPct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+            document.getElementById('mandala-total-pct').textContent = `${totalPct}%`;
+            document.getElementById('mandala-total-bar').style.width = `${totalPct}%`;
         }
-        function toggleMandalaStep(pillarId, idx) {
-            const key = `${pillarId}_${idx}`;
-            state.mandalaDone = state.mandalaDone || {};
-            state.mandalaDone[key] = !state.mandalaDone[key];
+        function toggleMandalaStep(pi, si) {
+            state.mandala[pi].steps[si].done = !state.mandala[pi].steps[si].done;
             saveState();
-            openPillarModal(pillarId);
             renderMandalaTab();
         }
-        function openPillarModal(id) {
-            const p = MANDALA_PILLARS.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('modal-pillar-title').textContent = `${p.icon} ${p.title}`;
-            document.getElementById('modal-pillar-steps').innerHTML = p.steps.map((s, i) => {
-                const done = !!state.mandalaDone?.[`${p.id}_${i}`];
-                return `<li>
-                    <button onclick="toggleMandalaStep('${p.id}', ${i})" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition ${done ? 'bg-sage-light/60 border-sage/30' : 'bg-cream border-stone-100 hover:bg-stone-100/70'}">
-                        <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] font-bold ${done ? 'bg-sage text-white' : 'border-2 border-stone-300 bg-white'}">${done ? '✓' : ''}</span>
-                        <span class="${done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(s)}</span>
-                    </button>
-                </li>`;
-            }).join('');
-            document.getElementById('modal-pillar').classList.remove('hidden');
-        }
 
-        // --- VISIONBOARD ---
-        function ensureVisionBoard() {
-            if (!state.visionBoard || state.visionBoard.length === 0) {
-                state.visionBoard = createDefaultVisionBoard();
-                saveState();
-            }
-        }
+        // ===== VISIONBOARD =====
         function renderVisionTab() {
-            ensureVisionBoard();
-            const grid = document.getElementById('vision-board-grid');
-            if (!grid) return;
-            grid.innerHTML = state.visionBoard.map((item, idx) => `
-                <article class="rounded-2xl overflow-hidden shadow-soft border bg-gradient-to-br ${item.color || 'from-white to-cream border-stone-200'} flex flex-col">
-                    <div class="relative h-44 bg-white/60 flex items-center justify-center overflow-hidden group">
-                        ${item.image
-                            ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
-                            : `<div class="flex flex-col items-center gap-1 text-center px-4">
-                                <span class="text-5xl">${escapeHtml(item.icon || '✨')}</span>
-                                <span class="text-[11px] text-muted">Kliknij, aby dodać zdjęcie</span>
-                               </div>`
-                        }
-                        <label class="absolute inset-0 bg-ink/0 group-hover:bg-ink/25 transition flex items-center justify-center cursor-pointer">
-                            <span class="opacity-0 group-hover:opacity-100 transition bg-white/95 text-ink text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-sm">
-                                ${item.image ? 'Zmień zdjęcie' : 'Wgraj zdjęcie'}
-                            </span>
+            const grid = document.getElementById('vision-grid');
+            grid.innerHTML = '';
+            state.vision.forEach((v, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden border border-stone-200/70 shadow-sm flex flex-col';
+                card.innerHTML = `
+                    <div class="h-36 bg-stone-100 relative flex items-center justify-center overflow-hidden">
+                        ${v.img ? `<img src="${v.img}" alt="${v.title}" class="w-full h-full object-cover">` : `<span class="text-xs text-stone-400 px-3 text-center">Brak zdjęcia</span>`}
+                        <label class="absolute bottom-2 right-2 px-2.5 py-1 rounded-xl bg-white/90 text-stone-700 text-[11px] font-semibold shadow cursor-pointer hover:bg-white">
+                            Wgraj zdjęcie
                             <input type="file" accept="image/*" onchange="uploadVisionImage(event, ${idx})" class="hidden">
                         </label>
-                        ${item.image ? `<button onclick="removeVisionImage(${idx})" title="Usuń zdjęcie" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-muted hover:text-rose-dark text-xs flex items-center justify-center shadow-sm">✕</button>` : ''}
                     </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 class="font-semibold text-sm text-ink flex items-center gap-1.5"><span>${escapeHtml(item.icon || '✨')}</span>${escapeHtml(item.title)}</h3>
-                                <button onclick="editVisionTile(${idx})" class="text-[11px] text-muted hover:text-ink underline flex-shrink-0">Edytuj</button>
-                            </div>
-                            <p class="text-xs text-ink/80 mt-1.5 leading-relaxed">${escapeHtml(item.quote || '')}</p>
-                        </div>
-                        ${idx >= 8 ? `<button onclick="deleteVisionTile(${idx})" class="self-end text-[10px] text-rose-dark hover:underline">Usuń kafelkę</button>` : ''}
+                    <div class="p-3.5">
+                        <h3 class="text-sm font-bold text-stone-800">${v.title}</h3>
+                        <input type="text" value="${v.note || ''}" onchange="updateVisionNote(${idx}, this.value)" placeholder="Twoja intencja..." class="mt-1.5 w-full text-xs text-stone-600 bg-stone-50 border border-stone-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sage-200">
                     </div>
-                </article>
-            `).join('');
-            if (window.lucide) lucide.createIcons();
+                `;
+                grid.appendChild(card);
+            });
         }
         function uploadVisionImage(e, idx) {
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                state.visionBoard[idx].image = ev.target.result;
-                saveState();
-                renderVisionTab();
-                showToast('Zdjęcie dodane do VisionBoardu ✨');
-            };
+            reader.onload = ev => { state.vision[idx].img = ev.target.result; saveState(); renderVisionTab(); };
             reader.readAsDataURL(file);
-            e.target.value = '';
         }
-        function removeVisionImage(idx) {
-            state.visionBoard[idx].image = '';
+        function updateVisionNote(idx, val) {
+            state.vision[idx].note = val;
             saveState();
-            renderVisionTab();
-        }
-        function editVisionTile(idx) {
-            const item = state.visionBoard[idx];
-            const newTitle = prompt('Tytuł kafelki:', item.title);
-            if (newTitle === null) return;
-            const newQuote = prompt('Twoja krótka intencja / afirmacja:', item.quote || '');
-            if (newQuote === null) return;
-            item.title = newTitle.trim() || item.title;
-            item.quote = newQuote.trim();
-            saveState();
-            renderVisionTab();
-            showToast('Zaktualizowano kafelkę!');
-        }
-        function addCustomVisionTile() {
-            const title = prompt('Nazwa nowej kafelki na VisionBoard:');
-            if (!title || !title.trim()) return;
-            const quote = prompt('Krótki opis / marzenie:', '') || '';
-            state.visionBoard.push({
-                id: 'v_' + Date.now(),
-                title: title.trim(),
-                quote: quote.trim(),
-                icon: '✨',
-                color: 'from-lavender-light to-cream border-lavender/30',
-                image: ''
-            });
-            saveState();
-            renderVisionTab();
-            showToast('Dodano nową kafelkę do VisionBoardu!');
-        }
-        function deleteVisionTile(idx) {
-            state.visionBoard.splice(idx, 1);
-            saveState();
-            renderVisionTab();
         }
 
-        function toggleFoodImportBox() { document.getElementById('food-import-box')?.classList.toggle('hidden'); }
-        function parseFoodMenuText(rawText) {
-            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const days = []; let currentDay = null;
-            const dayRegex = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|dzień\s*\d+)\s*[:\-–—]?/i;
+        // ===== ODŻYWIANIE =====
+        function toggleFoodImportBox() {
+            document.getElementById('food-import-box').classList.toggle('hidden');
+        }
+        function insertExampleFoodPlan() {
+            document.getElementById('food-import-text').value =
+`Poniedziałek:
+- Śniadanie: Owsianka z jabłkiem i cynamonem (~450 kcal)
+- Obiad: Makaron z kurczakiem i szpinakiem (~650 kcal)
+- Kolacja: Kanapki z pastą jajeczną (~500 kcal)
+
+Wtorek:
+- Śniadanie: Jogurt naturalny z bananem i płatkami (~420 kcal)
+- Obiad: Makaron z kurczakiem i szpinakiem (z poniedziałku) (~650 kcal)
+
+Lista zakupów:
+Płatki owsiane 500 g
+Jabłka 1 kg
+Pierś z kurczaka 500 g
+Szpinak świeży
+Jajka 10 szt.`;
+        }
+        function parseFoodMenuText(raw) {
+            const lines = raw.split(/\r?\n/).map(l => l.trim());
+            const dayNames = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
+            const days = [];
+            const shop = [];
+            let inShop = false, curDay = null;
             for (const line of lines) {
-                if (dayRegex.test(line)) { currentDay = { day: line.replace(/[:\-–—]+$/, '').trim(), meals: [] }; days.push(currentDay); }
-                else {
-                    const meal = line.replace(/^[\-•*–—]+\s*/, '').trim();
-                    if (!currentDay) { currentDay = { day: 'Menu', meals: [] }; days.push(currentDay); }
-                    if (meal) currentDay.meals.push(meal);
+                if (!line) continue;
+                const low = line.toLowerCase();
+                if (low.startsWith('lista zakupów')) { inShop = true; curDay = null; continue; }
+                if (inShop) {
+                    const clean = line.replace(/^[-*•\[\]\sx]+\s*/i, '').trim();
+                    if (clean) shop.push({ text: clean, done: false });
+                    continue;
+                }
+                const matchedDay = dayNames.find(dn => low.startsWith(dn));
+                if (matchedDay) {
+                    curDay = { title: line.replace(/:$/, ''), meals: [] };
+                    days.push(curDay);
+                } else if (curDay) {
+                    curDay.meals.push(line.replace(/^[-*•]\s*/, ''));
                 }
             }
-            return days;
+            return { days, shop };
         }
         function saveFoodPlanFromImport() {
-            const menuText = (document.getElementById('food-menu-input')?.value || '').trim();
-            const shopText = (document.getElementById('food-shop-input')?.value || '').trim();
-            if (menuText) state.food.menuDays = parseFoodMenuText(menuText);
-            if (shopText) state.food.shoppingList = shopText.split(/\r?\n/).map(l => l.replace(/^[\-•*\[\]xX\s]+/, '').trim()).filter(Boolean).map((text, idx) => ({ id: 'sh' + Date.now() + '_' + idx, text, checked: false }));
-            saveState(); renderFoodTab(); document.getElementById('food-import-box')?.classList.add('hidden'); showToast('Zapisano menu i listę zakupów!');
+            const raw = document.getElementById('food-import-text').value;
+            const parsed = parseFoodMenuText(raw);
+            if (parsed.days.length) state.foodDays = parsed.days;
+            if (parsed.shop.length) state.shoppingList = parsed.shop;
+            saveState();
+            document.getElementById('food-import-box').classList.add('hidden');
+            renderFoodTab();
         }
         function importFoodTxtFile(e) {
-            const file = e.target.files?.[0]; if (!file) return;
+            const file = e.target.files?.[0];
+            if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                const parts = String(ev.target.result || '').split(/lista\s+zakup[óo]w\s*[:\-]?/i);
-                document.getElementById('food-menu-input').value = (parts[0] || '').trim();
-                if (parts[1]) document.getElementById('food-shop-input').value = parts[1].trim();
-                showToast('Wczytano plik .txt — kliknij „Zapisz i wyświetl”.');
-            };
-            reader.readAsText(file, 'utf-8'); e.target.value = '';
+            reader.onload = ev => { document.getElementById('food-import-text').value = ev.target.result; };
+            reader.readAsText(file, 'utf-8');
+            e.target.value = '';
         }
-        function loadSampleFoodPlan() {
-            document.getElementById('food-menu-input').value = `Poniedziałek:\n- Śniadanie: Owsianka z jabłkiem (~450 kcal)\n- Obiad: Kurczak z ryżem i surówką (~650 kcal)\n- Kolacja: Kanapki z pastą jajeczną (~500 kcal)\n\nWtorek:\n- Śniadanie: Jogurt naturalny z bananem (~450 kcal)\n- Obiad: Kurczak z ryżem (z wczoraj) (~650 kcal)\n- Kolacja: Zupa krem z pomidorów (~500 kcal)`;
-            document.getElementById('food-shop-input').value = `Płatki owsiane 500 g\nJabłka 1 kg\nBanany 4 szt.\nPierś z kurczaka 600 g\nRyż basmati\nJajka 10 szt.`;
-        }
-        function addShoppingItem(e) {
-            e.preventDefault(); const inp = document.getElementById('shopping-add-input'); const text = inp.value.trim(); if (!text) return;
-            state.food.shoppingList.unshift({ id: 'sh' + Date.now(), text, checked: false }); saveState(); inp.value = ''; renderFoodTab();
-        }
-        function toggleShoppingItem(id) { const item = state.food.shoppingList.find(x => x.id === id); if (item) { item.checked = !item.checked; saveState(); renderFoodTab(); } }
-        function deleteShoppingItem(id) { state.food.shoppingList = state.food.shoppingList.filter(x => x.id !== id); saveState(); renderFoodTab(); }
-        function clearCheckedShopping() { state.food.shoppingList = state.food.shoppingList.filter(x => !x.checked); saveState(); renderFoodTab(); }
-        function clearFoodMenu() { state.food.menuDays = []; saveState(); renderFoodTab(); }
         function renderFoodTab() {
-            const listEl = document.getElementById('shopping-list-container');
-            const progEl = document.getElementById('shopping-progress-label');
-            const gridEl = document.getElementById('food-menu-grid');
-            const items = state.food.shoppingList || [];
-            progEl.textContent = `${items.filter(x => x.checked).length} / ${items.length} kupione`;
-            listEl.innerHTML = items.length === 0 ? '<p class="text-xs text-muted py-2">Lista zakupów jest pusta.</p>' : [...items].sort((a,b) => Number(a.checked)-Number(b.checked)).map(item => `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${item.checked ? 'bg-sage-light/40 border-sage/20' : 'bg-cream/70 border-stone-100'}">
-                    <button onclick="toggleShoppingItem('${item.id}')" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
-                        <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 transition ${item.checked ? 'bg-sage text-white' : 'border-2 border-stone-300 bg-white'}">${item.checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</span>
-                        <span class="text-xs font-medium truncate ${item.checked ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.text)}</span>
+            const done = state.shoppingList.filter(i => i.done).length;
+            document.getElementById('shop-done-count').textContent = done;
+            document.getElementById('shop-total-count').textContent = state.shoppingList.length;
+
+            const sl = document.getElementById('shopping-list');
+            sl.innerHTML = state.shoppingList.length ? state.shoppingList.map((item, i) => `
+                <li>
+                    <button type="button" onclick="toggleShopItem(${i})" class="w-full flex items-center gap-3 p-2.5 rounded-xl border text-left text-sm transition ${item.done ? 'bg-stone-50 border-stone-100 text-stone-400 line-through' : 'bg-white border-stone-200 text-stone-800 hover:border-sage-300'}">
+                        <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 text-[10px] ${item.done ? 'bg-sage-600 border-sage-600 text-white' : 'border-stone-300'}">${item.done ? '✓' : ''}</span>
+                        <span>${item.text}</span>
                     </button>
-                    <button onclick="deleteShoppingItem('${item.id}')" class="p-1 text-muted hover:text-rose-dark"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
-                </div>`).join('');
-            const days = state.food.menuDays || [];
-            const dayColors = ['bg-sage-light/50 border-sage/30','bg-peach-light/50 border-peach/30','bg-sky-light/50 border-sky/30','bg-lavender-light/50 border-lavender/30','bg-ochre-light/50 border-ochre/30','bg-rose-light/50 border-rose/30','bg-olive-light/50 border-olive/30'];
-            gridEl.innerHTML = days.length === 0 ? `<div class="col-span-full bg-white rounded-2xl p-6 shadow-soft border border-stone-100 text-center space-y-2"><div class="text-3xl">🥗</div><p class="text-sm font-medium">Brak wgranego menu</p><p class="text-xs text-muted">Kliknij „Wgraj menu / listę”, aby wkleić plan lub wgrać plik .txt.</p></div>` : days.map((d, idx) => `<div class="rounded-2xl p-4 shadow-soft border ${dayColors[idx % dayColors.length]} space-y-2"><h4 class="font-semibold text-sm">${escapeHtml(d.day)}</h4><ul class="space-y-1.5 text-xs">${d.meals.map(m => `<li class="flex items-start gap-2"><span class="text-sage-dark font-bold">•</span><span>${escapeHtml(m)}</span></li>`).join('')}</ul></div>`).join('');
-            if (window.lucide) lucide.createIcons();
-        }
+                </li>
+            `).join('') : '<p class="text-xs text-stone-400 py-2">Lista zakupów jest pusta.</p>';
 
-        function fmtPln(v) { return Number(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł'; }
+            const dg = document.getElementById('food-days-grid');
+            dg.innerHTML = state.foodDays.length ? state.foodDays.map(d => `
+                <div class="bg-white rounded-3xl p-4 border border-stone-200/70 shadow-sm">
+                    <h4 class="text-sm font-bold text-sage-700 mb-2">${d.title}</h4>
+                    <ul class="space-y-1 text-xs text-stone-700 list-disc list-inside marker:text-sage-500">
+                        ${d.meals.map(m => `<li>${m}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('') : '<p class="text-xs text-stone-400 px-1">Brak wgranego menu. Kliknij „Wgraj menu / listę”.</p>';
+        }
+        function toggleShopItem(i) { state.shoppingList[i].done = !state.shoppingList[i].done; saveState(); renderFoodTab(); }
+        function addShoppingItem() {
+            const inp = document.getElementById('new-shop-item');
+            const val = inp.value.trim();
+            if (!val) return;
+            state.shoppingList.push({ text: val, done: false });
+            inp.value = '';
+            saveState(); renderFoodTab();
+        }
+        function clearCheckedShopping() { state.shoppingList = state.shoppingList.filter(i => !i.done); saveState(); renderFoodTab(); }
+
+        // ===== FINANSE =====
+        function fmtZl(n) { return `${Number(n || 0).toFixed(2).replace('.', ',')} zł`; }
         function renderFinanceTab() {
-            document.getElementById('paypo-streak-count').textContent = daysSince(state.paypoStart);
-            document.getElementById('bucket-parents-reserve').textContent = fmtPln(state.finance.parentsReserve);
-            document.getElementById('bucket-parents-debt').textContent = fmtPln(state.finance.parentsDebt);
-            document.getElementById('bucket-paypo-debt').textContent = fmtPln(state.finance.paypoDebt);
-            renderFloorModule(); renderWait48();
+            document.getElementById('debt-parents-display').textContent = fmtZl(state.debts.parents);
+            document.getElementById('debt-paypo-display').textContent = fmtZl(state.debts.paypo);
         }
-        function resetPaypoStreak() { state.paypoStart = new Date().toISOString().slice(0,10); saveState(); renderFinanceTab(); }
-        function payDebt(key, amt) { state.finance[key] = Math.max(0, (state.finance[key]||0) - amt); saveState(); renderFinanceTab(); }
-        function adjustDebt(key, inputId, sign) {
-            const inp = document.getElementById(inputId);
-            const val = parseFloat(String(inp?.value || '').replace(',', '.'));
-            if (isNaN(val) || val <= 0) {
-                showToast('Wpisz poprawną kwotę powyżej 0 zł.');
-                return;
-            }
-            state.finance[key] = Math.max(0, Number(((state.finance[key] || 0) + sign * val).toFixed(2)));
-            if (inp) inp.value = '';
-            saveState();
-            renderFinanceTab();
-            showToast(sign < 0 ? `Odjęto ${fmtPln(val)}` : `Dodano ${fmtPln(val)}`);
+        function adjustDebt(who, sign) {
+            const inp = document.getElementById(`debt-${who}-input`);
+            const val = parseFloat(String(inp.value).replace(',', '.'));
+            if (isNaN(val) || val <= 0) return;
+            state.debts[who] = Math.max(0, Number(state.debts[who] || 0) + sign * val);
+            inp.value = '';
+            saveState(); renderFinanceTab();
         }
-        function markPaypoPaidOff() { state.finance.paypoDebt = 0; saveState(); renderFinanceTab(); showToast('Gratulacje! PayPo spłacone do zera! 🎉'); }
-        function renderFloorModule() {
-            const inc = Number(document.getElementById('floor-income-input')?.value || 0);
-            const surplus = Math.max(0, inc - 6300);
-            document.getElementById('floor-result').innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-cream border border-stone-100"><p class="text-[11px] text-muted">Baza (podłoga)</p><p class="text-lg font-bold">${fmtPln(Math.min(inc, 6300))}</p></div>
-                <div class="p-3.5 rounded-2xl bg-sage-light/60 border border-sage/30"><p class="text-[11px] text-sage-dark font-medium">70% Spłata / odkładanie</p><p class="text-lg font-bold text-sage-dark">${fmtPln(surplus*0.7)}</p></div>
-                <div class="p-3.5 rounded-2xl bg-peach-light/60 border border-peach/30"><p class="text-[11px] text-peach-dark font-medium">30% Przyjemności</p><p class="text-lg font-bold text-peach-dark">${fmtPln(surplus*0.3)}</p></div>`;
-        }
-        function addWait48Item(e) {
-            e.preventDefault(); const name = document.getElementById('wait48-name').value.trim(); if (!name) return;
-            state.finance.wait48.unshift({ id: 'w' + Date.now(), name, price: Number(document.getElementById('wait48-price').value || 0), status: 'waiting' });
-            document.getElementById('wait48-name').value = ''; document.getElementById('wait48-price').value = ''; saveState(); renderWait48();
-        }
-        function resolveWait48(id, status) { const item = state.finance.wait48.find(x => x.id === id); if (item) { item.status = status; saveState(); renderWait48(); } }
-        function renderWait48() {
-            const list = state.finance.wait48 || [];
-            const skipped = list.filter(x => x.status === 'skipped');
-            document.getElementById('wait48-stats').textContent = `Odpuszczone: ${skipped.length} (${fmtPln(skipped.reduce((s,x)=>s+(x.price||0),0))})`;
-            document.getElementById('wait48-list').innerHTML = list.length === 0 ? '<p class="text-xs text-muted">Lista pusta.</p>' : list.map(i => `
-                <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-100 bg-cream/70">
-                    <div><p class="text-xs font-semibold ${i.status==='skipped'?'line-through text-muted':''}">${escapeHtml(i.name)} ${i.price ? `(${fmtPln(i.price)})` : ''}</p></div>
-                    ${i.status==='waiting' ? `<div class="flex gap-1.5"><button onclick="resolveWait48('${i.id}','skipped')" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-[11px] font-semibold">Nie kupiłam</button><button onclick="resolveWait48('${i.id}','bought')" class="px-2.5 py-1 rounded-lg bg-stone-200 text-ink text-[11px] font-medium">Kupiłam</button></div>` : ''}
-                </div>`).join('');
-        }
+        function setPaypoZero() { state.debts.paypo = 0; saveState(); renderFinanceTab(); }
 
-        function openBackupModal() { document.getElementById('modal-backup').classList.remove('hidden'); }
-        function closeBackupModal() { document.getElementById('modal-backup').classList.add('hidden'); }
+        // Eksport JSON
         function exportData() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `moj-kompas-kopia-${new Date().toISOString().slice(0,10)}.json`; a.click();
-        }
-        function importData(e) {
-            const file = e.target.files?.[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                try { state = { ...createDefaultData(), ...JSON.parse(ev.target.result) }; saveState(); closeBackupModal(); switchTab(currentTab); showToast('Wczytano kopię zapasową!'); }
-                catch (err) { showToast('Nieprawidłowy plik JSON.'); }
-            };
-            reader.readAsText(file);
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `moj-kompas-backup-${getLocalTodayStr()}.json`;
+            a.click();
         }
 
-        window.onload = function() { switchTab('today'); };
+        // Auto-zmiana daty po północy / powrocie do karty
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                const today = getLocalTodayStr();
+                if (today !== lastSeenToday) {
+                    lastSeenToday = today;
+                    currentDate = today;
+                    renderTodayTab();
+                }
+            }
+        });
+
+        window.addEventListener('load', () => {
+            switchTab('today');
+        });
     </script>
 </body>
 </html>
