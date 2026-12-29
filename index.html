@@ -104,9 +104,6 @@
       <button onclick="switchTab('finanse')" data-nav="finanse" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="wallet" class="w-5 h-5"></i> Finanse
       </button>
-      <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="sparkles" class="w-5 h-5"></i> Vision Board
-      </button>
       <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="message-square-text" class="w-5 h-5"></i> Notatnik
       </button>
@@ -340,6 +337,76 @@
           </div>
         </div>
 
+        <!-- Stałe zobowiązania i plan na bazę 6 300 zł -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-5 h-5 text-terracotta"></i>
+                Stałe zobowiązania
+              </h3>
+              <span class="text-sm font-bold text-ink">2 512,14 zł</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                <span class="text-ink-muted">Kredyt hipoteczny (ING)</span>
+                <span class="font-semibold text-ink">1 568,99 zł</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                <span class="text-ink-muted">Ubezpieczenia (Allianz + NN)</span>
+                <span class="font-semibold text-ink">164,00 zł</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                <span class="text-ink-muted">Kredyt / pożyczka (Credit Agricole)</span>
+                <span class="font-semibold text-ink">666,66 zł</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-[#F2EFE9]">
+                <span class="text-ink-muted">YouTube Premium</span>
+                <span class="font-semibold text-ink">59,99 zł</span>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="text-ink-muted">Play (telefon / doładowanie)</span>
+                <span class="font-semibold text-ink">52,50 zł</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-sage-dark bg-sage-light/60 rounded-xl p-2.5 mt-3">
+              ✅ Glovo Prime, Uber One i Google One zostały już wyczyszczone z budżetu.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base text-ink flex items-center gap-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-sage"></i>
+                Plan na bazę 6 300 zł
+              </h3>
+              <span class="text-xs font-semibold text-sage-dark bg-sage-light px-2.5 py-1 rounded-full">100%</span>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                <span class="text-ink font-medium">Stałe raty + YouTube + Play</span>
+                <span class="font-bold text-ink">2 515 zł</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-terracotta-light/60">
+                <span class="text-terracotta-dark font-medium">Atak na PayPo (do wyzerowania)</span>
+                <span class="font-bold text-terracotta-dark">1 000 zł</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                <span class="text-ink font-medium">Jedzenie domowe, chemia, pies</span>
+                <span class="font-bold text-ink">1 485 zł</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-cream">
+                <span class="text-ink font-medium">„Bezkarniakowe” (przyjemności)</span>
+                <span class="font-bold text-ink">500 zł</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 rounded-xl bg-sage-light/70">
+                <span class="text-sage-dark font-medium">Automatyczna poduszka (dzień po wypłacie)</span>
+                <span class="font-bold text-sage-dark">800 zł</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
           <div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm">
             <h3 class="font-bold text-sm text-ink mb-2 flex items-center gap-2">
@@ -382,59 +449,6 @@
           </form>
           <div id="wait48-list" class="space-y-2"></div>
         </div>
-      </section>
-
-      <!-- ==================== ZAKŁADKA 4: VISION BOARD ==================== -->
-      <section id="tab-vision" class="tab-view hidden fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-2xl font-bold text-ink tracking-tight">Vision Board 2027</h2>
-            <p class="text-sm text-ink-muted mt-0.5">Twoja estetyczna tablica marzeń i inspiracji.</p>
-          </div>
-          <button type="button" onclick="openVisionModal()" class="self-start sm:self-auto bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
-            <i data-lucide="image-plus" class="w-4 h-4"></i> Dodaj inspirację
-          </button>
-        </div>
-
-        <!-- Zwijany krótki wywiad / Kierunek 2027 -->
-        <details class="bg-white rounded-2xl border border-[#EAE5DD] shadow-sm mb-5 group">
-          <summary class="px-5 py-4 font-bold text-sm text-ink cursor-pointer flex items-center justify-between list-none">
-            <span class="flex items-center gap-2">
-              <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
-              Krótki wywiad / Kierunek mojego 2027
-            </span>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
-          </summary>
-          <div class="px-5 pb-5 space-y-3 border-t border-[#EAE5DD] pt-4">
-            <div>
-              <label for="vb-q1" class="block text-xs font-semibold text-ink-muted mb-1">1. Jaki klimat / estetykę chcesz poczuć w 2027?</label>
-              <input type="text" id="vb-q1" oninput="saveVisionInterview()" placeholder="Np. ciepły spokój, natura, przytulny minimalizm..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-            </div>
-            <div>
-              <label for="vb-q2" class="block text-xs font-semibold text-ink-muted mb-1">2. Jakie 3 słowa opisują Twoje wymarzone życie?</label>
-              <input type="text" id="vb-q2" oninput="saveVisionInterview()" placeholder="Np. zdrowie, lekkość, wolność finansowa" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-            </div>
-            <div>
-              <label for="vb-q3" class="block text-xs font-semibold text-ink-muted mb-1">3. Co chcesz najczęściej oglądać, gdy otwierasz tę tablicę?</label>
-              <input type="text" id="vb-q3" oninput="saveVisionInterview()" placeholder="Np. długie spacery z Molly, piękne jedzenie, wyjazdy..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
-            </div>
-          </div>
-        </details>
-
-        <!-- Szybkie wyszukiwanie na Pintereście -->
-        <div class="bg-sage-light/70 border border-[#D4E2D8] rounded-2xl p-4 mb-5">
-          <div class="text-xs font-semibold text-sage-dark mb-2 flex items-center gap-1.5">
-            <i data-lucide="search" class="w-3.5 h-3.5"></i> Szukaj inspiracji na Pintereście:
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://pl.pinterest.com/search/pins/?q=cozy+living+room+plants" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">cozy living room plants</a>
-            <a href="https://pl.pinterest.com/search/pins/?q=slow+morning+coffee+aesthetic" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">slow morning coffee</a>
-            <a href="https://pl.pinterest.com/search/pins/?q=crochet+cozy+home" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">crochet cozy home</a>
-            <a href="https://pl.pinterest.com/search/pins/?q=dog+walk+autumn+forest" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">spacer z psem</a>
-          </div>
-        </div>
-
-        <div id="vision-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- ==================== ZAKŁADKA 6: NOTATNIK ==================== -->
@@ -499,7 +513,7 @@
 
   <!-- Dolna nawigacja na telefonie -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EAE6DF] safe-bottom-nav">
-    <div class="grid grid-cols-5 px-1 py-1.5">
+    <div class="grid grid-cols-4 px-1 py-1.5">
       <button onclick="switchTab('dzien')" data-nav="dzien" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="sun" class="w-5 h-5 mb-0.5"></i> Dzień
       </button>
@@ -508,9 +522,6 @@
       </button>
       <button onclick="switchTab('finanse')" data-nav="finanse" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="wallet" class="w-5 h-5 mb-0.5"></i> Finanse
-      </button>
-      <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <i data-lucide="sparkles" class="w-5 h-5 mb-0.5"></i> Vision
       </button>
       <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="message-square-text" class="w-5 h-5 mb-0.5"></i> Notatnik
@@ -586,10 +597,6 @@
       selectedHabitIds: ['zdrowie-0', 'zdrowie-2', 'finanse-0', 'glowa-1'],
       days: {},
       wait48: [],
-      visionItems: [
-        { id: 1, title: 'Spokojny poranek z kawą', note: 'Bez pośpiechu i sprawdzania powiadomień.', tag: 'Umysł', imageUrl: 'https://placehold.co/600x360/ECF2EC/485E4A?text=Slow+Morning+2027' }
-      ],
-      visionInterview: { q1: '', q2: '', q3: '' },
       dailyPhotos: [],
       journalNotes: [],
       notebookChat: [],
@@ -657,7 +664,6 @@
       if (tabId === 'dzien') renderDayTab();
       if (tabId === 'mandala') renderMandalaTab();
       if (tabId === 'finanse') renderFinanseTab();
-      if (tabId === 'vision') renderVisionTab();
       if (tabId === 'notatnik') renderJournalNotes();
       if (window.lucide) lucide.createIcons();
     }
@@ -1044,119 +1050,6 @@
       state.wait48.splice(idx, 1);
       saveState();
       renderWait48();
-    }
-
-    // Obsługa wywiadu i modala Vision Board (z bezpiecznym fallbackiem obrazka)
-    function saveVisionInterview() {
-      state.visionInterview = {
-        q1: document.getElementById('vb-q1')?.value || '',
-        q2: document.getElementById('vb-q2')?.value || '',
-        q3: document.getElementById('vb-q3')?.value || ''
-      };
-      saveState();
-    }
-
-    function openVisionModal() {
-      const existing = document.getElementById('vision-modal');
-      if (existing) existing.remove();
-
-      const modal = document.createElement('div');
-      modal.id = 'vision-modal';
-      modal.className = 'fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4';
-      modal.innerHTML = `
-        <div class="bg-white rounded-2xl border border-[#EAE6DF] max-w-md w-full p-5 shadow-xl fade-in space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-base text-ink">Dodaj inspirację do Vision Board</h3>
-            <button type="button" id="vm-close" class="text-ink-muted hover:text-ink p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
-          </div>
-          <input id="vm-title" type="text" placeholder="Tytuł (np. Domowy ogród, wyjazd w góry)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
-          <input id="vm-tag" type="text" placeholder="Obszar (np. Dom, Zdrowie, Twórczość)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
-          <input id="vm-url" type="url" placeholder="Link do obrazka (opcjonalnie)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
-          <textarea id="vm-note" rows="2" placeholder="Krótka notatka, dlaczego to ważne..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3 text-base sm:text-sm text-ink"></textarea>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" id="vm-cancel" class="px-3.5 py-2 rounded-xl text-xs font-medium text-ink-muted hover:bg-cream">Anuluj</button>
-            <button type="button" id="vm-save" class="px-4 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white hover:bg-terracotta-dark">Zapisz</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(modal);
-      if (window.lucide) lucide.createIcons();
-
-      const close = () => modal.remove();
-      modal.querySelector('#vm-close').onclick = close;
-      modal.querySelector('#vm-cancel').onclick = close;
-      modal.querySelector('#vm-title').focus();
-
-      modal.querySelector('#vm-save').onclick = () => {
-        const title = (modal.querySelector('#vm-title').value || '').trim();
-        if (!title) {
-          showToast('Wpisz tytuł inspiracji.');
-          return;
-        }
-        const tag = (modal.querySelector('#vm-tag').value || '2027').trim();
-        const rawUrl = (modal.querySelector('#vm-url').value || '').trim();
-        const safeUrl = /^https?:\/\//i.test(rawUrl)
-          ? rawUrl
-          : `https://placehold.co/600x360/F3EBED/633C44?text=${encodeURIComponent(title.slice(0, 24))}`;
-        const note = (modal.querySelector('#vm-note').value || '').trim();
-
-        state.visionItems = Array.isArray(state.visionItems) ? state.visionItems : [];
-        state.visionItems.unshift({ id: Date.now(), title, tag, imageUrl: safeUrl, note });
-        saveState();
-        renderVisionTab();
-        close();
-        showToast('Dodano inspirację.');
-      };
-    }
-
-    function addVisionItem(e) {
-      e.preventDefault();
-      openVisionModal();
-    }
-
-    function renderVisionTab() {
-      const interview = state.visionInterview || {};
-      const q1 = document.getElementById('vb-q1');
-      const q2 = document.getElementById('vb-q2');
-      const q3 = document.getElementById('vb-q3');
-      if (q1) q1.value = interview.q1 || '';
-      if (q2) q2.value = interview.q2 || '';
-      if (q3) q3.value = interview.q3 || '';
-
-      const grid = document.getElementById('vision-items-grid');
-      if (!grid) return;
-      const items = Array.isArray(state.visionItems) ? state.visionItems : [];
-      if (!items.length) {
-        grid.innerHTML = '<div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 text-sm text-ink-muted col-span-full">Dodaj pierwszą inspirację na 2027 rok.</div>';
-        return;
-      }
-      grid.innerHTML = '';
-      items.forEach((item, idx) => {
-        const fallbackImg = `https://placehold.co/600x360/F3EBED/633C44?text=${encodeURIComponent((item.title || '2027').slice(0, 24))}`;
-        const imgSrc = /^https?:\/\//i.test(item.imageUrl || '') ? item.imageUrl : fallbackImg;
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] overflow-hidden shadow-sm flex flex-col';
-        card.innerHTML = `
-          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';" class="w-full h-36 object-cover bg-cream">
-          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div class="font-bold text-sm text-ink">${escapeHtml(item.title)}</div>
-                <button type="button" onclick="deleteVisionItem(${idx})" class="text-xs text-ink-subtle hover:text-terracotta shrink-0">Usuń</button>
-              </div>
-              ${item.tag ? `<span class="inline-block mt-1.5 text-[11px] font-semibold bg-sage-light text-sage-dark px-2 py-0.5 rounded-full">${escapeHtml(item.tag)}</span>` : ''}
-              ${item.note ? `<div class="text-xs text-ink-muted mt-2">${escapeHtml(item.note)}</div>` : ''}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function deleteVisionItem(idx) {
-      state.visionItems.splice(idx, 1);
-      saveState();
-      renderVisionTab();
     }
 
     function detectNotePillar(text) {
