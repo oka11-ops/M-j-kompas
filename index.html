@@ -2,74 +2,55 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mój kompas — 2027</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Inter -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         cream: '#FAF8F5',
                         ink: '#2D2A26',
-                        muted: '#7A746E',
-                        sage: { light: '#EBF3EE', DEFAULT: '#6B9080', dark: '#4A6B5C' },
-                        rose: { light: '#F8ECEF', DEFAULT: '#C07A86', dark: '#8F505B' },
-                        terracotta: { light: '#F8EFE9', DEFAULT: '#C98A6B', dark: '#9A6246' },
-                        sky: { light: '#EAF2F8', DEFAULT: '#6B97B8', dark: '#476E8C' },
-                        lavender: { light: '#F1EEF8', DEFAULT: '#8F7FB8', dark: '#66568F' },
-                        olive: { light: '#F1F3E8', DEFAULT: '#7D8B58', dark: '#556139' },
-                        ochre: { light: '#FBF4E4', DEFAULT: '#C79B46', dark: '#946F27' },
-                        peach: { light: '#FBEFE8', DEFAULT: '#D98E6C', dark: '#A66242' },
+                        muted: '#78716C',
+                        sage: { DEFAULT: '#7C9885', light: '#EBF2EE', dark: '#5A7563' },
+                        peach: { DEFAULT: '#D98A6C', light: '#FBECE6', dark: '#B86A4D' },
+                        sky: { DEFAULT: '#6C9BB8', light: '#E8F1F6', dark: '#4B7A96' },
+                        lavender: { DEFAULT: '#9B8AB4', light: '#F1EDF7', dark: '#766591' },
+                        ochre: { DEFAULT: '#C9A25B', light: '#FBF3E4', dark: '#A37E3B' },
+                        rose: { DEFAULT: '#C97B84', light: '#FAECEE', dark: '#A35A63' },
+                        olive: { DEFAULT: '#8F9B76', light: '#EFF2EA', dark: '#6C7754' }
                     },
                     boxShadow: {
-                        soft: '0 4px 20px -2px rgba(45, 42, 38, 0.05), 0 2px 6px -1px rgba(45, 42, 38, 0.03)',
-                        nav: '0 -4px 20px -2px rgba(45, 42, 38, 0.06)',
+                        soft: '0 2px 12px rgba(45, 42, 38, 0.05)',
+                        nav: '0 -4px 16px rgba(45, 42, 38, 0.06)'
                     }
                 }
             }
         }
     </script>
     <style>
-        body {
-            background-color: #FAF8F5;
-            color: #2D2A26;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .tab-content {
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+        body { background-color: #FAF8F5; color: #2D2A26; font-family: 'Inter', sans-serif; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0.5rem); }
+        .hidden { display: none !important; }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
-
-    <!-- ================= NAGŁÓWEK ================= -->
+<body class="min-h-screen pb-24 md:pb-10 antialiased">
+    <!-- GÓRNY PASEK -->
     <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-stone-200/70">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('today')">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm">
                     <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
                 <div>
                     <h1 class="text-lg font-semibold leading-tight tracking-tight">Mój kompas</h1>
-                    <p class="text-[11px] text-muted leading-none">2027 • v1.9 • Lokalne centrum</p>
+                    <p class="text-[11px] text-muted leading-none">2027 • v2.1 • Lokalne centrum</p>
                 </div>
             </div>
 
@@ -81,424 +62,330 @@
                 <button onclick="switchTab('mandala')" data-nav="mandala" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition">
                     <i data-lucide="layout-grid" class="w-4 h-4"></i> Mandala
                 </button>
+                <button onclick="switchTab('food')" data-nav="food" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition">
+                    <i data-lucide="utensils" class="w-4 h-4"></i> Odżywianie
+                </button>
                 <button onclick="switchTab('finance')" data-nav="finance" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition">
                     <i data-lucide="wallet" class="w-4 h-4"></i> Finanse
                 </button>
             </nav>
 
-            <!-- Przycisk kopii zapasowej -->
-            <button onclick="openSettingsModal()" class="px-3 py-2 rounded-2xl bg-white border border-stone-200/70 text-ink hover:bg-stone-50 shadow-sm transition flex items-center gap-1.5 text-xs font-medium" title="Kopia zapasowa JSON">
-                <i data-lucide="database-backup" class="w-4 h-4 text-sage-dark"></i>
+            <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-medium text-ink flex items-center gap-1.5 shadow-soft transition">
+                <i data-lucide="database" class="w-3.5 h-3.5 text-sage-dark"></i>
                 <span class="hidden sm:inline">Kopia JSON</span>
             </button>
         </div>
     </header>
 
-    <!-- ================= GŁÓWNA ZAWARTOŚĆ ================= -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12">
-
+    <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
         <!-- 1. ZAKŁADKA: DZIŚ -->
         <section id="tab-today" class="tab-content space-y-5">
-            <!-- Nagłówek dnia + strzałki daty -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <p id="today-date-label" class="text-xs font-semibold uppercase tracking-wider text-sage-dark mb-1"></p>
-                    <h2 id="today-greeting" class="text-2xl font-semibold text-ink">Dzień dobry! 🌿</h2>
-                    <p class="text-sm text-muted mt-0.5">Opisz swój dzień swoimi słowami — kompas sam wychwyci obszary z Mandali.</p>
-                </div>
-                <div class="flex items-center gap-1.5 bg-cream p-1.5 rounded-2xl border border-stone-200/60 self-start sm:self-center">
-                    <button onclick="shiftDate(-1)" class="p-2 rounded-xl hover:bg-white text-muted hover:text-ink transition" title="Poprzedni dzień">
-                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    </button>
-                    <input type="date" id="active-date-picker" class="text-xs font-medium bg-transparent px-1 outline-none cursor-pointer" onchange="onDatePickerChange()">
-                    <button onclick="shiftDate(1)" class="p-2 rounded-xl hover:bg-white text-muted hover:text-ink transition" title="Następny dzień">
-                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                    </button>
+            <!-- Przypomnienie o hipotece -->
+            <div id="mortgage-reminder" class="hidden bg-ochre-light border border-ochre/40 rounded-2xl p-4 flex items-start gap-3">
+                <span class="text-xl">🏠</span>
+                <div class="text-xs text-ink">
+                    <p class="font-semibold">Zbliża się 25. dzień miesiąca</p>
+                    <p class="text-muted mt-0.5">Sprawdź, czy na koncie czeka <strong>1 732,64 zł</strong> na hipotekę.</p>
                 </div>
             </div>
 
-            <!-- Przypomnienie o hipotece (20.-25. dzień miesiąca) -->
-            <div id="mortgage-reminder" class="hidden bg-sky-light/80 border border-sky/30 rounded-2xl px-4 py-3 text-xs text-sky-dark flex items-center gap-2.5 shadow-sm">
-                <i data-lucide="calendar-clock" class="w-4 h-4 flex-shrink-0"></i>
-                <span id="mortgage-reminder-text"></span>
-            </div>
-
-            <!-- NOWY DUŻY KAFELEK: BEZ MONSTERÓW -->
-            <div id="monster-card" class="bg-gradient-to-br from-sage-light via-white to-peach-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-sage/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-4">
-                    <div id="monster-icon-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl">
-                        ⚡
+            <!-- Kafelek Bez Monsterów -->
+            <div id="monster-card" class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-sage-light text-sage-dark flex flex-col items-center justify-center flex-shrink-0">
+                        <span id="monster-streak-count" class="text-2xl font-bold leading-none">0</span>
+                        <span class="text-[10px] font-medium mt-0.5">dni</span>
                     </div>
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">Bez Monsterów</span>
-                            <span id="monster-status-badge" class="text-[11px] font-semibold text-sage-dark bg-sage-light px-2.5 py-0.5 rounded-full">Dobry start!</span>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="monster-streak-count" class="text-3xl sm:text-4xl font-bold text-ink leading-none">0</span>
-                            <span id="monster-streak-unit" class="text-sm font-medium text-muted">dni bez Monstera</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted">
-                            <span id="monster-best-label">Rekord: 0 dni</span>
-                            <span id="monster-since-label">Start passy</span>
-                        </div>
+                    <div>
+                        <span id="monster-status-badge" class="text-[10px] font-semibold uppercase tracking-wider text-sage-dark bg-sage-light px-2 py-0.5 rounded-full">Passa trwa</span>
+                        <h2 class="text-base font-semibold mt-1">Bez Monsterów</h2>
+                        <p id="monster-meta" class="text-xs text-muted">Rekord: 0 dni</p>
                     </div>
                 </div>
-                <div id="monster-actions" class="flex flex-col sm:items-end gap-2 flex-shrink-0">
-                    <button id="monster-drink-btn" onclick="openMonsterConfirmModal()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white border border-rose/30 text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
-                        <i data-lucide="zap-off" class="w-4 h-4"></i> Wypiłam
-                    </button>
-                    <button id="monster-undo-btn" onclick="undoMonsterToday()" class="hidden w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-cream border border-stone-200 text-ink text-xs font-medium transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cofnij (to była pomyłka)
-                    </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="confirmMonsterSlip()" class="px-4 py-2.5 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">Wypiłam</button>
+                    <button id="monster-undo-btn" onclick="undoMonsterSlip()" class="hidden px-3 py-2.5 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-xs font-medium text-muted">Cofnij</button>
                 </div>
             </div>
 
-            <!-- Woda i Nastrój -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Licznik wody -->
-                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-sky-light text-sky-dark flex items-center justify-center">
-                                <i data-lucide="droplets" class="w-4 h-4"></i>
-                            </span>
-                            <div>
-                                <h3 class="font-semibold text-sm leading-tight">Woda jako baza</h3>
-                                <p id="water-liters" class="text-[11px] text-muted">0,0 / 2,0 L</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="changeWater(-1)" class="w-7 h-7 rounded-lg bg-cream hover:bg-stone-200 text-ink flex items-center justify-center text-sm font-semibold transition">−</button>
-                            <span id="water-count-label" class="text-xs font-semibold text-sky-dark bg-sky-light px-2.5 py-1 rounded-full min-w-[60px] text-center">0 / 8</span>
-                            <button onclick="changeWater(1)" class="w-7 h-7 rounded-lg bg-sky text-white hover:bg-sky-dark flex items-center justify-center text-sm font-semibold transition">+</button>
-                        </div>
-                    </div>
-                    <div id="water-glasses" class="grid grid-cols-8 gap-2"></div>
-                </div>
-
-                <!-- Nastrój dnia -->
+            <!-- Data + Woda + Nastrój -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-peach-light text-peach-dark flex items-center justify-center">
-                                <i data-lucide="smile" class="w-4 h-4"></i>
-                            </span>
-                            <h3 class="font-semibold text-sm">Jak się dziś czujesz?</h3>
-                        </div>
-                        <span id="mood-label" class="text-xs font-medium text-muted">Wybierz nastrój</span>
+                        <h3 class="font-semibold text-sm flex items-center gap-2"><i data-lucide="droplets" class="w-4 h-4 text-sky-dark"></i> Woda dzisiaj</h3>
+                        <span id="water-label" class="text-xs font-semibold text-sky-dark bg-sky-light px-2.5 py-0.5 rounded-full">0 / 8 szklanek</span>
                     </div>
-                    <div id="mood-selector" class="flex items-center justify-between gap-2"></div>
-                    <input type="text" id="mood-note" oninput="autoSaveToday()" placeholder="Krótki opis (opcjonalnie, np. spokojnie po spacerze)..." class="w-full bg-cream border border-stone-200/80 rounded-xl px-3 py-2 text-xs outline-none focus:border-peach">
+                    <div id="water-glasses" class="flex flex-wrap gap-2"></div>
+                    <div class="flex gap-2 pt-1">
+                        <button onclick="changeWater(-1)" class="px-3 py-1.5 rounded-xl bg-cream border border-stone-200 text-xs font-medium hover:bg-stone-100">−1</button>
+                        <button onclick="changeWater(1)" class="px-4 py-1.5 rounded-xl bg-sky text-white text-xs font-semibold hover:bg-sky-dark">+1 szklanka</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
+                    <h3 class="font-semibold text-sm flex items-center gap-2"><i data-lucide="smile" class="w-4 h-4 text-peach-dark"></i> Jak się dziś czujesz?</h3>
+                    <div id="mood-buttons" class="grid grid-cols-5 gap-2"></div>
+                    <div id="gentle-support-box" class="hidden bg-lavender-light/70 border border-lavender/30 rounded-xl p-3 text-xs text-ink">
+                        Gorszy dzień nie kasuje Twoich postępów. Dziś wystarczy woda, spacer z psem i odpoczynek bez wyrzutów sumienia.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20 minut dla domu + Masaż żuchwy -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark bg-ochre-light px-2.5 py-0.5 rounded-full">20 minut dla domu na dziś</span>
+                        <h3 id="home-zone-title" class="text-base font-semibold mt-1.5">Ładowanie...</h3>
+                    </div>
+                    <span id="home-zone-day" class="text-xs text-muted"></span>
+                </div>
+                <ul id="home-zone-tasks" class="space-y-1.5 text-xs text-ink/90"></ul>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <div class="bg-cream rounded-2xl p-4 border border-stone-100 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] text-muted font-medium">Sprzątanie</p>
+                            <p id="timer-home-display" class="text-2xl font-bold tabular-nums mt-0.5">20:00</p>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="toggleTimer('home')" id="timer-home-btn" class="px-3 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark">Start</button>
+                            <button onclick="resetTimer('home')" class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs text-muted">↺</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-cream rounded-2xl p-4 border border-stone-100 space-y-2">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] text-muted font-medium">Masaż żuchwy</p>
+                                <p id="timer-jaw-display" class="text-2xl font-bold tabular-nums mt-0.5">05:00</p>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button onclick="toggleTimer('jaw')" id="timer-jaw-btn" class="px-3 py-2 rounded-xl bg-lavender text-white text-xs font-semibold hover:bg-lavender-dark">Start</button>
+                                <button onclick="resetTimer('jaw')" class="px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs text-muted">↺</button>
+                            </div>
+                        </div>
+                        <div id="jaw-video-area" class="flex items-center gap-2 text-[11px]"></div>
+                    </div>
                 </div>
             </div>
 
             <!-- Dziennik końca dnia -->
             <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-lavender-light text-lavender-dark flex items-center justify-center">
-                            <i data-lucide="feather" class="w-4 h-4"></i>
-                        </span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-semibold text-base flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-sage-dark"></i> Dziennik końca dnia</h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="shiftDate(-1)" class="p-1.5 rounded-lg bg-cream border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                        <input type="date" id="date-picker" onchange="onDatePickerChange(this.value)" class="bg-cream border border-stone-200 rounded-lg px-2 py-1 text-xs font-medium outline-none">
+                        <button onclick="shiftDate(1)" class="p-1.5 rounded-lg bg-cream border border-stone-200 hover:bg-stone-100"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-ink mb-1">Jak minął dzień? Co robiłam?</label>
+                        <textarea id="journal-main" rows="3" placeholder="Opisz krótko swój dzień..." class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <h3 class="font-semibold text-base leading-tight">Dziennik końca dnia</h3>
-                            <p class="text-xs text-muted">Piszesz naturalnie — aplikacja sama wyłapie obszary z Mandali 2027.</p>
+                            <label class="block text-xs font-medium text-sage-dark mb-1">Co się udało / miły moment?</label>
+                            <textarea id="journal-wins" rows="2" placeholder="Nawet jedna mała rzecz..." class="w-full bg-sage-light/40 border border-sage/30 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-rose-dark mb-1">Co odpuściłam / co nie wyszło?</label>
+                            <textarea id="journal-missed" rows="2" placeholder="Bez biczowania — tylko fakt..." class="w-full bg-rose-light/40 border border-rose/30 rounded-xl p-3 text-xs outline-none focus:border-rose resize-y"></textarea>
                         </div>
                     </div>
-                    <span id="autosave-badge" class="text-[11px] text-sage-dark bg-sage-light px-2.5 py-1 rounded-full hidden sm:inline-block">Zapisano lokalnie</span>
-                </div>
-
-                <div>
-                    <label for="journal-main" class="block text-xs font-medium text-ink mb-1.5">Co robiłam dzisiaj?</label>
-                    <textarea id="journal-main" rows="4" oninput="autoSaveToday()" placeholder="Np. Dziś byłam na spacerze z psem, wypiłam dużo wody i wieczorem trochę poszydełkowałam. Zrobiłam też 15 min porządku w kuchni..." class="w-full bg-cream/80 border border-stone-200 rounded-2xl p-3.5 text-sm leading-relaxed outline-none focus:border-sage resize-y"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <div>
-                        <label for="journal-wins" class="flex items-center gap-1.5 text-xs font-medium text-sage-dark mb-1.5">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Co się udało? (opcjonalnie)
-                        </label>
-                        <textarea id="journal-wins" rows="2" oninput="autoSaveToday()" placeholder="Np. Zero Monsterów, spokojna rozmowa z przyjaciółką..." class="w-full bg-sage-light/35 border border-sage/25 rounded-2xl p-3 text-sm outline-none focus:border-sage resize-none"></textarea>
-                    </div>
-                    <div>
-                        <label for="journal-missed" class="flex items-center gap-1.5 text-xs font-medium text-rose-dark mb-1.5">
-                            <i data-lucide="cloud-rain" class="w-3.5 h-3.5"></i> Co odpuściłam / nie wyszło? (opcjonalnie)
-                        </label>
-                        <textarea id="journal-missed" rows="2" oninput="autoSaveToday()" placeholder="Np. Nie miałam siły na jogę, nie zaglądałam dziś do budżetu..." class="w-full bg-rose-light/35 border border-rose/25 rounded-2xl p-3 text-sm outline-none focus:border-rose resize-none"></textarea>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <div id="detected-chips" class="flex flex-wrap items-center gap-1.5"></div>
-                    <button onclick="saveTodayEntry(true)" class="bg-sage hover:bg-sage-dark text-white text-sm font-medium px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-sm flex-shrink-0">
-                        <i data-lucide="check" class="w-4 h-4"></i> Zapisz wpis
+                    <div id="detected-chips" class="flex flex-wrap gap-1.5"></div>
+                    <button onclick="saveJournalEntry()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm">
+                        Zapisz wpis
                     </button>
                 </div>
             </div>
 
-            <!-- Ostatnie wpisy -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100">
-                <h3 class="font-semibold text-sm mb-3 flex items-center gap-2">
-                    <i data-lucide="history" class="w-4 h-4 text-muted"></i> Ostatnie wpisy w dzienniku
-                </h3>
-                <div id="recent-entries" class="space-y-2"></div>
+            <!-- Słoik małych przyjemności -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
+                <h3 class="font-semibold text-sm flex items-center gap-2"><span class="text-base">🫙</span> Słoik małych przyjemności</h3>
+                <div id="pleasures-list" class="space-y-2"></div>
             </div>
-
-            <!-- Szybki podgląd: Podsumowanie tygodnia -->
-            <div id="today-weekly-preview" class="bg-white rounded-2xl p-5 shadow-soft border border-lavender/30"></div>
         </section>
 
-        <!-- 2. ZAKŁADKA: MANDALA (3x3 + Niedzielne podsumowanie) -->
+        <!-- 2. ZAKŁADKA: MANDALA -->
         <section id="tab-mandala" class="tab-content hidden space-y-5">
-            <!-- Nagłówek + przełącznik zakresu -->
             <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark bg-rose-light px-2.5 py-1 rounded-full">Mandala 2027</span>
-                    <h2 class="text-xl font-semibold mt-2">Twoja mapa obszarów 3×3</h2>
-                    <p class="text-xs text-muted mt-0.5">Kliknij dowolny kafelek, aby zobaczyć jego 8 kroków i pasujące fragmenty z dziennika.</p>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-lavender-dark bg-lavender-light px-2.5 py-1 rounded-full">Mandala Chart 2027</span>
+                    <h2 class="text-xl font-semibold mt-2">Pokochać siebie i swoje życie</h2>
+                    <p class="text-xs text-muted mt-0.5">Kliknij dowolny filar, żeby zobaczyć 8 konkretnych kroków.</p>
                 </div>
-                <div class="flex items-center bg-cream p-1 rounded-xl border border-stone-200/70 self-start">
-                    <button id="range-week" onclick="setMandalaRange('week')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-ink">Ten tydzień</button>
-                    <button id="range-all" onclick="setMandalaRange('all')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition text-muted hover:text-ink">Cały rok</button>
+            </div>
+            <div id="mandala-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div id="sunday-summary-card" class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100"></div>
+        </section>
+
+        <!-- 2B. ZAKŁADKA: ODŻYWIANIE -->
+        <section id="tab-food" class="tab-content hidden space-y-5">
+            <!-- Nagłówek -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark bg-sage-light px-2.5 py-1 rounded-full">Zdrowie i energia</span>
+                    <h2 class="text-xl font-semibold mt-2">Menu na tydzień i lista zakupów</h2>
+                    <p class="text-xs text-muted mt-0.5">Wgraj plan posiłków z listą zakupów — wyświetli się czytelnie na telefonie.</p>
+                </div>
+                <button onclick="toggleFoodImportBox()" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm flex items-center gap-1.5 self-start sm:self-center">
+                    <i data-lucide="upload" class="w-4 h-4"></i> Wgraj menu / listę
+                </button>
+            </div>
+
+            <!-- Panel wgrywania menu i listy zakupów -->
+            <div id="food-import-box" class="bg-white rounded-2xl p-5 shadow-soft border border-sage/30 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-semibold text-sm flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-sage-dark"></i> Wklej lub wgraj menu na tydzień
+                    </h3>
+                    <button onclick="toggleFoodImportBox()" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+                <p class="text-[11px] text-muted leading-relaxed">
+                    Wklej dowolny tekst z dniami tygodnia (np. <strong>Poniedziałek:</strong> ...) oraz sekcją <strong>Lista zakupów:</strong> pod spodem, albo wgraj plik <code>.txt</code>.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    <div>
+                        <label for="food-menu-input" class="block text-xs font-medium text-ink mb-1">Menu na tydzień</label>
+                        <textarea id="food-menu-input" rows="6" placeholder="Poniedziałek:&#10;- Śniadanie: Owsianka z jabłkiem i cynamonem&#10;- Obiad: Makaron z kurczakiem i szpinakiem&#10;&#10;Wtorek:&#10;- Śniadanie: Jajecznica na maśle z pieczywem&#10;- Obiad: Zupa krem z dyni" class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                    </div>
+                    <div>
+                        <label for="food-shop-input" class="block text-xs font-medium text-ink mb-1">Lista zakupów (1 produkt na linię)</label>
+                        <textarea id="food-shop-input" rows="6" placeholder="Płatki owsiane&#10;Jabłka 1 kg&#10;Pierś z kurczaka 500 g&#10;Szpinak świeży&#10;Jajka 10 szt." class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs outline-none focus:border-sage resize-y"></textarea>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="saveFoodPlanFromImport()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm">
+                        Zapisz i wyświetl
+                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-ink text-xs font-medium transition cursor-pointer flex items-center gap-1.5">
+                        <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Wgraj plik .txt
+                        <input type="file" accept=".txt,.md" onchange="importFoodTxtFile(event)" class="hidden">
+                    </label>
+                    <button onclick="loadSampleFoodPlan()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-cream border border-stone-200 text-muted hover:text-ink text-xs font-medium transition">
+                        Wstaw przykład
+                    </button>
                 </div>
             </div>
 
-            <!-- Graficzna siatka 3x3 -->
-            <div id="mandala-3x3" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+            <!-- Główny widok: Lista zakupów + Menu -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Lista zakupów z guzikami do odhaczania -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4 h-fit">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-peach-light text-peach-dark flex items-center justify-center">
+                                <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-semibold text-sm leading-tight">Lista zakupów</h3>
+                                <p id="shopping-progress-label" class="text-[11px] text-muted">0 / 0 kupione</p>
+                            </div>
+                        </div>
+                        <button onclick="clearCheckedShopping()" class="text-[11px] font-medium text-muted hover:text-rose-dark transition">Usuń kupione</button>
+                    </div>
 
-            <!-- Niedzielne podsumowanie -->
-            <div id="sunday-summary-card" class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100"></div>
+                    <form onsubmit="addShoppingItem(event)" class="flex gap-2">
+                        <input type="text" id="shopping-add-input" placeholder="Dodaj produkt..." class="flex-1 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-peach">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-peach hover:bg-peach-dark text-white text-xs font-semibold transition flex-shrink-0">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <div id="shopping-list-container" class="space-y-2 max-h-[28rem] overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Menu na tydzień -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-semibold text-sm flex items-center gap-2 text-ink">
+                            <span class="w-7 h-7 rounded-lg bg-sage-light text-sage-dark flex items-center justify-center text-sm">🥗</span>
+                            Plan posiłków na tydzień
+                        </h3>
+                        <button onclick="clearFoodMenu()" class="text-[11px] text-muted hover:text-rose-dark transition">Wyczyść menu</button>
+                    </div>
+                    <div id="food-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
         </section>
 
         <!-- 3. ZAKŁADKA: FINANSE -->
         <section id="tab-finance" class="tab-content hidden space-y-5">
-            <!-- KAFELEK: BEZ PAYPO (passa) -->
-            <div id="paypo-streak-card" class="bg-gradient-to-br from-lavender-light via-white to-rose-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-lavender/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-4">
-                    <div id="paypo-icon-box" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-lavender text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl">
-                        💳
+            <!-- Passa Bez PayPo -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-lavender-light text-lavender-dark flex flex-col items-center justify-center flex-shrink-0">
+                        <span id="paypo-streak-count" class="text-2xl font-bold leading-none">0</span>
+                        <span class="text-[10px] font-medium mt-0.5">dni</span>
                     </div>
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-lavender-dark">Bez PayPo</span>
-                            <span id="paypo-status-badge" class="text-[11px] font-semibold text-lavender-dark bg-lavender-light px-2.5 py-0.5 rounded-full">Passa trwa!</span>
-                        </div>
-                        <div class="flex items-baseline gap-2">
-                            <span id="paypo-streak-count" class="text-3xl sm:text-4xl font-bold text-ink leading-none">0</span>
-                            <span id="paypo-streak-unit" class="text-sm font-medium text-muted">dni bez PayPo</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted">
-                            <span id="paypo-best-label">Rekord: 0 dni</span>
-                            <span id="paypo-since-label">Ostatni zakup: 13 grudnia 2026</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:items-end gap-2 flex-shrink-0">
-                    <button id="paypo-buy-btn" onclick="openPaypoConfirmModal()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white border border-rose/30 text-sm font-semibold transition shadow-sm flex items-center justify-center gap-2">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Kupiłam na PayPo
-                    </button>
-                    <button id="paypo-undo-btn" onclick="undoPaypoToday()" class="hidden w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-cream border border-stone-200 text-ink text-xs font-medium transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Cofnij (to była pomyłka)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Podsumowanie miesiąca -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="bg-white rounded-2xl p-4 shadow-soft border border-stone-100">
-                    <div class="text-xs text-muted mb-1 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-sage"></span> Przychody (miesiąc)
-                    </div>
-                    <div id="fin-income" class="text-2xl font-semibold text-sage-dark">0,00 zł</div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 shadow-soft border border-stone-100">
-                    <div class="text-xs text-muted mb-1 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-rose"></span> Wydatki (miesiąc)
-                    </div>
-                    <div id="fin-expense" class="text-2xl font-semibold text-rose-dark">0,00 zł</div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 shadow-soft border border-stone-100">
-                    <div class="text-xs text-muted mb-1 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-sky"></span> Saldo miesiąca
-                    </div>
-                    <div id="fin-balance" class="text-2xl font-semibold text-ink">0,00 zł</div>
-                </div>
-            </div>
-
-            <!-- KOPERTY BEZPIECZEŃSTWA: Zapas, Rodzice, PayPo -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                <!-- Kasa od rodziców -->
-                <div class="bg-gradient-to-br from-sage-light/70 to-white rounded-2xl p-4 shadow-soft border border-sage/30 flex flex-col justify-between gap-3">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">Kasa od rodziców (reszta)</span>
-                            <button onclick="editBucket('reserve')" class="text-[11px] font-medium text-sage-dark hover:underline">Edytuj</button>
-                        </div>
-                        <div id="fin-reserve-amount" class="text-2xl font-bold text-ink">7 900,00 zł</div>
-                        <p id="fin-reserve-free" class="text-xs text-sage-dark mt-1 font-medium">Wolne po wyrównaniu: 3 400,00 zł</p>
-                    </div>
-                    <div class="text-[11px] text-muted bg-white/80 rounded-xl p-2 border border-stone-100">
-                        To nie jest Twój zapas — służy wyłącznie do opłacania mieszkania siostry, żeby nie wchodzić w swoją pensję.
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-lavender-dark bg-lavender-light px-2 py-0.5 rounded-full">Od 13 grudnia 2026</span>
+                        <h2 class="text-base font-semibold mt-1">Bez PayPo</h2>
+                        <p class="text-xs text-muted">Ostatni zakup: 13.12.2026</p>
                     </div>
                 </div>
+                <button onclick="resetPaypoStreak()" class="px-4 py-2.5 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">Kupiłam na PayPo</button>
+            </div>
 
-                <!-- Dług wobec rodziców -->
-                <div class="bg-gradient-to-br from-ochre-light/70 to-white rounded-2xl p-4 shadow-soft border border-ochre/30 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark">Wiszę rodzicom</span>
-                            <button onclick="editBucket('parentsDebt')" class="text-[11px] font-medium text-ochre-dark hover:underline">Edytuj</button>
-                        </div>
-                        <div id="fin-parents-debt" class="text-2xl font-bold text-ink">4 500,00 zł</div>
-                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mt-2">
-                            <div id="fin-parents-bar" class="h-full bg-ochre rounded-full transition-all" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <button onclick="payDebt('parentsDebt', 500)" class="flex-1 py-1.5 rounded-xl bg-ochre-light hover:bg-ochre text-ochre-dark hover:text-white text-xs font-semibold transition">−500 zł</button>
-                        <button onclick="payDebt('parentsDebt', 1000)" class="flex-1 py-1.5 rounded-xl bg-ochre-light hover:bg-ochre text-ochre-dark hover:text-white text-xs font-semibold transition">−1 000 zł</button>
-                    </div>
+            <!-- 3 Koperty -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-dark">Kasa od rodziców (reszta)</p>
+                    <p id="bucket-parents-reserve" class="text-2xl font-bold">7 900,00 zł</p>
+                    <p class="text-[11px] text-muted">Wyłącznie na mieszkanie siostry</p>
                 </div>
-
-                <!-- Dług w PayPo -->
-                <div class="bg-gradient-to-br from-rose-light/70 to-white rounded-2xl p-4 shadow-soft border border-rose/30 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">PayPo do spłaty</span>
-                            <button onclick="editBucket('paypoDebt')" class="text-[11px] font-medium text-rose-dark hover:underline">Edytuj</button>
-                        </div>
-                        <div id="fin-paypo-debt" class="text-2xl font-bold text-ink">3 000,00 zł</div>
-                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden mt-2">
-                            <div id="fin-paypo-bar" class="h-full bg-rose rounded-full transition-all" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <button onclick="payDebt('paypoDebt', 200)" class="flex-1 py-1.5 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">−200 zł</button>
-                        <button onclick="payDebt('paypoDebt', 500)" class="flex-1 py-1.5 rounded-xl bg-rose-light hover:bg-rose text-rose-dark hover:text-white text-xs font-semibold transition">−500 zł</button>
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ochre-dark">Wiszę rodzicom</p>
+                    <p id="bucket-parents-debt" class="text-2xl font-bold">4 500,00 zł</p>
+                    <button onclick="payDebt('parentsDebt', 500)" class="px-3 py-1 rounded-lg bg-cream border border-stone-200 text-[11px] font-medium hover:bg-stone-100">−500 zł</button>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">PayPo do spłaty</p>
+                    <p id="bucket-paypo-debt" class="text-2xl font-bold">3 000,00 zł</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="payDebt('paypoDebt', 200)" class="px-2.5 py-1 rounded-lg bg-cream border border-stone-200 text-[11px] font-medium hover:bg-stone-100">−200 zł</button>
+                        <button onclick="payDebt('paypoDebt', 500)" class="px-2.5 py-1 rounded-lg bg-cream border border-stone-200 text-[11px] font-medium hover:bg-stone-100">−500 zł</button>
+                        <button onclick="markPaypoPaidOff()" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-[11px] font-semibold hover:bg-sage hover:text-white transition">Spłacone (0 zł) 🎉</button>
                     </div>
                 </div>
             </div>
 
-            <!-- STAŁE OPŁATY MIESIĄCA -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-semibold text-sm flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-lg bg-sky-light text-sky-dark flex items-center justify-center">
-                                <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
-                            </span>
-                            Stałe opłaty na wybrany miesiąc
-                        </h3>
-                        <p class="text-[11px] text-muted mt-0.5">Kredyt AGD kończy się w lutym 2027 — od marca +666,66 zł zostaje w kieszeni!</p>
-                    </div>
-                    <input type="month" id="finance-month-filter" onchange="renderFinanceTab()" class="text-xs bg-cream border border-stone-200 rounded-lg px-2.5 py-1 outline-none">
-                </div>
-                <div id="finance-fixed-bills" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
-            </div>
-
-            <!-- Plan dnia wypłaty -->
-            <div class="bg-cream/90 rounded-2xl p-4 border border-stone-200/70 text-xs text-ink leading-relaxed space-y-1">
-                <div class="font-semibold text-sage-dark flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Złota zasada dnia wypłaty
-                </div>
-                <p>1. Od razu odłóż <strong>1 732,64 zł</strong> na hipotekę (płatna do 25.), żeby bank nie musiał robić blokad.</p>
-                <p>2. Mieszkanie siostry opłacaj z <strong>kasy od rodziców (7 900 zł)</strong> — równolegle odkładaj po trochu na 2 miesiące wyrównania (4 500 zł).</p>
-                <p>3. Nie bierz nowych rzeczy na PayPo. <strong>PPK nie ruszamy</strong> — niech pracuje samo na przyszłość!</p>
-                <p class="text-[11px] text-muted pt-0.5">✓ Glovo Prime i Uber One anulowane • Google One tymczasowe (1–2 mies.)</p>
-            </div>
-
-            <!-- MODUŁ: PODŁOGA FINANSOWA (6 300 zł) I PLAN MIESIĘCZNY -->
-            <div class="bg-white rounded-2xl p-5 shadow-soft border border-sage/30 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-sage-light text-sage-dark flex items-center justify-center">
-                            <i data-lucide="shield" class="w-4 h-4"></i>
-                        </span>
-                        <div>
-                            <h3 class="font-semibold text-base leading-tight">Podłoga finansowa (baza 6 300 zł)</h3>
-                            <p class="text-xs text-muted">Wszystko ponad bazę dzielimy: <strong>70% spłata/odkładanie</strong> i <strong>30% przyjemności</strong>.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 bg-cream px-3 py-2 rounded-xl border border-stone-200/80">
-                        <label for="floor-income-input" class="text-[11px] font-medium text-muted whitespace-nowrap">Wpływ w mies.:</label>
-                        <input type="number" id="floor-income-input" step="50" min="0" oninput="onFloorIncomeInput()" placeholder="np. 6800" class="w-24 bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs font-semibold text-ink outline-none focus:border-sage text-right">
-                        <span class="text-xs text-muted">zł</span>
-                    </div>
-                </div>
-
-                <!-- Podział nadwyżki -->
-                <div id="floor-surplus-box" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-
-                <!-- Plan miesięczny z bazy 6 300 zł -->
-                <div class="bg-cream/70 rounded-2xl p-4 border border-stone-200/60 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-ink">📋 Plan wydatków na miesiąc (z bazy 6 300 zł)</span>
-                        <span id="floor-plan-total" class="text-[11px] font-semibold text-sage-dark"></span>
-                    </div>
-                    <div id="floor-plan-rows" class="space-y-2 text-xs"></div>
-                </div>
-            </div>
-
-            <!-- POCZEKAJ 48H (IMPULSYWNE ZAKUPY) -->
+            <!-- Podłoga finansowa 6 300 zł -->
             <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-peach-light text-peach-dark flex items-center justify-center">
-                            <i data-lucide="hourglass" class="w-4 h-4"></i>
-                        </span>
-                        <div>
-                            <h3 class="font-semibold text-base leading-tight">Poczekaj 48h przed zakupem</h3>
-                            <p class="text-xs text-muted">Zapisz zachciankę i wróć do decyzji za dwa dni. Większość impulsów sama mija.</p>
-                        </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-semibold text-base">Podłoga finansowa (baza 6 300 zł)</h3>
+                        <p class="text-xs text-muted">Wszystko ponad 6 300 zł dzielimy: <strong>70% spłata/oszczędności</strong> i <strong>30% przyjemności</strong>.</p>
                     </div>
-                    <div id="waitlist-stats" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-muted">Wpływ w mies.:</label>
+                        <input type="number" id="floor-income-input" value="6800" oninput="renderFloorModule()" class="w-28 bg-cream border border-stone-200 rounded-xl px-3 py-1.5 text-sm font-semibold outline-none focus:border-sage">
+                    </div>
                 </div>
-
-                <form onsubmit="addWaitItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                    <input type="text" id="wait-title" required placeholder="Co chcesz kupić? (np. sweter z Vinted, kubek)" class="sm:col-span-6 bg-cream border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-peach">
-                    <input type="number" id="wait-price" step="0.01" min="0" placeholder="Kwota (zł, opcjon.)" class="sm:col-span-3 bg-cream border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-peach">
-                    <button type="submit" class="sm:col-span-3 bg-peach hover:bg-peach-dark text-white text-sm font-medium py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-1.5">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Wrzuć na 48h
-                    </button>
-                </form>
-
-                <div id="waitlist-items" class="space-y-2"></div>
+                <div id="floor-result" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
             </div>
 
-            <!-- IMPORT SPISU TRANSAKCJI (ZAMIAST RĘCZNEGO WPISYWANIA) -->
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
-                <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-soft border border-stone-100 h-fit space-y-3">
-                    <div>
-                        <h3 class="font-semibold text-sm flex items-center gap-2">
-                            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sage-dark"></i> Import spisu transakcji
-                        </h3>
-                        <p class="text-[11px] text-muted mt-1 leading-relaxed">Nie musisz wpisywać wydatków ręcznie ani wybierać kategorii. Raz na dwa tygodnie wgraj plik <strong>CSV</strong> z banku lub wklej linie ze spisu (data, opis, kwota).</p>
-                    </div>
-                    <textarea id="bulk-tx-input" rows="4" placeholder="Przykład (jedna transakcja na linię):&#10;2026-12-28; Biedronka zakupy; -142,50&#10;2026-12-27; Przelew od Mieszko; +420,00" class="w-full bg-cream border border-stone-200 rounded-xl p-3 text-xs font-mono outline-none focus:border-sage resize-y"></textarea>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <button type="button" onclick="importBulkTransactions()" class="flex-1 bg-ink hover:bg-stone-800 text-white text-xs font-medium py-2.5 rounded-xl transition shadow-sm">
-                            Dodaj ze spisu
-                        </button>
-                        <label class="flex-1 bg-sage-light hover:bg-sage text-sage-dark hover:text-white border border-sage/30 text-xs font-medium py-2.5 rounded-xl transition text-center cursor-pointer flex items-center justify-center gap-1.5">
-                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Wgraj CSV
-                            <input type="file" accept=".csv,.txt" onchange="importCsvFile(event)" class="hidden">
-                        </label>
-                    </div>
+            <!-- Lista Poczekaj 48h -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-stone-100 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="font-semibold text-base">Poczekaj 48h (zachcianki)</h3>
+                    <span id="wait48-stats" class="text-[11px] text-muted"></span>
                 </div>
-
-                <div class="lg:col-span-3 bg-white rounded-2xl p-5 shadow-soft border border-stone-100">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-semibold text-sm">Transakcje w wybranym miesiącu</h3>
-                        <span id="finance-tx-count" class="text-[11px] text-muted">0 wpisów</span>
-                    </div>
-                    <div id="finance-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
-                </div>
+                <form onsubmit="addWait48Item(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="wait48-name" placeholder="Co chcesz kupić?" class="flex-1 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-sage">
+                    <input type="number" id="wait48-price" placeholder="Kwota (zł)" class="w-full sm:w-28 bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-sage">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Dodaj</button>
+                </form>
+                <div id="wait48-list" class="space-y-2"></div>
             </div>
         </section>
-
     </main>
 
-    <!-- ================= DOLNY PASEK NAWIGACJI (MOBILE) ================= -->
+    <!-- DOLNY PASEK NAWIGACJI (MOBILE) -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200/80 shadow-nav px-2 pb-safe">
         <div class="flex items-center justify-around h-16">
             <button onclick="switchTab('today')" data-nav="today" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 w-20 h-full transition">
@@ -509,6 +396,10 @@
                 <i data-lucide="layout-grid" class="w-5 h-5"></i>
                 <span class="text-[11px] font-medium">Mandala</span>
             </button>
+            <button onclick="switchTab('food')" data-nav="food" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 w-20 h-full transition">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+                <span class="text-[11px] font-medium">Jedzenie</span>
+            </button>
             <button onclick="switchTab('finance')" data-nav="finance" class="nav-btn-mobile flex flex-col items-center justify-center gap-1 w-20 h-full transition">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
                 <span class="text-[11px] font-medium">Finanse</span>
@@ -516,316 +407,91 @@
         </div>
     </nav>
 
-    <!-- Modal: Potwierdzenie "Wypiłam Monstera" -->
-    <div id="modal-monster" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-monster')">
-        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl space-y-4 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-rose-light text-rose-dark flex items-center justify-center mx-auto text-2xl">
-                💭
-            </div>
-            <div>
-                <h3 class="font-semibold text-lg text-ink">Na pewno?</h3>
-                <p class="text-sm text-muted mt-1 leading-relaxed">
-                    Twoja aktualna passa wyzeruje się do <strong>0 dni</strong>. Pamiętaj, że jeden dzień niczego nie przekreśla — jutro zaczynasz od nowa!
-                </p>
-            </div>
-            <div class="flex gap-2.5 pt-1">
-                <button onclick="closeModal('modal-monster')" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-cream hover:bg-stone-100 text-ink transition">Anuluj</button>
-                <button onclick="confirmMonsterDrink()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose hover:bg-rose-dark text-white transition shadow-sm">Tak, wypiłam</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Potwierdzenie "Kupiłam na PayPo" -->
-    <div id="modal-paypo" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-paypo')">
-        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl space-y-4 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-lavender-light text-lavender-dark flex items-center justify-center mx-auto text-2xl">
-                💳
-            </div>
-            <div>
-                <h3 class="font-semibold text-lg text-ink">Kupiłaś na PayPo?</h3>
-                <p class="text-sm text-muted mt-1 leading-relaxed">
-                    Twoja passa bez PayPo wyzeruje się do <strong>0 dni</strong>. Bez samokrytyki — po prostu odnotowujesz i idziesz dalej!
-                </p>
-            </div>
-            <div class="flex gap-2.5 pt-1">
-                <button onclick="closeModal('modal-paypo')" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-cream hover:bg-stone-100 text-ink transition">Anuluj</button>
-                <button onclick="confirmPaypoBuy()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose hover:bg-rose-dark text-white transition shadow-sm">Tak, kupiłam</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Notatka -->
-    <div id="modal-note" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-note')">
-        <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl space-y-4">
+    <!-- MODAL: KOPIA ZAPASOWA JSON -->
+    <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl">
             <div class="flex items-center justify-between">
-                <h3 id="modal-note-title" class="font-semibold text-base">Nowa notatka</h3>
-                <button onclick="closeModal('modal-note')" class="p-1.5 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <input type="hidden" id="note-edit-id">
-            <input type="text" id="note-input-title" placeholder="Tytuł (opcjonalnie)" class="w-full bg-cream border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:border-lavender">
-            <select id="note-input-tag" class="w-full bg-cream border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-lavender">
-                <option value="dom">dom</option>
-                <option value="pomysły">pomysły</option>
-                <option value="praca">praca</option>
-                <option value="zdrowie">zdrowie</option>
-                <option value="zakupy">zakupy</option>
-                <option value="miejsca">miejsca</option>
-                <option value="inne">inne</option>
-            </select>
-            <textarea id="note-input-content" rows="5" placeholder="Zapisz swoje myśli..." class="w-full bg-cream border border-stone-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-lavender resize-none"></textarea>
-            <div class="flex justify-end gap-2">
-                <button onclick="closeModal('modal-note')" class="px-4 py-2 rounded-xl text-sm text-muted hover:bg-stone-100">Anuluj</button>
-                <button onclick="saveNote()" class="px-4 py-2 rounded-xl text-sm font-medium bg-lavender text-white hover:bg-lavender-dark">Zapisz</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Szczegóły filaru Mandali -->
-    <div id="modal-pillar" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-pillar')">
-        <div class="bg-white rounded-3xl w-full max-w-lg p-5 sm:p-6 shadow-xl space-y-4 max-h-[85vh] overflow-y-auto">
-            <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <span id="modal-pillar-emoji" class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl"></span>
-                    <div>
-                        <h3 id="modal-pillar-title" class="font-semibold text-base text-ink leading-tight"></h3>
-                        <p id="modal-pillar-meta" class="text-xs text-muted mt-0.5"></p>
-                    </div>
-                </div>
-                <button onclick="closeModal('modal-pillar')" class="p-1.5 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <div>
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">8 kroków na 2027</h4>
-                <ul id="modal-pillar-steps" class="space-y-1.5 text-sm text-ink"></ul>
-            </div>
-            <div>
-                <h4 class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Wzmianki z Twojego dziennika</h4>
-                <div id="modal-pillar-snippets" class="space-y-2 text-xs"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal: Ustawienia / Kopia zapasowa JSON -->
-    <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-settings')">
-        <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="font-semibold text-base flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-sage"></i> Kopia zapasowa danych
-                </h3>
-                <button onclick="closeModal('modal-settings')" class="p-1.5 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 class="font-semibold text-base">Kopia zapasowa danych</h3>
+                <button onclick="closeBackupModal()" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
             <div class="flex items-center justify-between text-[11px] text-muted bg-cream px-3 py-2 rounded-xl border border-stone-100">
                 <span>Wersja aplikacji</span>
-                <span class="font-semibold text-ink">v1.9 (grudzień 2026)</span>
+                <span class="font-semibold text-ink">v2.1 (grudzień 2026)</span>
             </div>
-            <p class="text-xs text-muted leading-relaxed">
-                Wszystkie dane zapisują się wyłącznie w Twojej przeglądarce. Pobierz kopię JSON co jakiś czas, żeby mieć ją na wszelki wypadek.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button onclick="exportData()" class="py-2.5 px-4 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
-                    <i data-lucide="download" class="w-4 h-4"></i> Pobierz kopię JSON
-                </button>
-                <label class="py-2.5 px-4 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-ink text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                    <i data-lucide="upload" class="w-4 h-4"></i> Wczytaj z pliku
+            <div class="space-y-2">
+                <button onclick="exportData()" class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Pobierz kopię JSON</button>
+                <label class="w-full py-2.5 rounded-xl bg-cream border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-100 transition flex items-center justify-center cursor-pointer">
+                    Wczytaj z pliku JSON
                     <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                 </label>
             </div>
         </div>
     </div>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300"></div>
+    <!-- MODAL: SZCZEGÓŁY FILARU MANDALI -->
+    <div id="modal-pillar" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-pillar-title" class="font-semibold text-base"></h3>
+                <button onclick="document.getElementById('modal-pillar').classList.add('hidden')" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <ul id="modal-pillar-steps" class="space-y-2 text-xs text-ink"></ul>
+        </div>
+    </div>
 
-    <!-- ================= LOGIKA APLIKACJI ================= -->
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
     <script>
-        const STORAGE_KEY = 'moj_kompas_2027_v2';
+        const STORAGE_KEY = 'moj_kompas_v2_data';
+        let currentTab = 'food';
+        let currentDate = new Date().toISOString().slice(0, 10);
 
-        const PILLARS = [
-            {
-                id: 'p1', short: 'Zdrowie i energia', title: '1. Zdrowie i energia (PRIORYTET)', emoji: '🌿',
-                bg: 'bg-sage-light', text: 'text-sage-dark', border: 'border-sage/30', bar: 'bg-sage',
-                keywords: ['krok', 'bieżni', 'spacer', 'jog', 'pilates', 'plec', 'lędźw', 'monster', 'energetyk', 'wod', 'col', 'bruksizm', 'masaż', 'szczęk', 'żuchw', 'biurk', 'łopatk', 'gotow', 'pojemnik', 'sen', 'spał', 'regeneracj', 'zdrów', 'zdrow', 'silni', 'ćwicz'],
-                steps: [
-                    '10 000 kroków dziennie (bieżnia w domu)',
-                    'Joga/ pilates na plecy i lędźwie',
-                    'Zero Monsterów (koniec z energetykami)',
-                    'Woda jako baza (Cola Zero tylko okazyjnie)',
-                    'Masaż twarzy i żuchwy na bruksizm (5 min)',
-                    'Przerwy od biurka i ściąganie łopatek',
-                    'Gotowanie na 2-3 dni do pojemników',
-                    'Regularny sen i regeneracja'
-                ]
-            },
-            {
-                id: 'p2', short: 'Dbanie o siebie', title: '2. Dbanie o siebie i wygląd', emoji: '✨',
-                bg: 'bg-rose-light', text: 'text-rose-dark', border: 'border-rose/30', bar: 'bg-rose',
-                keywords: ['dłoń', 'paznokc', 'spa', 'włos', 'mask', 'twarz', 'krem', 'pielęgnacj', 'ubran', 'szaf', 'lustr', 'hejt', 'humoru', 'postaw', 'relaks', 'rytuał', 'kosmetyk', 'prysznic', 'kąpiel', 'wygląd'],
-                steps: [
-                    'Domowe spa na dłonie i paznokcie',
-                    'Świadoma pielęgnacja włosów (maski)',
-                    'Prosta pielęgnacja twarzy rano i wieczorem',
-                    'Ubrania, które dobrze leżą teraz',
-                    'Zasada bez hejtu w lustrze',
-                    'Małe poprawiacze humoru rano',
-                    'Świadoma, prosta postawa przed lustrem',
-                    'Domowe rytuały relaksu jako nagroda'
-                ]
-            },
-            {
-                id: 'p3', short: 'Praca i pieniądze', title: '3. Praca, rozwój i pieniądze', emoji: '💼',
-                bg: 'bg-ochre-light', text: 'text-ochre-dark', border: 'border-ochre/30', bar: 'bg-ochre',
-                keywords: ['dług', 'spłat', 'budżet', 'wydatk', 'oszczęd', 'poduszk', 'subskrypcj', 'impuls', 'dochód', 'zarob', 'sprzeda', 'vinted', 'olx', 'podwyżk', 'prac', 'biur', 'kurs', 'nauk', 'rozwoj', 'pieniędz', 'finans', 'kas', 'złot', 'zł'],
-                steps: [
-                    'Konkretny plan spłaty długów',
-                    'Miesięczny budżet i kontrola wydatków',
-                    'Pierwsza mała poduszka finansowa',
-                    'Cięcie zbędnych subskrypcji i impulsów',
-                    'Dodatkowe źródło dochodu po godzinach',
-                    'Sprzedaż nieużywanych rzeczy z szafy',
-                    'Rozmowa o podwyżce / lepszych warunkach',
-                    'Rozwój z darmowych / opłaconych źródeł'
-                ]
-            },
-            {
-                id: 'p4', short: 'Dom i przestrzeń', title: '4. Dom i przestrzeń wokół', emoji: '🏡',
-                bg: 'bg-terracotta-light', text: 'text-terracotta-dark', border: 'border-terracotta/30', bar: 'bg-terracotta',
-                keywords: ['sprząt', '15 min', 'zlew', 'blat', 'czyst', 'stref', 'wietrz', 'okn', 'bałagan', 'porządk', 'prani', 'skład', 'świetl', 'światł', 'roślin', 'kwiat', 'storczyk', 'dom', 'mieszkan', 'pokój', 'kuchni'],
-                steps: [
-                    'Zasada 15 minut sprzątania dziennie',
-                    'Odkładanie rzeczy od razu na miejsce',
-                    'Czysty zlew i blaty przed snem',
-                    'Podział sprzątania na strefy w tygodniu',
-                    'Codzienne wietrzenie mieszkania',
-                    'Mniej rzeczy = mniej bałaganu',
-                    'Stała rutyna na pranie i składanie',
-                    'Przytulne detale (światło, rośliny)'
-                ]
-            },
-            {
-                id: 'p5', short: 'Bliscy i relacje', title: '5. Bliscy i relacje', emoji: '🤍',
-                bg: 'bg-peach-light', text: 'text-peach-dark', border: 'border-peach/30', bar: 'bg-peach',
-                keywords: ['kaw', 'spotkan', 'blisk', 'przyjac', 'mam', 'tat', 'siostr', 'rodz', 'mieszko', 'partner', 'uczuc', 'wprost', 'spokojn', 'docen', 'porównyw', 'telefon', 'rozmow', 'ludzi', 'relacj'],
-                steps: [
-                    'Krótkie wyjścia bez presji (kawa, spacer)',
-                    'Spotkanie z 1 bliską osobą w miesiącu',
-                    'Mały kontakt zamiast izolacji w domu',
-                    'Mówienie wprost, jak się czuję',
-                    'Wyjścia w miejsca, gdzie jest mi spokojnie',
-                    'Docenianie siebie po wyjściu z domu',
-                    'Odpuszczanie porównywania się z innymi',
-                    'Wspólny czas z bliskimi bez telefonu'
-                ]
-            },
-            {
-                id: 'p6', short: 'Czas dla siebie', title: '6. Czas dla siebie i pasje', emoji: '🧶',
-                bg: 'bg-olive-light', text: 'text-olive-dark', border: 'border-olive/30', bar: 'bg-olive',
-                keywords: ['molly', 'pies', 'psem', 'ps', 'spacer', 'szydełk', 'projekt', 'włóczk', 'tras', 'oddech', 'głow', 'cisz', 'bez ekran', 'przyjemn', 'pasj', 'hobby', 'książk', 'czyta', 'woln', 'czas dla siebie'],
-                steps: [
-                    'Codzienne, uważne spacery z psem',
-                    'Szydełkowanie bez presji na tempo',
-                    'Wybór własnego projektu szydełkowego',
-                    'Nowe trasy spacerowe w okolicy',
-                    'Spacery jako czas na oddech i głowę',
-                    'Szydełkowanie jako wieczorny reset',
-                    'Chwila ciszy każdego dnia (bez ekranu)',
-                    'Zauważanie 1 małej przyjemności dziennie'
-                ]
-            },
-            {
-                id: 'p7', short: 'Głowa i emocje', title: '7. Głowa i emocje', emoji: '🧘‍♀️',
-                bg: 'bg-lavender-light', text: 'text-lavender-dark', border: 'border-lavender/30', bar: 'bg-lavender',
-                keywords: ['łagodn', 'samokrytyk', 'granic', 'wyłącz', 'przegląd', 'radość', 'odpoczyn', 'wyrzut', 'gorszy dzień', 'emocj', 'głow', 'stres', 'spokój', 'wdzięczn', 'myśl', 'dumn', 'super', 'dobrze', 'źle', 'zmęcz'],
-                steps: [
-                    'Zasada łagodnego tonu w swojej głowie',
-                    'Stop dla samokrytyki (zastąpienie faktem)',
-                    'Stawianie granic w pracy i relacjach',
-                    'Wyłączanie pracy o stałej godzinie',
-                    'Miesięczny przegląd: co działa, a co nie',
-                    'Zapisywanie, co daje mi radość i czego chcę',
-                    'Prawdziwy odpoczynek bez wyrzutów sumienia',
-                    'Pozwolenie sobie na gorszy dzień bez karania'
-                ]
-            },
-            {
-                id: 'p8', short: 'Wrażenia i podróże', title: '8. Wrażenia i wspomnienia', emoji: '🚗',
-                bg: 'bg-sky-light', text: 'text-sky-dark', border: 'border-sky/30', bar: 'bg-sky',
-                keywords: ['wycieczk', 'wyjazd', 'now', 'zdjęc', 'paliw', 'miasteczk', 'las', 'jezior', 'miejsc', 'weekend', 'wypraw', 'spontan', 'podróż', 'zwiedz', 'plan', 'czekam', 'wspomnien', 'przygod'],
-                steps: [
-                    '1 wycieczka samochodowa miesięcznie',
-                    'Wyjazdy w nowe miejsca z psem',
-                    'Robienie zdjęć miłych momentów',
-                    'Wykorzystywanie firmowego paliwa na wyjazdy',
-                    'Zwiedzanie miasteczek, lasów i jezior',
-                    'Lista ciekawych miejsc do zobaczenia',
-                    'Spontaniczne wypady w weekendy',
-                    'Planowanie rzeczy, na które naprawdę czekam'
-                ]
-            }
+        const MANDALA_PILLARS = [
+            { id: 'health', title: '1. Zdrowie i energia', color: 'bg-sage-light border-sage/30', icon: '💚', steps: ['10 000 kroków dziennie', 'Joga / pilates na plecy i lędźwie', 'Zero Monsterów', 'Woda jako baza', 'Masaż twarzy i żuchwy (5 min)', 'Przerwy od biurka', 'Gotowanie na 2-3 dni', 'Regularny sen i regeneracja'] },
+            { id: 'selfcare', title: '2. Dbanie o siebie i wygląd', color: 'bg-rose-light border-rose/30', icon: '🌸', steps: ['Domowe spa na dłonie i paznokcie', 'Świadoma pielęgnacja włosów', 'Prosta pielęgnacja twarzy', 'Ubrania, które dobrze leżą teraz', 'Zasada bez hejtu w lustrze', 'Małe poprawiacze humoru rano', 'Świadoma prosta postawa', 'Domowe rytuały relaksu'] },
+            { id: 'money', title: '3. Praca, rozwój i pieniądze', color: 'bg-ochre-light border-ochre/30', icon: '💰', steps: ['Konkretny plan spłaty długów', 'Miesięczny budżet', 'Pierwsza mała poduszka finansowa', 'Cięcie zbędnych subskrypcji', 'Dodatkowe źródło dochodu', 'Sprzedaż rzeczy z szafy', 'Rozmowa o podwyżce', 'Rozwój z darmowych źródeł'] },
+            { id: 'home', title: '4. Dom i przestrzeń', color: 'bg-peach-light border-peach/30', icon: '🏡', steps: ['20 minut sprzątania dziennie', 'Podział zadań na dni', 'Mniej rzeczy = mniej bałaganu', 'Spacery z psem', 'Odkładanie rzeczy na miejsce', 'Stała rutyna na pranie', 'Czysty zlew i blaty przed snem', 'Codzienne wietrzenie mieszkania'] },
+            { id: 'center', title: 'POKOCHAĆ SIEBIE 2027', color: 'bg-white border-sage ring-2 ring-sage/30', icon: '🧭', isCenter: true, steps: ['Realizacja mniejszych kroków dzień po dniu', 'Łagodność zamiast presji'] },
+            { id: 'relations', title: '5. Bliscy i relacje', color: 'bg-sky-light border-sky/30', icon: '☕', steps: ['Krótkie wyjścia bez presji', 'Mówienie wprost, jak się czuję', 'Docenianie siebie po wyjściu', '1 spotkanie z bliską osobą / mies.', 'Odpuszczanie porównywania się', 'Mały kontakt zamiast izolacji', 'Spokojne miejsca', 'Wspólny czas bez telefonu'] },
+            { id: 'passions', title: '6. Czas dla siebie i pasje', color: 'bg-lavender-light border-lavender/30', icon: '🧶', steps: ['Szydełkowanie bez presji', 'Własny projekt szydełkowy', 'Spacery jako oddech', 'Chwila ciszy bez ekranu', 'Zauważanie 1 małej przyjemności', 'Przytulne detale', 'Szydełkowanie jako reset', 'Prawdziwy odpoczynek'] },
+            { id: 'mind', title: '7. Głowa i emocje', color: 'bg-olive-light border-olive/30', icon: '🌿', steps: ['Łagodny ton w głowie', 'Wyłączanie pracy o stałej porze', 'Zapisywanie, co daje radość', 'Stop dla samokrytyki', 'Stawianie granic', 'Miesięczny przegląd', 'Pozwolenie na gorszy dzień', 'Odpoczynek bez wyrzutów sumienia'] },
+            { id: 'memories', title: '8. Wrażenia i wspomnienia', color: 'bg-sky-light border-sky/30', icon: '🚗', steps: ['1 wycieczka samochodowa / mies.', 'Wykorzystanie firmowego paliwa', 'Lista ciekawych miejsc', 'Wyjazdy z psem', 'Spontaniczne wypady', 'Robienie zdjęć miłych chwil', 'Miasteczka, lasy i jeziora', 'Planowanie rzeczy, na które czekam'] }
         ];
 
-        const MOODS = [
-            { id: 'great', emoji: '🥰', label: 'Świetnie' },
-            { id: 'good', emoji: '🙂', label: 'Dobrze' },
-            { id: 'calm', emoji: '😌', label: 'Spokojnie' },
-            { id: 'tired', emoji: '😴', label: 'Zmęczona' },
-            { id: 'low', emoji: '😔', label: 'Słabiej' }
+        const HOME_ZONES = [
+            { day: 'Niedziela', zone: 'Lekki reset i odpoczynek', tasks: ['Wietrzenie mieszkania', 'Ogarnięcie zlewu przed snem'] },
+            { day: 'Poniedziałek', zone: 'Kuchnia', tasks: ['Przetarcie blatów i stołu', 'Zmywarka / zlew na czysto', 'Szybki przegląd lodówki'] },
+            { day: 'Wtorek', zone: 'Łazienka', tasks: ['Umywalka i lustro', 'Szybkie przetarcie kabiny/wanny', 'Wymiana ręczników'] },
+            { day: 'Środa', zone: 'Salon', tasks: ['Odkurzenie podłogi', 'Odkładanie rzeczy na miejsce', 'Przetarcie stolika i półek'] },
+            { day: 'Czwartek', zone: 'Przedpokój i ogromna szafa', tasks: ['Ułożenie butów i kurtek', '1 półka w szafie na błysk', 'Przetarcie podłogi w przedpokoju'] },
+            { day: 'Piątek', zone: 'Toaleta', tasks: ['Mycie toalety i podłogi', 'Uzupełnienie papieru i mydła', 'Wynoszenie śmieci'] },
+            { day: 'Sobota', zone: 'Sypialnia', tasks: ['Zmiana/przewietrzenie pościeli', 'Odkurzenie wokół łóżka', 'Porządek na szafkach nocnych'] }
         ];
-
-        const CATEGORY_COLORS = {
-            'Jedzenie': 'bg-sage',
-            'Żabka / Na mieście': 'bg-peach',
-            'Dom / Czynsz': 'bg-terracotta',
-            'Zdrowie/Pielęgnacja': 'bg-rose',
-            'Subskrypcje': 'bg-lavender',
-            'PayPo / Raty': 'bg-rose-dark',
-            'Rodzice / Siostra': 'bg-ochre',
-            'Przyjemności': 'bg-peach',
-            'Oszczędności': 'bg-ochre',
-            'Inne': 'bg-sky'
-        };
-
-        const NOTE_TAGS = ['wszystkie', 'dom', 'pomysły', 'praca', 'zdrowie', 'zakupy', 'miejsca', 'inne'];
-
-        function getTodayStr() {
-            return new Date().toISOString().split('T')[0];
-        }
 
         function createDefaultData() {
             return {
-                entries: {}, // { 'YYYY-MM-DD': { water: 0, mood: '', moodNote: '', main: '', wins: '', missed: '' } }
-                monster: {
-                    streakStartDate: getTodayStr(),
-                    lastDrinkDate: null,
-                    bestStreak: 0,
-                    prevSnapshot: null
-                },
-                paypoStreak: {
-                    streakStartDate: '2026-12-13',
-                    lastBuyDate: '2026-12-13',
-                    bestStreak: 0,
-                    prevSnapshot: null
-                },
-                waitlist: [],
+                entries: {},
+                monsterStart: new Date().toISOString().slice(0, 10),
+                monsterBest: 0,
+                monsterPrevStart: null,
+                paypoStart: '2026-12-13',
                 finance: {
-                    reserve: 7900,
+                    parentsReserve: 7900,
                     parentsDebt: 4500,
-                    parentsDebtStart: 4500,
                     paypoDebt: 3000,
-                    paypoDebtStart: 3000,
-                    floorBase: 6300,
-                    plannedIncome: 6300,
-                    fixedPaid: {}, // { 'YYYY-MM': { mortgage: false, agd: false, sister: false } }
-                    transactions: []
+                    wait48: []
                 },
+                pleasures: [],
+                outings: {},
+                food: {
+                    menuDays: [],
+                    shoppingList: []
+                },
+                jawVideoUrl: '',
                 notes: []
             };
         }
-
-        let state = loadState();
-        let currentTab = 'today';
-        let activeDate = getTodayStr();
-        let mandalaRange = 'week';
-        let showSundayPreview = false;
-        let activeNoteTag = 'wszystkie';
 
         function loadState() {
             try {
@@ -833,286 +499,42 @@
                 if (!raw) return createDefaultData();
                 const parsed = JSON.parse(raw);
                 if (!parsed.entries) parsed.entries = {};
-                if (!parsed.monster) {
-                    parsed.monster = {
-                        streakStartDate: getTodayStr(),
-                        lastDrinkDate: null,
-                        bestStreak: 0,
-                        prevSnapshot: null
-                    };
-                }
-                if (!parsed.paypoStreak) {
-                    parsed.paypoStreak = {
-                        streakStartDate: '2026-12-13',
-                        lastBuyDate: '2026-12-13',
-                        bestStreak: 0,
-                        prevSnapshot: null
-                    };
-                }
-                if (!Array.isArray(parsed.waitlist)) parsed.waitlist = [];
-                if (!parsed.finance) {
-                    parsed.finance = createDefaultData().finance;
-                } else {
-                    if (typeof parsed.finance.reserve !== 'number') parsed.finance.reserve = 7900;
-                    if (typeof parsed.finance.parentsDebt !== 'number') parsed.finance.parentsDebt = 4500;
-                    if (typeof parsed.finance.parentsDebtStart !== 'number') parsed.finance.parentsDebtStart = 4500;
-                    if (typeof parsed.finance.paypoDebt !== 'number') parsed.finance.paypoDebt = 3000;
-                    if (typeof parsed.finance.paypoDebtStart !== 'number') parsed.finance.paypoDebtStart = 3000;
-                    if (typeof parsed.finance.floorBase !== 'number') parsed.finance.floorBase = 6300;
-                    if (typeof parsed.finance.plannedIncome !== 'number') parsed.finance.plannedIncome = 6300;
-                    if (!parsed.finance.fixedPaid) parsed.finance.fixedPaid = {};
-                    if (!parsed.finance.transactions) parsed.finance.transactions = [];
-                }
-                if (!parsed.notes) parsed.notes = [];
+                if (!parsed.finance) parsed.finance = createDefaultData().finance;
+                if (!Array.isArray(parsed.finance.wait48)) parsed.finance.wait48 = [];
+                if (!Array.isArray(parsed.pleasures)) parsed.pleasures = [];
+                if (!parsed.food) parsed.food = { menuDays: [], shoppingList: [] };
+                if (!Array.isArray(parsed.food.menuDays)) parsed.food.menuDays = [];
+                if (!Array.isArray(parsed.food.shoppingList)) parsed.food.shoppingList = [];
+                if (typeof parsed.jawVideoUrl !== 'string') parsed.jawVideoUrl = '';
                 return parsed;
             } catch (e) {
                 return createDefaultData();
             }
         }
 
-        function saveState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        let state = loadState();
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+        function daysSince(dateStr) {
+            if (!dateStr) return 0;
+            const d1 = new Date(dateStr + 'T00:00:00');
+            const d2 = new Date(new Date().toISOString().slice(0,10) + 'T00:00:00');
+            return Math.max(0, Math.floor((d2 - d1) / 86400000));
         }
-
         function showToast(msg) {
             const t = document.getElementById('toast');
             t.textContent = msg;
-            t.classList.remove('opacity-0');
-            setTimeout(() => t.classList.add('opacity-0'), 2400);
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2600);
         }
 
-        function escapeHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-
-        // ================= BEZ MONSTERÓW =================
-        function daysBetweenDates(startStr, endStr) {
-            if (!startStr || !endStr) return 0;
-            const s = new Date(startStr + 'T12:00:00');
-            const e = new Date(endStr + 'T12:00:00');
-            const diff = Math.round((e - s) / 86400000);
-            return Math.max(0, diff);
-        }
-
-        function formatPolishDate(ds) {
-            if (!ds) return '';
-            return new Date(ds + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
-        }
-
-        function getMonsterStats() {
-            const m = state.monster || { streakStartDate: getTodayStr(), lastDrinkDate: null, bestStreak: 0, prevSnapshot: null };
-            const today = getTodayStr();
-            const drankToday = m.lastDrinkDate === today;
-
-            let currentStreak = 0;
-            if (!drankToday) {
-                if (m.lastDrinkDate) {
-                    currentStreak = daysBetweenDates(m.lastDrinkDate, today);
-                } else {
-                    currentStreak = daysBetweenDates(m.streakStartDate || today, today);
-                }
-            }
-
-            if (currentStreak > (m.bestStreak || 0)) {
-                m.bestStreak = currentStreak;
-                saveState();
-            }
-
-            return {
-                currentStreak,
-                bestStreak: m.bestStreak || 0,
-                drankToday,
-                lastDrinkDate: m.lastDrinkDate,
-                streakStartDate: m.streakStartDate || today,
-                canUndo: drankToday && !!m.prevSnapshot
-            };
-        }
-
-        function renderMonsterCard() {
-            const st = getMonsterStats();
-            const card = document.getElementById('monster-card');
-            const iconBox = document.getElementById('monster-icon-box');
-            const badge = document.getElementById('monster-status-badge');
-            const countEl = document.getElementById('monster-streak-count');
-            const unitEl = document.getElementById('monster-streak-unit');
-            const bestEl = document.getElementById('monster-best-label');
-            const sinceEl = document.getElementById('monster-since-label');
-            const drinkBtn = document.getElementById('monster-drink-btn');
-            const undoBtn = document.getElementById('monster-undo-btn');
-
-            if (!card) return;
-
-            countEl.textContent = st.currentStreak;
-            unitEl.textContent = st.currentStreak === 1 ? 'dzień bez Monstera' : 'dni bez Monstera';
-            bestEl.textContent = `Rekord: ${st.bestStreak} ${st.bestStreak === 1 ? 'dzień' : 'dni'}`;
-
-            if (st.drankToday) {
-                card.className = 'bg-gradient-to-br from-rose-light via-white to-peach-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-rose/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-                iconBox.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-rose text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl';
-                iconBox.textContent = '🤍';
-                badge.textContent = 'Dziś wypiłam Monstera';
-                badge.className = 'text-[11px] font-semibold text-rose-dark bg-rose-light px-2.5 py-0.5 rounded-full';
-                sinceEl.textContent = `Ostatnie wypicie: dziś (${formatPolishDate(st.lastDrinkDate)})`;
-                drinkBtn.classList.add('hidden');
-                if (st.canUndo) undoBtn.classList.remove('hidden');
-                else undoBtn.classList.add('hidden');
-            } else {
-                card.className = 'bg-gradient-to-br from-sage-light via-white to-peach-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-sage/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-                iconBox.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sage text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl';
-                iconBox.textContent = '⚡';
-                badge.textContent = st.currentStreak > 0 ? 'Passa trwa!' : 'Dobry start!';
-                badge.className = 'text-[11px] font-semibold text-sage-dark bg-sage-light px-2.5 py-0.5 rounded-full';
-                sinceEl.textContent = st.lastDrinkDate
-                    ? `Ostatnie wypicie: ${formatPolishDate(st.lastDrinkDate)}`
-                    : `Start passy: ${formatPolishDate(st.streakStartDate)}`;
-                drinkBtn.classList.remove('hidden');
-                undoBtn.classList.add('hidden');
-            }
-        }
-
-        function openMonsterConfirmModal() {
-            document.getElementById('modal-monster').classList.remove('hidden');
-        }
-
-        function confirmMonsterDrink() {
-            const today = getTodayStr();
-            const m = state.monster;
-            m.prevSnapshot = {
-                streakStartDate: m.streakStartDate,
-                lastDrinkDate: m.lastDrinkDate,
-                bestStreak: m.bestStreak
-            };
-            m.lastDrinkDate = today;
-            m.streakStartDate = today;
-            saveState();
-            closeModal('modal-monster');
-            renderMonsterCard();
-            lucide.createIcons();
-            showToast('Passa wyzerowana. Jutro zaczynasz od nowa!');
-        }
-
-        function undoMonsterToday() {
-            const m = state.monster;
-            if (!m.prevSnapshot) return;
-            m.streakStartDate = m.prevSnapshot.streakStartDate;
-            m.lastDrinkDate = m.prevSnapshot.lastDrinkDate;
-            m.bestStreak = m.prevSnapshot.bestStreak;
-            m.prevSnapshot = null;
-            saveState();
-            renderMonsterCard();
-            lucide.createIcons();
-            showToast('Cofnięto — Twoja passa wróciła!');
-        }
-
-        // ================= ANALIZA TEKSTU =================
-        function detectPillarsInText(text) {
-            const lower = (text || '').toLowerCase();
-            if (!lower.trim()) return [];
-            const found = [];
-            PILLARS.forEach(p => {
-                if (p.keywords.some(kw => lower.includes(kw))) {
-                    found.push(p.id);
-                }
-            });
-            return found;
-        }
-
-        function getRecentDates(days = 7) {
-            const dates = [];
-            const base = new Date();
-            for (let i = 0; i < days; i++) {
-                const d = new Date(base);
-                d.setDate(base.getDate() - i);
-                dates.push(d.toISOString().split('T')[0]);
-            }
-            return dates;
-        }
-
-        function getWeekRangeLabel() {
-            const now = new Date();
-            const day = now.getDay() === 0 ? 7 : now.getDay();
-            const monday = new Date(now);
-            monday.setDate(now.getDate() - day + 1);
-            const sunday = new Date(monday);
-            sunday.setDate(monday.getDate() + 6);
-            const fmt = d => d.toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
-            return `${fmt(monday)} – ${fmt(sunday)}`;
-        }
-
-        function analyzeEntries(range = 'week') {
-            const allDates = Object.keys(state.entries).sort().reverse();
-            const targetDates = range === 'week' ? getRecentDates(7) : allDates;
-            const stats = {};
-            PILLARS.forEach(p => {
-                stats[p.id] = { positiveDays: new Set(), missedDays: new Set(), positiveCount: 0, missedCount: 0, snippets: [] };
-            });
-
-            let daysLogged = 0;
-            let waterSum = 0;
-            let waterDays = 0;
-
-            targetDates.forEach(ds => {
-                const e = state.entries[ds];
-                if (!e) return;
-                const hasText = (e.main || '').trim() || (e.wins || '').trim() || (e.missed || '').trim();
-                if (hasText) daysLogged++;
-                if (e.water > 0) { waterSum += e.water; waterDays++; }
-
-                const posText = `${e.main || ''} ${e.wins || ''}`.trim();
-                const negText = (e.missed || '').trim();
-
-                if (posText) {
-                    detectPillarsInText(posText).forEach(pid => {
-                        stats[pid].positiveDays.add(ds);
-                        stats[pid].positiveCount++;
-                        if (stats[pid].snippets.length < 5) {
-                            stats[pid].snippets.push({ date: ds, type: 'pos', text: posText.slice(0, 140) });
-                        }
-                    });
-                }
-                if (negText) {
-                    detectPillarsInText(negText).forEach(pid => {
-                        stats[pid].missedDays.add(ds);
-                        stats[pid].missedCount++;
-                        if (stats[pid].snippets.length < 5) {
-                            stats[pid].snippets.push({ date: ds, type: 'neg', text: negText.slice(0, 140) });
-                        }
-                    });
-                }
-            });
-
-            const denom = range === 'week' ? 5 : Math.max(daysLogged, 7);
-            const result = {};
-            let totalPct = 0;
-
-            PILLARS.forEach(p => {
-                const s = stats[p.id];
-                const pct = Math.min(100, Math.round((s.positiveDays.size / denom) * 100));
-                totalPct += pct;
-                result[p.id] = {
-                    pct,
-                    positiveDays: s.positiveDays.size,
-                    missedDays: s.missedDays.size,
-                    positiveCount: s.positiveCount,
-                    missedCount: s.missedCount,
-                    snippets: s.snippets
-                };
-            });
-
-            return {
-                pillars: result,
-                avgPct: Math.round(totalPct / PILLARS.length),
-                daysLogged,
-                avgWater: waterDays ? (waterSum / waterDays).toFixed(1) : '0'
-            };
-        }
-
-        // ================= NAWIGACJA =================
-        function switchTab(tab) {
-            if (!['today', 'mandala', 'finance'].includes(tab)) tab = 'today';
+        // NAWIGACJA
+        window.switchTab = function switchTab(tab) {
+            if (!['today', 'mandala', 'food', 'finance'].includes(tab)) tab = 'today';
             currentTab = tab;
-            ['today', 'mandala', 'finance'].forEach(id => {
-                document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tab);
+            ['today', 'mandala', 'food', 'finance'].forEach(id => {
+                const el = document.getElementById(`tab-${id}`);
+                if (el) el.classList.toggle('hidden', id !== tab);
             });
             document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
                 const active = btn.dataset.nav === tab;
@@ -1124,1038 +546,306 @@
             });
             if (tab === 'today') renderTodayTab();
             if (tab === 'mandala') renderMandalaTab();
+            if (tab === 'food') renderFoodTab();
             if (tab === 'finance') renderFinanceTab();
-            lucide.createIcons();
-        }
+            if (window.lucide) lucide.createIcons();
+        };
 
-        // ================= 1. DZIŚ =================
-        function getEntry(ds) {
-            if (!state.entries[ds]) {
-                state.entries[ds] = { water: 0, mood: '', moodNote: '', main: '', wins: '', missed: '' };
-            }
-            return state.entries[ds];
-        }
-
-        function shiftDate(delta) {
-            const d = new Date(activeDate + 'T12:00:00');
-            d.setDate(d.getDate() + delta);
-            activeDate = d.toISOString().split('T')[0];
-            renderTodayTab();
-        }
-
-        function onDatePickerChange() {
-            const val = document.getElementById('active-date-picker').value;
-            if (val) {
-                activeDate = val;
-                renderTodayTab();
-            }
-        }
-
-        function changeWater(delta) {
-            const e = getEntry(activeDate);
-            e.water = Math.max(0, Math.min(16, (e.water || 0) + delta));
-            saveState();
-            renderWaterUI(e.water);
-        }
-
-        function renderWaterUI(water) {
-            document.getElementById('water-count-label').textContent = `${water} / 8`;
-            document.getElementById('water-liters').textContent = `${(water * 0.25).toFixed(2).replace('.', ',')} / 2,00 L`;
-            const wg = document.getElementById('water-glasses');
-            wg.innerHTML = '';
-            for (let i = 1; i <= 8; i++) {
-                const filled = i <= water;
-                const btn = document.createElement('button');
-                btn.className = `aspect-square rounded-xl flex items-center justify-center transition ${filled ? 'bg-sky text-white shadow-sm scale-105' : 'bg-sky-light/60 text-sky hover:bg-sky-light'}`;
-                btn.innerHTML = `<i data-lucide="droplet" class="w-4 h-4 ${filled ? 'fill-current' : ''}"></i>`;
-                btn.onclick = () => {
-                    const e = getEntry(activeDate);
-                    e.water = (e.water === i) ? i - 1 : i;
-                    saveState();
-                    renderWaterUI(e.water);
-                };
-                wg.appendChild(btn);
-            }
-            lucide.createIcons();
-        }
-
+        // 1. DZIŚ
         function renderTodayTab() {
-            document.getElementById('active-date-picker').value = activeDate;
-            const dObj = new Date(activeDate + 'T12:00:00');
-            document.getElementById('today-date-label').textContent = dObj.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            const hour = new Date().getHours();
-            document.getElementById('today-greeting').textContent = activeDate === getTodayStr()
-                ? (hour < 18 ? 'Dzień dobry! 🌿' : 'Spokojnego wieczoru! 🌙')
-                : 'Wpis z dziennika 📖';
+            const dayNum = new Date().getDate();
+            document.getElementById('mortgage-reminder').classList.toggle('hidden', !(dayNum >= 20 && dayNum <= 25));
 
-            renderMonsterCard();
-            renderMortgageReminder();
+            const streak = daysSince(state.monsterStart);
+            if (streak > (state.monsterBest || 0)) { state.monsterBest = streak; saveState(); }
+            document.getElementById('monster-streak-count').textContent = streak;
+            document.getElementById('monster-meta').textContent = `Rekord: ${state.monsterBest} dni • Start: ${state.monsterStart}`;
+            document.getElementById('monster-undo-btn').classList.toggle('hidden', !state.monsterPrevStart);
 
-            const e = state.entries[activeDate] || { water: 0, mood: '', moodNote: '', main: '', wins: '', missed: '' };
-            renderWaterUI(e.water || 0);
+            document.getElementById('date-picker').value = currentDate;
+            const entry = state.entries[currentDate] || { water: 0, mood: '', main: '', wins: '', missed: '' };
+            document.getElementById('water-label').textContent = `${entry.water || 0} / 8 szklanek`;
+            document.getElementById('water-glasses').innerHTML = Array.from({length:8}, (_,i) => `<button onclick="setWater(${i+1})" class="w-8 h-8 rounded-xl text-sm transition ${i < (entry.water||0) ? 'bg-sky text-white' : 'bg-cream border border-stone-200 text-muted'}">💧</button>`).join('');
 
-            const moodObj = MOODS.find(m => m.id === e.mood);
-            document.getElementById('mood-label').textContent = moodObj ? moodObj.label : 'Wybierz nastrój';
-            const ms = document.getElementById('mood-selector');
-            ms.innerHTML = '';
-            MOODS.forEach(m => {
-                const active = e.mood === m.id;
-                const btn = document.createElement('button');
-                btn.className = `flex-1 py-2 rounded-xl text-2xl transition ${active ? 'bg-peach-light ring-2 ring-peach scale-105' : 'bg-cream hover:bg-stone-100 opacity-75 hover:opacity-100'}`;
-                btn.textContent = m.emoji;
-                btn.title = m.label;
-                btn.onclick = () => {
-                    const entry = getEntry(activeDate);
-                    entry.mood = m.id;
-                    saveState();
-                    renderTodayTab();
-                };
-                ms.appendChild(btn);
-            });
+            const moods = [{k:'super',e:'😄'},{k:'ok',e:'🙂'},{k:'meh',e:'😐'},{k:'tired',e:'😴'},{k:'low',e:'😔'}];
+            document.getElementById('mood-buttons').innerHTML = moods.map(m => `<button onclick="setMood('${m.k}')" class="py-2 rounded-xl text-lg border transition ${entry.mood===m.k ? 'bg-peach-light border-peach' : 'bg-cream border-stone-200'}">${m.e}</button>`).join('');
+            document.getElementById('gentle-support-box').classList.toggle('hidden', !(entry.mood==='tired' || entry.mood==='low'));
 
-            document.getElementById('mood-note').value = e.moodNote || '';
-            document.getElementById('journal-main').value = e.main || '';
-            document.getElementById('journal-wins').value = e.wins || '';
-            document.getElementById('journal-missed').value = e.missed || '';
+            const hz = HOME_ZONES[new Date().getDay()];
+            document.getElementById('home-zone-title').textContent = hz.zone;
+            document.getElementById('home-zone-day').textContent = hz.day;
+            document.getElementById('home-zone-tasks').innerHTML = hz.tasks.map(t => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>${escapeHtml(t)}</li>`).join('');
 
-            renderDetectedChips(e);
-            renderRecentEntries();
-            renderTodayWeeklyPreview();
-            lucide.createIcons();
+            const vidArea = document.getElementById('jaw-video-area');
+            vidArea.innerHTML = state.jawVideoUrl
+                ? `<a href="${escapeHtml(state.jawVideoUrl)}" target="_blank" class="text-lavender-dark font-medium underline">Otwórz filmik</a><button onclick="editJawVideo()" class="text-muted hover:text-ink">Zmień</button>`
+                : `<button onclick="editJawVideo()" class="text-lavender-dark font-medium hover:underline">+ Dodaj link do filmiku</button>`;
+
+            document.getElementById('journal-main').value = entry.main || '';
+            document.getElementById('journal-wins').value = entry.wins || '';
+            document.getElementById('journal-missed').value = entry.missed || '';
+
+            const pList = document.getElementById('pleasures-list');
+            pList.innerHTML = state.pleasures.length
+                ? state.pleasures.slice(0,5).map(p => `<div class="p-2.5 rounded-xl bg-sage-light/40 border border-sage/20 text-xs">${escapeHtml(p.text)} <span class="text-muted text-[10px]">(${p.date})</span></div>`).join('')
+                : '<p class="text-xs text-muted">Zapisz coś w polu „Co się udało?”, a trafi tutaj.</p>';
+        }
+        function confirmMonsterSlip() { state.monsterPrevStart = state.monsterStart; state.monsterStart = new Date().toISOString().slice(0,10); saveState(); renderTodayTab(); showToast('Passa wyzerowana — jutro zaczynamy od nowa!'); }
+        function undoMonsterSlip() { if (!state.monsterPrevStart) return; state.monsterStart = state.monsterPrevStart; state.monsterPrevStart = null; saveState(); renderTodayTab(); }
+        function setWater(n) { state.entries[currentDate] = { ...(state.entries[currentDate]||{}), water: n }; saveState(); renderTodayTab(); }
+        function changeWater(d) { const cur = (state.entries[currentDate]?.water)||0; setWater(Math.max(0, Math.min(12, cur + d))); }
+        function setMood(m) { state.entries[currentDate] = { ...(state.entries[currentDate]||{}), mood: m }; saveState(); renderTodayTab(); }
+        function shiftDate(d) { const dt = new Date(currentDate + 'T00:00:00'); dt.setDate(dt.getDate() + d); currentDate = dt.toISOString().slice(0,10); renderTodayTab(); }
+        window.onDatePickerChange = function(v) { if (v) { currentDate = v; renderTodayTab(); } };
+        function editJawVideo() {
+            const url = prompt('Wklej link do filmiku z masażem żuchwy:', state.jawVideoUrl || 'https://');
+            if (url !== null) { state.jawVideoUrl = url.trim(); saveState(); renderTodayTab(); }
+        }
+        function saveJournalEntry() {
+            const wins = document.getElementById('journal-wins').value.trim();
+            state.entries[currentDate] = {
+                ...(state.entries[currentDate]||{}),
+                main: document.getElementById('journal-main').value.trim(),
+                wins,
+                missed: document.getElementById('journal-missed').value.trim()
+            };
+            if (wins) state.pleasures.unshift({ id: Date.now(), date: currentDate, text: wins });
+            saveState(); renderTodayTab(); showToast('Wpis zapisany!');
         }
 
-        function autoSaveToday() {
-            const e = getEntry(activeDate);
-            e.moodNote = document.getElementById('mood-note').value;
-            e.main = document.getElementById('journal-main').value;
-            e.wins = document.getElementById('journal-wins').value;
-            e.missed = document.getElementById('journal-missed').value;
-            saveState();
-            renderDetectedChips(e);
-            const badge = document.getElementById('autosave-badge');
-            badge.textContent = 'Zapisano ✓';
+        // TIMERY
+        const timers = { home: { left: 1200, init: 1200, id: null }, jaw: { left: 300, init: 300, id: null } };
+        function fmtTimer(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+        function toggleTimer(key) {
+            const t = timers[key];
+            const btn = document.getElementById(`timer-${key}-btn`);
+            if (t.id) { clearInterval(t.id); t.id = null; btn.textContent = 'Start'; return; }
+            btn.textContent = 'Pauza';
+            t.id = setInterval(() => {
+                t.left--;
+                document.getElementById(`timer-${key}-display`).textContent = fmtTimer(Math.max(0, t.left));
+                if (t.left <= 0) { clearInterval(t.id); t.id = null; btn.textContent = 'Start'; showToast('Brawo! Czas minął 🎉'); }
+            }, 1000);
+        }
+        function resetTimer(key) {
+            const t = timers[key];
+            if (t.id) { clearInterval(t.id); t.id = null; }
+            t.left = t.init;
+            document.getElementById(`timer-${key}-display`).textContent = fmtTimer(t.left);
+            document.getElementById(`timer-${key}-btn`).textContent = 'Start';
         }
 
-        function saveTodayEntry(showFeedback) {
-            autoSaveToday();
-            renderRecentEntries();
-            if (showFeedback) {
-                const e = getEntry(activeDate);
-                const posIds = detectPillarsInText(`${e.main} ${e.wins}`);
-                if (posIds.length > 0) {
-                    showToast(`Zapisano! Wykryto filary: ${posIds.length}`);
-                } else {
-                    showToast('Wpis zapisany lokalnie.');
-                }
-            }
-        }
-
-        function renderDetectedChips(e) {
-            const posIds = detectPillarsInText(`${e.main || ''} ${e.wins || ''}`);
-            const negIds = detectPillarsInText(e.missed || '');
-            const box = document.getElementById('detected-chips');
-            box.innerHTML = '';
-
-            if (posIds.length === 0 && negIds.length === 0) {
-                box.innerHTML = '<span class="text-[11px] text-muted">Wykryte filary Mandali pojawią się tutaj…</span>';
-                return;
-            }
-            posIds.forEach(pid => {
-                const p = PILLARS.find(x => x.id === pid);
-                box.innerHTML += `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full ${p.bg} ${p.text} border ${p.border}">${p.emoji} ${p.short}</span>`;
-            });
-            negIds.forEach(pid => {
-                if (posIds.includes(pid)) return;
-                const p = PILLARS.find(x => x.id === pid);
-                box.innerHTML += `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-rose-light text-rose-dark border border-rose/30">☁️ ${p.short}</span>`;
-            });
-        }
-
-        function renderRecentEntries() {
-            const div = document.getElementById('recent-entries');
-            if (!div) return;
-            const dates = Object.keys(state.entries || {}).sort().reverse().slice(0, 5);
-            if (dates.length === 0) {
-                div.innerHTML = '<p class="text-xs text-muted">Brak zapisanych wpisów. Twój pierwszy dzień czeka powyżej!</p>';
-                return;
-            }
-            div.innerHTML = dates.map(ds => {
-                const e = state.entries[ds];
-                const moodObj = MOODS.find(m => m.id === e.mood);
-                const text = (e.main || e.wins || e.missed || 'Brak treści').slice(0, 120);
-                return `
-                    <button onclick="activeDate='${ds}'; renderTodayTab();" class="w-full text-left p-3 rounded-xl bg-cream/60 hover:bg-stone-100 border border-stone-100 transition flex items-start justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="text-xs font-semibold text-ink">${formatPolishDate(ds)}</div>
-                            <div class="text-xs text-muted truncate mt-0.5">${escapeHtml(text)}</div>
-                        </div>
-                        <span class="text-lg flex-shrink-0">${moodObj ? moodObj.emoji : '📝'}</span>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function buildWeeklyInsights() {
-            const weekAnalysis = analyzeEntries('week');
-            const monster = getMonsterStats();
-            const paypo = getPaypoStats();
-            const waitItems = state.waitlist || [];
-            const skippedCount = waitItems.filter(x => x.status === 'skipped').length;
-            const boughtCount = waitItems.filter(x => x.status === 'bought').length;
-            const savedSum = waitItems.filter(x => x.status === 'skipped').reduce((s, x) => s + (x.price || 0), 0);
-
-            const sorted = PILLARS.map(p => ({ p, st: weekAnalysis.pillars[p.id] }))
-                .sort((a, b) => b.st.positiveDays - a.st.positiveDays);
-            const strong = sorted.filter(x => x.st.positiveDays > 0).slice(0, 3);
-            const neglected = sorted.filter(x => x.st.positiveDays === 0).slice(0, 3);
-
-            const good = [];
-            const watch = [];
-
-            if (monster.currentStreak >= 3 && !monster.drankToday) {
-                good.push(`⚡ <strong>Bez Monsterów:</strong> już ${monster.currentStreak} dni passy!`);
-            } else if (monster.drankToday || monster.currentStreak === 0) {
-                watch.push(`⚡ <strong>Monstery:</strong> wróć do spokojnego liczenia dni od jutra — bez samokrytyki.`);
-            }
-
-            if (paypo.currentStreak >= 7 && !paypo.boughtToday) {
-                good.push(`💳 <strong>Bez PayPo:</strong> już ${paypo.currentStreak} dni bez nowych zakupów!`);
-            } else if (paypo.boughtToday) {
-                watch.push(`💳 <strong>PayPo:</strong> dziś użyte — pamiętaj o zasadzie 48h przy kolejnych zachciankach.`);
-            }
-
-            if (skippedCount > 0) {
-                good.push(`⏳ <strong>Lista 48h:</strong> odpuściłaś ${skippedCount} ${skippedCount === 1 ? 'zachciankę' : 'zachcianki'}${savedSum > 0 ? ` (${formatPLN(savedSum)} zostaje w kieszeni!)` : ''}.`);
-            } else if (boughtCount > skippedCount && boughtCount > 0) {
-                watch.push(`⏳ <strong>Lista 48h:</strong> więcej rzeczy kupionych (${boughtCount}) niż odpuszczonych (${skippedCount}) — daj sobie chwilę oddechu przed kliknięciem.`);
-            }
-
-            if (weekAnalysis.daysLogged >= 3) {
-                good.push(`📝 <strong>Dziennik:</strong> ${weekAnalysis.daysLogged} dni z wpisem w tym tygodniu.`);
-            } else {
-                watch.push(`📝 <strong>Dziennik:</strong> w tym tygodniu tylko ${weekAnalysis.daysLogged} ${weekAnalysis.daysLogged === 1 ? 'wpis' : 'wpisy'} — wystarczą 2 zdania wieczorem.`);
-            }
-
-            const avgW = parseFloat(weekAnalysis.avgWater) || 0;
-            if (avgW >= 5) {
-                good.push(`💧 <strong>Woda:</strong> średnio ${weekAnalysis.avgWater} szkl./dzień.`);
-            } else if (weekAnalysis.daysLogged > 0 && avgW < 4) {
-                watch.push(`💧 <strong>Woda:</strong> średnio tylko ${weekAnalysis.avgWater} szkl./dzień — warto trzymać szklankę obok biurka.`);
-            }
-
-            strong.forEach(x => {
-                good.push(`${x.p.emoji} <strong>${x.p.short}</strong> (${x.st.positiveDays} ${x.st.positiveDays === 1 ? 'dzień' : 'dni'})`);
-            });
-            neglected.forEach(x => {
-                watch.push(`${x.p.emoji} <strong>${x.p.short}</strong> — brak wzmianek w tym tygodniu.`);
-            });
-
-            return { weekAnalysis, good, watch };
-        }
-
-        function renderTodayWeeklyPreview() {
-            const box = document.getElementById('today-weekly-preview');
-            if (!box) return;
-            const { weekAnalysis, good, watch } = buildWeeklyInsights();
-            box.innerHTML = `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-lavender-light text-lavender-dark flex items-center justify-center text-lg">🗓️</span>
-                        <div>
-                            <h3 class="font-semibold text-sm text-ink">Podsumowanie tygodnia (${getWeekRangeLabel()})</h3>
-                            <p class="text-[11px] text-muted">Aktualizuje się na bieżąco • pełne w każdą niedzielę w Mandali.</p>
-                        </div>
-                    </div>
-                    <button onclick="showSundayPreview=true; switchTab('mandala');" class="text-xs font-medium text-lavender-dark hover:underline self-start sm:self-center">Zobacz pełne →</button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    <div class="p-3 rounded-xl bg-sage-light/45 border border-sage/20 space-y-1">
-                        <div class="font-semibold text-sage-dark mb-1">🌿 Dobrze Ci idzie</div>
-                        ${good.slice(0, 3).map(g => `<div>${g}</div>`).join('') || '<div class="text-muted">Zrób pierwszy krok — liczy się każdy mały wpis.</div>'}
-                    </div>
-                    <div class="p-3 rounded-xl bg-rose-light/45 border border-rose/20 space-y-1">
-                        <div class="font-semibold text-rose-dark mb-1">🤍 Na co zwrócić uwagę</div>
-                        ${watch.slice(0, 3).map(w => `<div>${w}</div>`).join('') || '<div class="text-muted">Wszystko wygląda świetnie!</div>'}
-                    </div>
-                </div>
+        // 2. MANDALA
+        function renderMandalaTab() {
+            document.getElementById('mandala-grid').innerHTML = MANDALA_PILLARS.map(p => `
+                <button onclick="openPillarModal('${p.id}')" class="text-left p-4 rounded-2xl border shadow-soft hover:shadow-md transition ${p.color} ${p.isCenter ? 'flex flex-col items-center justify-center text-center' : ''}">
+                    <span class="text-2xl">${p.icon}</span>
+                    <h3 class="font-semibold text-sm mt-2 text-ink">${escapeHtml(p.title)}</h3>
+                    <p class="text-[11px] text-muted mt-1">${p.isCenter ? 'Twój główny cel' : '8 kroków → kliknij'}</p>
+                </button>
+            `).join('');
+            document.getElementById('sunday-summary-card').innerHTML = `
+                <h3 class="font-semibold text-sm mb-2">📊 Podsumowanie tygodnia</h3>
+                <p class="text-xs text-muted">Passa bez Monsterów: <strong class="text-ink">${daysSince(state.monsterStart)} dni</strong> • Passa bez PayPo: <strong class="text-ink">${daysSince(state.paypoStart)} dni</strong> • Liczba wpisów w dzienniku: <strong class="text-ink">${Object.keys(state.entries).length}</strong></p>
             `;
         }
-
-        // ================= 2. MANDALA 3x3 =================
-        function setMandalaRange(range) {
-            mandalaRange = range;
-            const wk = document.getElementById('range-week');
-            const al = document.getElementById('range-all');
-            if (wk && al) {
-                if (range === 'week') {
-                    wk.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-ink';
-                    al.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-muted hover:text-ink';
-                } else {
-                    al.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition bg-white shadow-sm text-ink';
-                    wk.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition text-muted hover:text-ink';
-                }
-            }
-            renderMandalaTab();
-        }
-
-        function toggleSundayPreview() {
-            showSundayPreview = !showSundayPreview;
-            renderMandalaTab();
-        }
-
-        function openPillarModal(pid) {
-            const p = PILLARS.find(x => x.id === pid);
+        function openPillarModal(id) {
+            const p = MANDALA_PILLARS.find(x => x.id === id);
             if (!p) return;
-            const analysis = analyzeEntries(mandalaRange);
-            const st = analysis.pillars[pid] || { pct: 0, positiveDays: 0, missedDays: 0, snippets: [] };
-
-            const emojiEl = document.getElementById('modal-pillar-emoji');
-            emojiEl.className = `w-11 h-11 rounded-2xl flex items-center justify-center text-2xl ${p.bg} ${p.text}`;
-            emojiEl.textContent = p.emoji;
-            document.getElementById('modal-pillar-title').textContent = p.title;
-            document.getElementById('modal-pillar-meta').textContent = `Postęp: ${st.pct}% • Pozytywne dni: ${st.positiveDays} • Odpuściłam: ${st.missedDays}`;
-
-            document.getElementById('modal-pillar-steps').innerHTML = p.steps.map(s => `
-                <li class="flex items-start gap-2 p-2 rounded-xl bg-cream/70 border border-stone-100">
-                    <span class="mt-0.5 text-xs ${p.text}">•</span>
-                    <span>${escapeHtml(s)}</span>
-                </li>
-            `).join('');
-
-            const snipEl = document.getElementById('modal-pillar-snippets');
-            if (!st.snippets || st.snippets.length === 0) {
-                snipEl.innerHTML = '<p class="text-muted">Brak wzmianek o tym obszarze w wybranym okresie. Opisz swój dzień w zakładce „Dziś”, a aplikacja sama je wyłapie.</p>';
-            } else {
-                snipEl.innerHTML = st.snippets.map(sn => `
-                    <div class="p-2.5 rounded-xl border ${sn.type === 'pos' ? 'bg-sage-light/40 border-sage/20' : 'bg-rose-light/40 border-rose/20'}">
-                        <div class="font-semibold ${sn.type === 'pos' ? 'text-sage-dark' : 'text-rose-dark'} mb-0.5">${formatPolishDate(sn.date)} ${sn.type === 'pos' ? '• udało się' : '• odpuściłam'}</div>
-                        <div class="text-ink/80">${escapeHtml(sn.text)}${sn.text.length >= 140 ? '…' : ''}</div>
-                    </div>
-                `).join('');
-            }
-
+            document.getElementById('modal-pillar-title').textContent = `${p.icon} ${p.title}`;
+            document.getElementById('modal-pillar-steps').innerHTML = p.steps.map(s => `<li class="p-2.5 rounded-xl bg-cream border border-stone-100">${escapeHtml(s)}</li>`).join('');
             document.getElementById('modal-pillar').classList.remove('hidden');
-            lucide.createIcons();
         }
 
-        function renderMandalaTab() {
-            const grid = document.getElementById('mandala-3x3');
-            if (!grid) return;
-
-            const analysis = analyzeEntries(mandalaRange);
-            // Układ 3x3: 4 pierwsze filary, środek (cel 2027), 4 pozostałe filary
-            const order = ['p1', 'p2', 'p3', 'p4', 'CENTER', 'p5', 'p6', 'p7', 'p8'];
-
-            grid.innerHTML = order.map(id => {
-                if (id === 'CENTER') {
-                    return `
-                        <div class="rounded-2xl p-5 bg-gradient-to-br from-rose-light via-white to-sage-light border border-rose/30 shadow-soft flex flex-col items-center justify-center text-center min-h-[150px]">
-                            <div class="text-3xl mb-1.5">💖</div>
-                            <h3 class="font-semibold text-sm sm:text-base text-ink leading-snug">Pokochać siebie<br>i swoje życie</h3>
-                            <span class="text-[11px] font-semibold text-rose-dark bg-white/80 px-2.5 py-0.5 rounded-full mt-2 border border-rose/20">Cel 2027 • ${analysis.avgPct}%</span>
-                        </div>
-                    `;
-                }
-                const p = PILLARS.find(x => x.id === id);
-                const st = analysis.pillars[id] || { pct: 0, positiveDays: 0, missedDays: 0 };
-                return `
-                    <button onclick="openPillarModal('${p.id}')" class="text-left rounded-2xl p-4 ${p.bg}/60 hover:${p.bg} border ${p.border} shadow-soft transition flex flex-col justify-between gap-3 min-h-[150px]">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-2xl">${p.emoji}</span>
-                            <span class="text-xs font-bold ${p.text} bg-white/80 px-2 py-0.5 rounded-full">${st.pct}%</span>
-                        </div>
-                        <div>
-                            <div class="font-semibold text-sm text-ink leading-snug">${escapeHtml(p.short)}</div>
-                            <div class="text-[11px] text-muted mt-0.5">${st.positiveDays} ${st.positiveDays === 1 ? 'dzień' : 'dni'} z wpisem</div>
-                        </div>
-                        <div class="w-full h-2 bg-white/80 rounded-full overflow-hidden">
-                            <div class="h-full ${p.bar} rounded-full transition-all" style="width: ${st.pct}%"></div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            // Niedzielne podsumowanie
-            const sunCard = document.getElementById('sunday-summary-card');
-            if (!sunCard) return;
-            const isSunday = new Date().getDay() === 0;
-            const { weekAnalysis, good, watch } = buildWeeklyInsights();
-
-            if (!isSunday && !showSundayPreview) {
-                sunCard.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="w-10 h-10 rounded-2xl bg-lavender-light text-lavender-dark flex items-center justify-center text-xl">🗓️</span>
-                            <div>
-                                <h3 class="font-semibold text-sm text-ink">Niedzielne podsumowanie tygodnia</h3>
-                                <p class="text-xs text-muted">Pojawia się automatycznie w każdą niedzielę (${getWeekRangeLabel()}).</p>
-                            </div>
-                        </div>
-                        <button onclick="toggleSundayPreview()" class="px-4 py-2 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-xs font-medium text-ink transition">
-                            Pokaż podgląd
-                        </button>
-                    </div>
-                `;
-            } else {
-                sunCard.innerHTML = `
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-lavender-light text-lavender-dark flex items-center justify-center text-lg">✨</span>
-                                <div>
-                                    <h3 class="font-semibold text-sm text-ink">Podsumowanie tygodnia (${getWeekRangeLabel()})</h3>
-                                    <p class="text-[11px] text-muted">Wpisów: ${weekAnalysis.daysLogged} • Średnia wody: ${weekAnalysis.avgWater} szkl./dzień</p>
-                                </div>
-                            </div>
-                            ${!isSunday ? `<button onclick="toggleSundayPreview()" class="text-xs text-muted hover:text-ink">Ukryj</button>` : ''}
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div class="p-3.5 rounded-2xl bg-sage-light/50 border border-sage/20 space-y-1.5">
-                                <div class="font-semibold text-sage-dark">🌿 Dobrze Ci idzie</div>
-                                ${good.length ? good.map(x => `<div>${x}</div>`).join('') : '<div class="text-muted">Zacznij od jednego krótkiego wpisu w zakładce „Dziś”.</div>'}
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-rose-light/50 border border-rose/20 space-y-1.5">
-                                <div class="font-semibold text-rose-dark">🤍 Na co zwrócić uwagę</div>
-                                ${watch.length ? watch.map(x => `<div>${x}</div>`).join('') : '<div class="text-muted">Świetna równowaga — wszystko idzie równo!</div>'}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            lucide.createIcons();
+        // 2B. ODŻYWIANIE
+        function toggleFoodImportBox() {
+            const box = document.getElementById('food-import-box');
+            if (box) box.classList.toggle('hidden');
         }
-
-        // ================= BEZ PAYPO (PASSA) =================
-        function getPaypoStats() {
-            const p = state.paypoStreak || { streakStartDate: '2026-12-13', lastBuyDate: '2026-12-13', bestStreak: 0, prevSnapshot: null };
-            const today = getTodayStr();
-            const boughtToday = p.lastBuyDate === today;
-
-            let currentStreak = 0;
-            if (!boughtToday) {
-                if (p.lastBuyDate) {
-                    currentStreak = daysBetweenDates(p.lastBuyDate, today);
+        function parseFoodMenuText(rawText) {
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const days = [];
+            let currentDay = null;
+            const dayRegex = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|dzień\s*\d+)\s*[:\-–—]?/i;
+            for (const line of lines) {
+                if (dayRegex.test(line)) {
+                    currentDay = { day: line.replace(/[:\-–—]+$/, '').trim(), meals: [] };
+                    days.push(currentDay);
                 } else {
-                    currentStreak = daysBetweenDates(p.streakStartDate || '2026-12-13', today);
+                    const meal = line.replace(/^[\-•*–—]+\s*/, '').trim();
+                    if (!currentDay) { currentDay = { day: 'Menu', meals: [] }; days.push(currentDay); }
+                    if (meal) currentDay.meals.push(meal);
                 }
             }
-
-            if (currentStreak > (p.bestStreak || 0)) {
-                p.bestStreak = currentStreak;
-                saveState();
+            return days;
+        }
+        function saveFoodPlanFromImport() {
+            const menuText = (document.getElementById('food-menu-input')?.value || '').trim();
+            const shopText = (document.getElementById('food-shop-input')?.value || '').trim();
+            if (menuText) state.food.menuDays = parseFoodMenuText(menuText);
+            if (shopText) {
+                state.food.shoppingList = shopText.split(/\r?\n/)
+                    .map(l => l.replace(/^[\-•*\[\]xX\s]+/, '').trim()).filter(Boolean)
+                    .map((text, idx) => ({ id: 'sh' + Date.now() + '_' + idx, text, checked: false }));
             }
-
-            return {
-                currentStreak,
-                bestStreak: p.bestStreak || 0,
-                boughtToday,
-                lastBuyDate: p.lastBuyDate,
-                streakStartDate: p.streakStartDate || '2026-12-13',
-                canUndo: boughtToday && !!p.prevSnapshot
-            };
+            saveState(); renderFoodTab();
+            document.getElementById('food-import-box')?.classList.add('hidden');
+            showToast('Zapisano menu i listę zakupów!');
         }
-
-        function renderPaypoStreakCard() {
-            const st = getPaypoStats();
-            const card = document.getElementById('paypo-streak-card');
-            const iconBox = document.getElementById('paypo-icon-box');
-            const badge = document.getElementById('paypo-status-badge');
-            const countEl = document.getElementById('paypo-streak-count');
-            const unitEl = document.getElementById('paypo-streak-unit');
-            const bestEl = document.getElementById('paypo-best-label');
-            const sinceEl = document.getElementById('paypo-since-label');
-            const buyBtn = document.getElementById('paypo-buy-btn');
-            const undoBtn = document.getElementById('paypo-undo-btn');
-
-            if (!card) return;
-
-            countEl.textContent = st.currentStreak;
-            unitEl.textContent = st.currentStreak === 1 ? 'dzień bez PayPo' : 'dni bez PayPo';
-            bestEl.textContent = `Rekord: ${st.bestStreak} ${st.bestStreak === 1 ? 'dzień' : 'dni'}`;
-
-            if (st.boughtToday) {
-                card.className = 'bg-gradient-to-br from-rose-light via-white to-peach-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-rose/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-                iconBox.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-rose text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl';
-                iconBox.textContent = '🤍';
-                badge.textContent = 'Dziś użyłam PayPo';
-                badge.className = 'text-[11px] font-semibold text-rose-dark bg-rose-light px-2.5 py-0.5 rounded-full';
-                sinceEl.textContent = `Ostatni zakup: dziś (${formatPolishDate(st.lastBuyDate)})`;
-                buyBtn.classList.add('hidden');
-                if (st.canUndo) undoBtn.classList.remove('hidden');
-                else undoBtn.classList.add('hidden');
-            } else {
-                card.className = 'bg-gradient-to-br from-lavender-light via-white to-rose-light/40 rounded-3xl p-5 sm:p-6 shadow-soft border border-lavender/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-                iconBox.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-lavender text-white flex items-center justify-center shadow-sm flex-shrink-0 text-3xl';
-                iconBox.textContent = '💳';
-                badge.textContent = st.currentStreak > 0 ? 'Passa trwa!' : 'Dobry start!';
-                badge.className = 'text-[11px] font-semibold text-lavender-dark bg-lavender-light px-2.5 py-0.5 rounded-full';
-                sinceEl.textContent = st.lastBuyDate
-                    ? `Ostatni zakup: ${formatPolishDate(st.lastBuyDate)}`
-                    : `Start passy: ${formatPolishDate(st.streakStartDate)}`;
-                buyBtn.classList.remove('hidden');
-                undoBtn.classList.add('hidden');
-            }
-        }
-
-        function openPaypoConfirmModal() {
-            document.getElementById('modal-paypo').classList.remove('hidden');
-        }
-
-        function confirmPaypoBuy() {
-            const today = getTodayStr();
-            const p = state.paypoStreak;
-            p.prevSnapshot = {
-                streakStartDate: p.streakStartDate,
-                lastBuyDate: p.lastBuyDate,
-                bestStreak: p.bestStreak
-            };
-            p.lastBuyDate = today;
-            p.streakStartDate = today;
-            saveState();
-            closeModal('modal-paypo');
-            renderPaypoStreakCard();
-            lucide.createIcons();
-            showToast('Passa bez PayPo wyzerowana. Jutro zaczynasz od nowa!');
-        }
-
-        function undoPaypoToday() {
-            const p = state.paypoStreak;
-            if (!p.prevSnapshot) return;
-            p.streakStartDate = p.prevSnapshot.streakStartDate;
-            p.lastBuyDate = p.prevSnapshot.lastBuyDate;
-            p.bestStreak = p.prevSnapshot.bestStreak;
-            p.prevSnapshot = null;
-            saveState();
-            renderPaypoStreakCard();
-            lucide.createIcons();
-            showToast('Cofnięto — Twoja passa bez PayPo wróciła!');
-        }
-
-        // ================= POCZEKAJ 48H (IMPULSYWNE ZAKUPY) =================
-        function addWaitItem(e) {
-            e.preventDefault();
-            const titleEl = document.getElementById('wait-title');
-            const priceEl = document.getElementById('wait-price');
-            const title = titleEl.value.trim();
-            const price = parseFloat(priceEl.value) || 0;
-            if (!title) return;
-            if (!Array.isArray(state.waitlist)) state.waitlist = [];
-            state.waitlist.unshift({
-                id: 'w' + Date.now(),
-                title,
-                price,
-                createdAt: new Date().toISOString(),
-                status: 'waiting' // waiting | bought | skipped
-            });
-            saveState();
-            titleEl.value = '';
-            priceEl.value = '';
-            renderWaitlist();
-            showToast('Dodano na listę 48h! Wrócimy do tego za dwa dni.');
-        }
-
-        function setWaitItemStatus(id, status) {
-            const item = (state.waitlist || []).find(x => x.id === id);
-            if (!item) return;
-            item.status = status;
-            saveState();
-            renderWaitlist();
-            showToast(status === 'skipped' ? 'Super! Zaoszczędzone pieniądze zostają u Ciebie 🎉' : 'Zaznaczono jako kupione.');
-        }
-
-        function deleteWaitItem(id) {
-            state.waitlist = (state.waitlist || []).filter(x => x.id !== id);
-            saveState();
-            renderWaitlist();
-        }
-
-        function renderWaitlist() {
-            const items = state.waitlist || [];
-            const bought = items.filter(x => x.status === 'bought');
-            const skipped = items.filter(x => x.status === 'skipped');
-            const decided = bought.length + skipped.length;
-            const savedSum = skipped.reduce((s, x) => s + (x.price || 0), 0);
-
-            const statsEl = document.getElementById('waitlist-stats');
-            if (statsEl) {
-                statsEl.innerHTML = `
-                    <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage-dark font-semibold">Odpuszczone: ${skipped.length}${savedSum > 0 ? ' (' + formatPLN(savedSum) + ')' : ''}</span>
-                    <span class="px-2.5 py-1 rounded-full bg-rose-light text-rose-dark font-semibold">Kupione: ${bought.length}${decided > 0 ? ' (' + Math.round((bought.length / decided) * 100) + '%)' : ''}</span>
-                `;
-            }
-
-            const listEl = document.getElementById('waitlist-items');
-            if (!listEl) return;
-            if (items.length === 0) {
-                listEl.innerHTML = '<p class="text-xs text-muted py-2">Lista jest pusta. Gdy najdzie Cię ochota na impulsywny zakup, wrzuć go tutaj zamiast od razu zamawiać!</p>';
-                return;
-            }
-
-            const now = Date.now();
-            listEl.innerHTML = items.map(item => {
-                const elapsedMs = now - new Date(item.createdAt).getTime();
-                const remainHours = Math.max(0, Math.ceil((48 * 3600000 - elapsedMs) / 3600000));
-                const priceStr = item.price > 0 ? formatPLN(item.price) : '';
-
-                let badgeHtml = '';
-                if (item.status === 'bought') {
-                    badgeHtml = '<span class="text-[10px] font-semibold bg-rose-light text-rose-dark px-2 py-0.5 rounded-full">Kupiłam</span>';
-                } else if (item.status === 'skipped') {
-                    badgeHtml = '<span class="text-[10px] font-semibold bg-sage-light text-sage-dark px-2 py-0.5 rounded-full">Nie kupiłam</span>';
-                } else if (remainHours > 0) {
-                    badgeHtml = `<span class="text-[10px] font-semibold bg-peach-light text-peach-dark px-2 py-0.5 rounded-full">⏳ Czeka jeszcze ${remainHours}h</span>`;
-                } else {
-                    badgeHtml = '<span class="text-[10px] font-semibold bg-ochre-light text-ochre-dark px-2 py-0.5 rounded-full">✓ 48h minęło — decyzja</span>';
-                }
-
-                return `
-                    <div class="p-3 rounded-xl border border-stone-100 bg-cream/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-sm font-medium ${item.status === 'skipped' ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.title)}</span>
-                                ${priceStr ? `<span class="text-xs font-semibold text-muted">${priceStr}</span>` : ''}
-                                ${badgeHtml}
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <button onclick="setWaitItemStatus('${item.id}', 'skipped')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${item.status === 'skipped' ? 'bg-sage text-white' : 'bg-white border border-stone-200 text-sage-dark hover:bg-sage-light'}">Nie kupiłam</button>
-                            <button onclick="setWaitItemStatus('${item.id}', 'bought')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition ${item.status === 'bought' ? 'bg-rose text-white' : 'bg-white border border-stone-200 text-rose-dark hover:bg-rose-light'}">Kupiłam</button>
-                            <button onclick="deleteWaitItem('${item.id}')" class="p-1.5 text-muted hover:text-rose-dark" title="Usuń"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        // ================= IMPORT SPISU TRANSAKCJI =================
-        function parseTransactionLines(text) {
-            const lines = (text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const added = [];
-            lines.forEach(line => {
-                // Obsługa formatu: YYYY-MM-DD; opis; kwota  lub  DD.MM.YYYY; opis; kwota
-                const parts = line.split(/[;\t]/).map(s => s.trim()).filter(Boolean);
-                if (parts.length < 2) return;
-
-                let dateStr = '';
-                let desc = '';
-                let amount = NaN;
-
-                // Znajdź datę i kwotę w wierszu
-                for (let i = 0; i < parts.length; i++) {
-                    const p = parts[i];
-                    if (!dateStr && /^\d{4}-\d{2}-\d{2}$/.test(p)) {
-                        dateStr = p;
-                    } else if (!dateStr && /^\d{2}\.\d{2}\.\d{4}$/.test(p)) {
-                        const [d, m, y] = p.split('.');
-                        dateStr = `${y}-${m}-${d}`;
-                    } else if (isNaN(amount) && /^[+-]?\d[\d\s]*([.,]\d{1,2})?\s*(zł|PLN)?$/i.test(p)) {
-                        const cleaned = p.replace(/\s|zł|PLN/gi, '').replace(',', '.');
-                        const num = parseFloat(cleaned);
-                        if (!isNaN(num) && num !== 0) amount = num;
-                    } else {
-                        desc = desc ? `${desc} ${p}` : p;
-                    }
-                }
-
-                if (!isNaN(amount) && amount !== 0) {
-                    const tx = {
-                        id: 't' + Date.now() + Math.random().toString(36).slice(2, 6),
-                        type: amount > 0 ? 'income' : 'expense',
-                        amount: Math.abs(amount),
-                        desc: (desc || 'Transakcja z importu').slice(0, 80),
-                        date: dateStr || getTodayStr()
-                    };
-                    added.push(tx);
-                }
-            });
-            return added;
-        }
-
-        function importBulkTransactions() {
-            const ta = document.getElementById('bulk-tx-input');
-            const parsed = parseTransactionLines(ta.value);
-            if (parsed.length === 0) {
-                showToast('Nie rozpoznano żadnej transakcji. Użyj formatu: data; opis; kwota');
-                return;
-            }
-            state.finance.transactions = [...parsed, ...state.finance.transactions];
-            saveState();
-            ta.value = '';
-            renderFinanceTab();
-            showToast(`Zaimportowano ${parsed.length} transakcji!`);
-        }
-
-        function importCsvFile(e) {
-            const file = e.target.files[0];
+        function importFoodTxtFile(e) {
+            const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const parsed = parseTransactionLines(ev.target.result);
-                if (parsed.length === 0) {
-                    showToast('Nie udało się odczytać transakcji z pliku.');
-                    return;
-                }
-                state.finance.transactions = [...parsed, ...state.finance.transactions];
-                saveState();
-                renderFinanceTab();
-                showToast(`Zaimportowano ${parsed.length} transakcji z pliku!`);
+                const text = String(ev.target.result || '');
+                const parts = text.split(/lista\s+zakup[óo]w\s*[:\-]?/i);
+                document.getElementById('food-menu-input').value = (parts[0] || '').trim();
+                if (parts[1]) document.getElementById('food-shop-input').value = parts[1].trim();
+                showToast('Wczytano plik .txt — kliknij „Zapisz i wyświetl”.');
             };
             reader.readAsText(file, 'utf-8');
             e.target.value = '';
         }
+        function loadSampleFoodPlan() {
+            document.getElementById('food-menu-input').value = `Poniedziałek:\n- Śniadanie: Owsianka z jabłkiem, cynamonem i orzechami\n- Obiad: Kurczak z ryżem i surówką z marchewki (na 2 dni)\n- Kolacja: Kanapki z pastą jajeczną i ogórkiem\n\nWtorek:\n- Śniadanie: Jogurt naturalny z bananem i płatkami\n- Obiad: Kurczak z ryżem (z wczoraj)\n- Kolacja: Zupa krem z dyni lub pomidorowa\n\nŚroda:\n- Śniadanie: Jajecznica na maśle z pomidorem\n- Obiad: Makaron pełnoziarnisty ze szpinakiem i fetą\n- Kolacja: Tortilla z kurczakiem i warzywami`;
+            document.getElementById('food-shop-input').value = `Płatki owsiane 500 g\nJabłka 1 kg\nBanany 4 szt.\nPierś z kurczaka 600 g\nRyż basmati\nJogurt naturalny duży\nJajka 10 szt.\nSzpinak świeży 1 opak.\nSer feta\nMakaron pełnoziarnisty\nOgórek i pomidory`;
+        }
+        function addShoppingItem(e) {
+            e.preventDefault();
+            const inp = document.getElementById('shopping-add-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            state.food.shoppingList.unshift({ id: 'sh' + Date.now(), text, checked: false });
+            saveState(); inp.value = ''; renderFoodTab();
+        }
+        function toggleShoppingItem(id) {
+            const item = state.food.shoppingList.find(x => x.id === id);
+            if (item) { item.checked = !item.checked; saveState(); renderFoodTab(); }
+        }
+        function deleteShoppingItem(id) {
+            state.food.shoppingList = state.food.shoppingList.filter(x => x.id !== id);
+            saveState(); renderFoodTab();
+        }
+        function clearCheckedShopping() {
+            state.food.shoppingList = state.food.shoppingList.filter(x => !x.checked);
+            saveState(); renderFoodTab(); showToast('Usunięto kupione produkty.');
+        }
+        function clearFoodMenu() { state.food.menuDays = []; saveState(); renderFoodTab(); }
+        function renderFoodTab() {
+            const listEl = document.getElementById('shopping-list-container');
+            const progEl = document.getElementById('shopping-progress-label');
+            const gridEl = document.getElementById('food-menu-grid');
+            if (!listEl || !progEl || !gridEl) return;
+            const items = state.food.shoppingList || [];
+            progEl.textContent = `${items.filter(x => x.checked).length} / ${items.length} kupione`;
+            listEl.innerHTML = items.length === 0
+                ? '<p class="text-xs text-muted py-2">Lista zakupów jest pusta. Dodaj produkt powyżej lub wgraj całą listę.</p>'
+                : [...items].sort((a,b) => Number(a.checked)-Number(b.checked)).map(item => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${item.checked ? 'bg-sage-light/40 border-sage/20' : 'bg-cream/70 border-stone-100'}">
+                        <button onclick="toggleShoppingItem('${item.id}')" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+                            <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 transition ${item.checked ? 'bg-sage text-white' : 'border-2 border-stone-300 bg-white'}">
+                                ${item.checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                            </span>
+                            <span class="text-xs font-medium truncate ${item.checked ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.text)}</span>
+                        </button>
+                        <button onclick="deleteShoppingItem('${item.id}')" class="p-1 text-muted hover:text-rose-dark flex-shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                    </div>`).join('');
 
-        function deleteTransaction(id) {
-            state.finance.transactions = state.finance.transactions.filter(t => t.id !== id);
-            saveState();
-            renderFinanceTab();
+            const days = state.food.menuDays || [];
+            const dayColors = ['bg-sage-light/50 border-sage/30','bg-peach-light/50 border-peach/30','bg-sky-light/50 border-sky/30','bg-lavender-light/50 border-lavender/30','bg-ochre-light/50 border-ochre/30','bg-rose-light/50 border-rose/30','bg-olive-light/50 border-olive/30'];
+            gridEl.innerHTML = days.length === 0
+                ? `<div class="col-span-full bg-white rounded-2xl p-6 shadow-soft border border-stone-100 text-center space-y-2"><div class="text-3xl">🥗</div><p class="text-sm font-medium text-ink">Brak wgranego menu na ten tydzień</p><p class="text-xs text-muted">Kliknij „Wgraj menu / listę”, aby wkleić swój plan lub wgrać plik .txt.</p></div>`
+                : days.map((d, idx) => `<div class="rounded-2xl p-4 shadow-soft border ${dayColors[idx % dayColors.length]} space-y-2"><h4 class="font-semibold text-sm text-ink">${escapeHtml(d.day)}</h4><ul class="space-y-1.5 text-xs text-ink/90">${d.meals.map(m => `<li class="flex items-start gap-2"><span class="text-sage-dark font-bold">•</span><span>${escapeHtml(m)}</span></li>`).join('')}</ul></div>`).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
-        function formatPLN(val) {
-            return val.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
-        }
-
-        function onFloorIncomeInput() {
-            const val = parseFloat(document.getElementById('floor-income-input').value);
-            state.finance.plannedIncome = isNaN(val) ? 0 : Math.max(0, val);
-            saveState();
-            const activeMonth = document.getElementById('finance-month-filter').value || getTodayStr().slice(0, 7);
-            renderFloorModule(activeMonth);
-        }
-
-        function renderMortgageReminder() {
-            const box = document.getElementById('mortgage-reminder');
-            const textEl = document.getElementById('mortgage-reminder-text');
-            if (!box || !textEl) return;
-            const day = new Date().getDate();
-            if (day >= 20 && day <= 25) {
-                const left = 25 - day;
-                textEl.innerHTML = left === 0
-                    ? 'Dziś <strong>25. dzień miesiąca</strong> — sprawdź, czy na koncie czeka <strong>1 732,64 zł</strong> na hipotekę!'
-                    : `Zbliża się 25. (zostało ${left} ${left === 1 ? 'dzień' : 'dni'}) — sprawdź, czy na koncie czeka <strong>1 732,64 zł</strong> na hipotekę.`;
-                box.classList.remove('hidden');
-            } else {
-                box.classList.add('hidden');
-            }
-        }
-
-        function editBucket(key) {
-            const labels = {
-                reserve: 'Kasa od rodziców (reszta)',
-                parentsDebt: 'Wiszę rodzicom',
-                paypoDebt: 'PayPo do spłaty'
-            };
-            const current = state.finance[key] ?? 0;
-            const raw = prompt(`${labels[key]} — wpisz nową kwotę (zł):`, current);
-            if (raw === null) return;
-            const num = parseFloat(String(raw).replace(/\s/g, '').replace(',', '.'));
-            if (isNaN(num) || num < 0) {
-                showToast('Podaj poprawną kwotę (0 lub więcej).');
-                return;
-            }
-            state.finance[key] = num;
-            if (key === 'parentsDebt' && num > (state.finance.parentsDebtStart || 0)) {
-                state.finance.parentsDebtStart = num;
-            }
-            if (key === 'paypoDebt' && num > (state.finance.paypoDebtStart || 0)) {
-                state.finance.paypoDebtStart = num;
-            }
-            saveState();
-            renderFinanceTab();
-            showToast('Kwota zaktualizowana!');
-        }
-
-        function payDebt(key, amount) {
-            const current = state.finance[key] || 0;
-            const next = Math.max(0, current - amount);
-            state.finance[key] = next;
-            saveState();
-            renderFinanceTab();
-            showToast(`Odnotowano spłatę −${formatPLN(amount)}!`);
-        }
-
-        function toggleFixedBill(month, billId) {
-            if (!state.finance.fixedPaid) state.finance.fixedPaid = {};
-            if (!state.finance.fixedPaid[month]) state.finance.fixedPaid[month] = {};
-            state.finance.fixedPaid[month][billId] = !state.finance.fixedPaid[month][billId];
-            saveState();
-            renderFinanceTab();
-        }
-
-        function renderFloorModule(activeMonth) {
-            const base = state.finance.floorBase || 6300;
-            const planned = typeof state.finance.plannedIncome === 'number' ? state.finance.plannedIncome : base;
-            const floorInput = document.getElementById('floor-income-input');
-            const surplusBox = document.getElementById('floor-surplus-box');
-            const planTotal = document.getElementById('floor-plan-total');
-            const planRows = document.getElementById('floor-plan-rows');
-            if (!surplusBox || !planTotal || !planRows) return;
-            if (floorInput && document.activeElement !== floorInput) {
-                floorInput.value = planned > 0 ? planned : '';
-            }
-
-            const surplus = Math.max(0, planned - base);
-            const pleasure = surplus * 0.30;
-            const debtAndSave = surplus * 0.70;
-
-            surplusBox.innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-cream border border-stone-200/70">
-                    <div class="text-[11px] text-muted">Nadwyżka ponad ${formatPLN(base)}</div>
-                    <div class="text-xl font-bold text-ink mt-0.5">${formatPLN(surplus)}</div>
-                    <div class="text-[10px] text-muted mt-0.5">${surplus > 0 ? 'Gotowe do podziału 70 / 30' : 'Wpisz wpływ powyżej 6 300 zł'}</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sage-light/70 border border-sage/30">
-                    <div class="text-[11px] font-medium text-sage-dark">70% • Spłata i odkładanie</div>
-                    <div class="text-xl font-bold text-sage-dark mt-0.5">${formatPLN(debtAndSave)}</div>
-                    <div class="text-[10px] text-sage-dark/80 mt-0.5">Na PayPo, rodziców lub poduszkę</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-peach-light/70 border border-peach/30">
-                    <div class="text-[11px] font-medium text-peach-dark">30% • Na przyjemności</div>
-                    <div class="text-xl font-bold text-peach-dark mt-0.5">${formatPLN(pleasure)}</div>
-                    <div class="text-[10px] text-peach-dark/80 mt-0.5">Bez wyrzutów sumienia ✨</div>
-                </div>
-            `;
-
-            const hasAgd = activeMonth <= '2027-02';
-            const planItems = [
-                { label: 'Kredyt hipoteczny (do 25.)', amount: 1732.64, note: '1 568,99 + 114,63 + 49,02', color: 'bg-sky' },
-                ...(hasAgd ? [{ label: 'Kredyt na AGD (ostatnia: luty 2027)', amount: 666.66, note: 'Po lutym zostaje w kieszeni!', color: 'bg-terracotta' }] : []),
-                { label: 'Rachunki, telefon, net, subskrypcje', amount: 450.00, note: 'Prąd, Play, internet, drobne', color: 'bg-lavender' },
-                { label: 'Jedzenie, chemia, podstawowe zakupy', amount: 1650.00, note: 'Cel: mniej Żabki i dowozów', color: 'bg-sage' },
-                { label: 'Pies (Molly) i zdrowie/pielęgnacja', amount: 400.00, note: 'Karma, apteka, podstawy', color: 'bg-rose' },
-                { label: 'Bieżące spłaty PayPo / rata', amount: 800.00, note: 'Schodzimy z pętli PayPo', color: 'bg-ochre' }
-            ];
-            const sumAllocated = planItems.reduce((s, x) => s + x.amount, 0);
-            const leftInBase = base - sumAllocated;
-
-            planTotal.textContent = leftInBase >= 0
-                ? `Zostaje luzem z bazy: ${formatPLN(leftInBase)}`
-                : `Przekroczenie bazy: ${formatPLN(Math.abs(leftInBase))}`;
-
-            planRows.innerHTML = planItems.map(item => {
-                const pct = Math.min(100, Math.round((item.amount / base) * 100));
-                return `
-                    <div class="space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-medium text-ink">${item.label} <span class="text-[10px] text-muted font-normal">— ${item.note}</span></span>
-                            <span class="font-semibold text-ink whitespace-nowrap">${formatPLN(item.amount)}</span>
-                        </div>
-                        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                            <div class="h-full ${item.color} rounded-full" style="width: ${pct}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
+        // 3. FINANSE
+        function fmtPln(v) { return Number(v).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł'; }
         function renderFinanceTab() {
-            renderPaypoStreakCard();
-
-            const mf = document.getElementById('finance-month-filter');
-            if (!mf.value) mf.value = getTodayStr().slice(0, 7);
-
-            const activeMonth = mf.value;
-            const monthTx = state.finance.transactions.filter(t => t.date.startsWith(activeMonth));
-            const inc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-            const exp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-
-            document.getElementById('fin-income').textContent = formatPLN(inc);
-            document.getElementById('fin-expense').textContent = formatPLN(exp);
-            document.getElementById('fin-balance').textContent = formatPLN(inc - exp);
-
-            // Koperty: Zapas, Rodzice, PayPo
-            const reserve = state.finance.reserve || 0;
-            const parentsDebt = state.finance.parentsDebt || 0;
-            const parentsStart = Math.max(1, state.finance.parentsDebtStart || 4500);
-            const paypoDebt = state.finance.paypoDebt || 0;
-            const paypoStart = Math.max(1, state.finance.paypoDebtStart || 3000);
-
-            document.getElementById('fin-reserve-amount').textContent = formatPLN(reserve);
-            const freeAfterParents = reserve - parentsDebt;
-            document.getElementById('fin-reserve-free').textContent = freeAfterParents >= 0
-                ? `Wolne po wyrównaniu: ${formatPLN(freeAfterParents)}`
-                : `Brakuje do spłaty rodziców: ${formatPLN(Math.abs(freeAfterParents))}`;
-
-            document.getElementById('fin-parents-debt').textContent = formatPLN(parentsDebt);
-            const parentsPct = Math.min(100, Math.round(((parentsStart - parentsDebt) / parentsStart) * 100));
-            document.getElementById('fin-parents-bar').style.width = `${Math.max(0, parentsPct)}%`;
-
-            document.getElementById('fin-paypo-debt').textContent = formatPLN(paypoDebt);
-            const paypoPct = Math.min(100, Math.round(((paypoStart - paypoDebt) / paypoStart) * 100));
-            document.getElementById('fin-paypo-bar').style.width = `${Math.max(0, paypoPct)}%`;
-
-            // Stałe opłaty miesiąca
-            const paidMap = state.finance.fixedPaid[activeMonth] || {};
-            const bills = [
-                { id: 'mortgage', name: 'Kredyt hipoteczny', amount: '1 732,64 zł', meta: '1568,99 + 114,63 + 49,02 • do 25.' },
-                ...(activeMonth <= '2027-02' ? [{ id: 'agd', name: 'Kredyt na AGD', amount: '666,66 zł', meta: activeMonth === '2027-02' ? 'Ostatnia rata! 🎉' : 'Ostatnia rata: luty 2027' }] : []),
-                { id: 'sister', name: 'Mieszkanie siostry', amount: 'z kasy rodziców', meta: 'Nie ruszaj swojej pensji' }
-            ];
-            document.getElementById('finance-fixed-bills').innerHTML = bills.map(b => {
-                const done = !!paidMap[b.id];
-                return `
-                    <button onclick="toggleFixedBill('${activeMonth}', '${b.id}')" class="text-left p-3.5 rounded-2xl border transition flex items-start justify-between gap-2 ${done ? 'bg-sage-light/60 border-sage/40' : 'bg-cream/60 hover:bg-stone-100 border-stone-200/70'}">
-                        <div class="min-w-0">
-                            <div class="text-xs font-semibold ${done ? 'text-sage-dark line-through' : 'text-ink'}">${b.name}</div>
-                            <div class="text-sm font-bold ${done ? 'text-sage-dark' : 'text-ink'} mt-0.5">${b.amount}</div>
-                            <div class="text-[10px] text-muted mt-0.5">${b.meta}</div>
+            document.getElementById('paypo-streak-count').textContent = daysSince(state.paypoStart);
+            document.getElementById('bucket-parents-reserve').textContent = fmtPln(state.finance.parentsReserve);
+            document.getElementById('bucket-parents-debt').textContent = fmtPln(state.finance.parentsDebt);
+            document.getElementById('bucket-paypo-debt').textContent = fmtPln(state.finance.paypoDebt);
+            renderFloorModule();
+            renderWait48();
+        }
+        function resetPaypoStreak() { state.paypoStart = new Date().toISOString().slice(0,10); saveState(); renderFinanceTab(); showToast('Passa PayPo wyzerowana.'); }
+        function payDebt(key, amt) { state.finance[key] = Math.max(0, (state.finance[key]||0) - amt); saveState(); renderFinanceTab(); }
+        function markPaypoPaidOff() { state.finance.paypoDebt = 0; saveState(); renderFinanceTab(); showToast('Gratulacje! PayPo spłacone do zera! 🎉'); }
+        function renderFloorModule() {
+            const inc = Number(document.getElementById('floor-income-input')?.value || 0);
+            const surplus = Math.max(0, inc - 6300);
+            const fun = surplus * 0.3;
+            const save = surplus * 0.7;
+            document.getElementById('floor-result').innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-cream border border-stone-100"><p class="text-[11px] text-muted">Baza (podłoga)</p><p class="text-lg font-bold">${fmtPln(Math.min(inc, 6300))}</p></div>
+                <div class="p-3.5 rounded-2xl bg-sage-light/60 border border-sage/30"><p class="text-[11px] text-sage-dark font-medium">70% Spłata / odkładanie</p><p class="text-lg font-bold text-sage-dark">${fmtPln(save)}</p></div>
+                <div class="p-3.5 rounded-2xl bg-peach-light/60 border border-peach/30"><p class="text-[11px] text-peach-dark font-medium">30% Przyjemności</p><p class="text-lg font-bold text-peach-dark">${fmtPln(fun)}</p></div>
+            `;
+        }
+        function addWait48Item(e) {
+            e.preventDefault();
+            const name = document.getElementById('wait48-name').value.trim();
+            const price = Number(document.getElementById('wait48-price').value || 0);
+            if (!name) return;
+            state.finance.wait48.unshift({ id: 'w' + Date.now(), name, price, createdAt: Date.now(), status: 'waiting' });
+            document.getElementById('wait48-name').value = '';
+            document.getElementById('wait48-price').value = '';
+            saveState(); renderWait48();
+        }
+        function resolveWait48(id, status) {
+            const item = state.finance.wait48.find(x => x.id === id);
+            if (item) { item.status = status; saveState(); renderWait48(); }
+        }
+        function renderWait48() {
+            const list = state.finance.wait48 || [];
+            const skipped = list.filter(x => x.status === 'skipped');
+            const bought = list.filter(x => x.status === 'bought');
+            const savedSum = skipped.reduce((s, x) => s + (x.price||0), 0);
+            document.getElementById('wait48-stats').textContent = `Odpuszczone: ${skipped.length} (${fmtPln(savedSum)}) • Kupione: ${bought.length}`;
+            document.getElementById('wait48-list').innerHTML = list.length === 0
+                ? '<p class="text-xs text-muted">Lista pusta. Wpisz zachciankę, zanim klikniesz „kup teraz”.</p>'
+                : list.map(i => `
+                    <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-100 bg-cream/70">
+                        <div>
+                            <p class="text-xs font-semibold ${i.status==='skipped'?'line-through text-muted':''}">${escapeHtml(i.name)} ${i.price ? `(${fmtPln(i.price)})` : ''}</p>
+                            <p class="text-[10px] text-muted">${i.status==='waiting' ? 'Czeka na decyzję (48h)' : i.status==='skipped' ? 'Nie kupiłam 💚' : 'Kupiłam'}</p>
                         </div>
-                        <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${done ? 'bg-sage text-white' : 'border-2 border-stone-300 bg-white'}">
-                            ${done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
-                        </span>
-                    </button>
-                `;
-            }).join('');
-            renderFloorModule(activeMonth);
-            renderWaitlist();
-
-            const countEl = document.getElementById('finance-tx-count');
-            if (countEl) countEl.textContent = `${monthTx.length} ${monthTx.length === 1 ? 'wpis' : 'wpisów'}`;
-
-            const list = document.getElementById('finance-list');
-            list.innerHTML = monthTx.length === 0
-                ? '<p class="text-xs text-muted">Brak transakcji w tym miesiącu. Wklej spis z banku lub wgraj CSV obok.</p>'
-                : monthTx.map(t => `
-                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream/60 border border-stone-100">
-                        <div class="min-w-0">
-                            <div class="text-sm font-medium truncate">${escapeHtml(t.desc)}</div>
-                            <div class="text-[11px] text-muted">${t.date}</div>
-                        </div>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <span class="text-sm font-semibold ${t.type === 'income' ? 'text-sage-dark' : 'text-rose-dark'}">${t.type === 'income' ? '+' : '-'}${formatPLN(t.amount)}</span>
-                            <button onclick="deleteTransaction('${t.id}')" class="p-1 text-muted hover:text-rose-dark"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                        </div>
-                    </div>
-                `).join('');
-            lucide.createIcons();
+                        ${i.status==='waiting' ? `<div class="flex gap-1.5"><button onclick="resolveWait48('${i.id}','skipped')" class="px-2.5 py-1 rounded-lg bg-sage-light text-sage-dark text-[11px] font-semibold">Nie kupiłam</button><button onclick="resolveWait48('${i.id}','bought')" class="px-2.5 py-1 rounded-lg bg-stone-200 text-ink text-[11px] font-medium">Kupiłam</button></div>` : ''}
+                    </div>`).join('');
         }
 
-        // ================= 4. NOTATKI =================
-        function renderNotesTab() {
-            const tagsDiv = document.getElementById('notes-tags-filter');
-            tagsDiv.innerHTML = NOTE_TAGS.map(tag => `
-                <button onclick="activeNoteTag='${tag}'; renderNotesTab()" class="px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition ${activeNoteTag === tag ? 'bg-lavender text-white' : 'bg-cream text-muted hover:text-ink'}">${tag}</button>
-            `).join('');
-
-            const q = document.getElementById('notes-search').value.trim().toLowerCase();
-            const filtered = state.notes
-                .filter(n => activeNoteTag === 'wszystkie' || n.tag === activeNoteTag)
-                .filter(n => !q || (n.title + ' ' + n.content).toLowerCase().includes(q));
-
-            const grid = document.getElementById('notes-grid');
-            if (filtered.length === 0) {
-                grid.innerHTML = '<div class="col-span-full text-center py-10 text-sm text-muted">Brak notatek. Kliknij „Nowa notatka”, aby coś zapisać.</div>';
-                return;
-            }
-            grid.innerHTML = filtered.map(n => `
-                <div class="bg-white rounded-2xl p-4 shadow-soft border border-stone-100 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <span class="text-[10px] font-semibold uppercase tracking-wider bg-lavender-light text-lavender-dark px-2 py-0.5 rounded-full">${escapeHtml(n.tag)}</span>
-                            <div class="flex items-center gap-1">
-                                <button onclick="openNoteModal('${n.id}')" class="p-1 rounded-lg text-muted hover:text-ink"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                <button onclick="deleteNote('${n.id}')" class="p-1 rounded-lg text-muted hover:text-rose-dark"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                            </div>
-                        </div>
-                        ${n.title ? `<h4 class="font-semibold text-sm mb-1">${escapeHtml(n.title)}</h4>` : ''}
-                        <p class="text-xs text-muted whitespace-pre-line leading-relaxed">${escapeHtml(n.content)}</p>
-                    </div>
-                    <div class="text-[10px] text-stone-400">${n.updatedAt}</div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function openNoteModal(id = '') {
-            document.getElementById('note-edit-id').value = id;
-            const n = state.notes.find(x => x.id === id);
-            document.getElementById('modal-note-title').textContent = n ? 'Edytuj notatkę' : 'Nowa notatka';
-            document.getElementById('note-input-title').value = n ? n.title : '';
-            document.getElementById('note-input-tag').value = n ? n.tag : 'dom';
-            document.getElementById('note-input-content').value = n ? n.content : '';
-            document.getElementById('modal-note').classList.remove('hidden');
-        }
-
-        function saveNote() {
-            const id = document.getElementById('note-edit-id').value;
-            const title = document.getElementById('note-input-title').value.trim();
-            const tag = document.getElementById('note-input-tag').value;
-            const content = document.getElementById('note-input-content').value.trim();
-            if (!content && !title) return;
-            if (id) {
-                const n = state.notes.find(x => x.id === id);
-                if (n) { n.title = title; n.tag = tag; n.content = content; n.updatedAt = getTodayStr(); }
-            } else {
-                state.notes.unshift({ id: 'n' + Date.now(), title, tag, content, updatedAt: getTodayStr() });
-            }
-            saveState();
-            closeModal('modal-note');
-            renderNotesTab();
-            showToast('Zapisano notatkę');
-        }
-
-        function deleteNote(id) {
-            state.notes = state.notes.filter(n => n.id !== id);
-            saveState();
-            renderNotesTab();
-        }
-
-        // ================= USTAWIENIA / JSON =================
-        function openSettingsModal() { document.getElementById('modal-settings').classList.remove('hidden'); }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
+        // KOPIA ZAPASOWA
+        function openBackupModal() { document.getElementById('modal-backup').classList.remove('hidden'); }
+        function closeBackupModal() { document.getElementById('modal-backup').classList.add('hidden'); }
         function exportData() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url;
-            a.download = `moj-kompas-kopia-${getTodayStr()}.json`;
+            a.href = URL.createObjectURL(blob);
+            a.download = `moj-kompas-kopia-${new Date().toISOString().slice(0,10)}.json`;
             a.click();
-            URL.revokeObjectURL(url);
-            showToast('Pobrano kopię zapasową JSON');
         }
-
         function importData(e) {
-            const file = e.target.files[0];
+            const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
                 try {
                     const parsed = JSON.parse(ev.target.result);
-                    if (parsed.entries || parsed.finance || parsed.notes || parsed.monster || parsed.paypoStreak || parsed.waitlist) {
-                        state = {
-                            entries: parsed.entries || {},
-                            monster: parsed.monster || {
-                                streakStartDate: getTodayStr(),
-                                lastDrinkDate: null,
-                                bestStreak: 0,
-                                prevSnapshot: null
-                            },
-                            paypoStreak: parsed.paypoStreak || {
-                                streakStartDate: '2026-12-13',
-                                lastBuyDate: '2026-12-13',
-                                bestStreak: 0,
-                                prevSnapshot: null
-                            },
-                            waitlist: Array.isArray(parsed.waitlist) ? parsed.waitlist : [],
-                            finance: parsed.finance || createDefaultData().finance,
-                            notes: parsed.notes || []
-                        };
-                        saveState();
-                        switchTab(currentTab);
-                        closeModal('modal-settings');
-                        showToast('Przywrócono dane z kopii!');
-                    }
+                    state = { ...createDefaultData(), ...parsed };
+                    saveState();
+                    closeBackupModal();
+                    switchTab(currentTab);
+                    showToast('Wczytano kopię zapasową!');
                 } catch (err) {
-                    showToast('Nieprawidłowy plik kopii zapasowej.');
+                    showToast('Nieprawidłowy plik JSON.');
                 }
             };
             reader.readAsText(file);
         }
 
-        window.onload = () => {
-            switchTab('today');
+        window.onload = function() {
+            switchTab('food');
         };
     </script>
 </body>
