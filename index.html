@@ -107,9 +107,6 @@
       <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="sparkles" class="w-5 h-5"></i> Vision Board
       </button>
-      <button onclick="switchTab('zdjecia')" data-nav="zdjecia" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
-        <i data-lucide="camera" class="w-5 h-5"></i> Zdjęcia
-      </button>
       <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
         <i data-lucide="message-square-text" class="w-5 h-5"></i> Notatnik
       </button>
@@ -374,12 +371,12 @@
               <i data-lucide="clock" class="w-5 h-5 text-terracotta"></i>
               Lista „odczekaj 48h”
             </h3>
-            <p class="text-xs text-ink-muted mt-0.5">Zachcianki spoza „bezkarniakowego” — niech ostygną przez 2 dni przed decyzją.</p>
+            <p class="text-xs text-ink-muted mt-0.5">Zachcianki spoza „bezkarniakowego” — daj im 48h na ostygnięcie.</p>
           </div>
           <form onsubmit="addWait48Item(event)" class="flex flex-col sm:flex-row gap-2 mb-3">
-            <input type="text" id="wait48-title" placeholder="Np. Sweter, włóczka, gadżet..." class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-ink">
-            <input type="number" id="wait48-price" placeholder="Kwota (zł)" class="w-full sm:w-28 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-ink">
-            <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-sm font-semibold shrink-0">
+            <input type="text" id="wait48-title" placeholder="Np. Nowa włóczka, torba..." class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
+            <input type="number" id="wait48-price" placeholder="Kwota (zł)" class="w-full sm:w-28 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
+            <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2 rounded-xl text-sm font-semibold shrink-0">
               Dodaj
             </button>
           </form>
@@ -392,68 +389,109 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
             <h2 class="text-2xl font-bold text-ink tracking-tight">Vision Board 2027</h2>
-            <p class="text-sm text-ink-muted mt-0.5">Twoja tablica marzeń i inspiracji.</p>
+            <p class="text-sm text-ink-muted mt-0.5">Twoja estetyczna tablica marzeń i inspiracji.</p>
           </div>
-          <button onclick="openVisionModal()" class="self-start sm:self-auto bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+          <button type="button" onclick="openVisionModal()" class="self-start sm:self-auto bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
             <i data-lucide="image-plus" class="w-4 h-4"></i> Dodaj inspirację
           </button>
         </div>
 
-        <div id="vision-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </section>
-
-      <!-- ==================== ZAKŁADKA 5: ZDJĘCIA ==================== -->
-      <section id="tab-zdjecia" class="tab-view hidden fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-2xl font-bold text-ink tracking-tight">Zdjęcia · Rok 2027</h2>
-            <p class="text-sm text-ink-muted mt-0.5">Codzienny kadr, żeby na koniec roku zobaczyć swoją zmianę.</p>
+        <!-- Zwijany krótki wywiad / Kierunek 2027 -->
+        <details class="bg-white rounded-2xl border border-[#EAE5DD] shadow-sm mb-5 group">
+          <summary class="px-5 py-4 font-bold text-sm text-ink cursor-pointer flex items-center justify-between list-none">
+            <span class="flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+              Krótki wywiad / Kierunek mojego 2027
+            </span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-ink-muted transition-transform group-open:rotate-180"></i>
+          </summary>
+          <div class="px-5 pb-5 space-y-3 border-t border-[#EAE5DD] pt-4">
+            <div>
+              <label for="vb-q1" class="block text-xs font-semibold text-ink-muted mb-1">1. Jaki klimat / estetykę chcesz poczuć w 2027?</label>
+              <input type="text" id="vb-q1" oninput="saveVisionInterview()" placeholder="Np. ciepły spokój, natura, przytulny minimalizm..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+            <div>
+              <label for="vb-q2" class="block text-xs font-semibold text-ink-muted mb-1">2. Jakie 3 słowa opisują Twoje wymarzone życie?</label>
+              <input type="text" id="vb-q2" oninput="saveVisionInterview()" placeholder="Np. zdrowie, lekkość, wolność finansowa" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+            <div>
+              <label for="vb-q3" class="block text-xs font-semibold text-ink-muted mb-1">3. Co chcesz najczęściej oglądać, gdy otwierasz tę tablicę?</label>
+              <input type="text" id="vb-q3" oninput="saveVisionInterview()" placeholder="Np. długie spacery z Molly, piękne jedzenie, wyjazdy..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="bg-terracotta hover:bg-terracotta-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-sm cursor-pointer flex items-center gap-1.5 shrink-0">
-              <i data-lucide="camera" class="w-4 h-4"></i> Zrób zdjęcie
-              <input type="file" accept="image/*" capture="user" onchange="handleDailyPhotoUpload(event)" class="hidden">
-            </label>
-            <label class="bg-white hover:bg-cream text-ink border border-[#EAE6DF] px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1.5 shrink-0">
-              <i data-lucide="upload" class="w-4 h-4"></i> Z galerii
-              <input type="file" accept="image/*" onchange="handleDailyPhotoUpload(event)" class="hidden">
-            </label>
+        </details>
+
+        <!-- Szybkie wyszukiwanie na Pintereście -->
+        <div class="bg-sage-light/70 border border-[#D4E2D8] rounded-2xl p-4 mb-5">
+          <div class="text-xs font-semibold text-sage-dark mb-2 flex items-center gap-1.5">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i> Szukaj inspiracji na Pintereście:
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://pl.pinterest.com/search/pins/?q=cozy+living+room+plants" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">cozy living room plants</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=slow+morning+coffee+aesthetic" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">slow morning coffee</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=crochet+cozy+home" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">crochet cozy home</a>
+            <a href="https://pl.pinterest.com/search/pins/?q=dog+walk+autumn+forest" target="_blank" rel="noopener" class="bg-white hover:bg-cream text-ink border border-[#D4E2D8] px-3 py-1.5 rounded-full text-xs font-medium transition-colors">spacer z psem</a>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 shadow-sm mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-ink-muted">
-          <div>Zapisane kadry: <strong id="photos-count-label" class="text-ink">0</strong> · <span id="photos-storage-hint">limit pamięci przeglądarki — rób backup JSON.</span></div>
-          <button type="button" onclick="clearAllPhotos()" class="text-terracotta-dark hover:underline font-semibold self-start sm:self-auto shrink-0">Wyczyść galerię</button>
-        </div>
-
-        <div id="photos-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+        <div id="vision-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
       <!-- ==================== ZAKŁADKA 6: NOTATNIK ==================== -->
       <section id="tab-notatnik" class="tab-view hidden fade-in">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-2xl font-bold text-ink tracking-tight">Notatnik · Czat z mentorem</h2>
-            <p class="text-sm text-ink-muted mt-0.5">Rozmawiaj o postępach i konkluzjach — czat zapisuje się lokalnie (bez kluczy API).</p>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">Notatnik</h2>
+            <p class="text-sm text-ink-muted mt-0.5">Każda notatka zapisuje się osobno z datą — bez udawanego czatu.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openWeeklySummaryModal(true)" class="bg-sage-light hover:bg-[#DCE8DD] text-sage-dark px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors">
               Podsumowanie tygodnia
             </button>
-            <button onclick="clearNotebookChat()" class="bg-white hover:bg-cream text-ink-muted border border-[#EAE6DF] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors">
-              Wyczyść czat
+            <button onclick="clearAllNotes()" class="bg-white hover:bg-cream text-ink-muted border border-[#EAE6DF] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors">
+              Wyczyść notatki
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm">
-          <div id="notebook-chat-messages" class="space-y-3 max-h-[420px] overflow-y-auto pr-1 mb-4"></div>
-          <form onsubmit="sendNotebookMessage(event)" class="flex gap-2 pt-3 border-t border-[#EAE6DF]">
-            <input type="text" id="notebook-chat-input" placeholder="Napisz myśl, konkluzję albo zapytaj o postępy..." class="flex-1 min-w-0 bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30">
-            <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0">
-              Wyślij
-            </button>
+        <!-- Formularz nowej notatki z datą -->
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm mb-5">
+          <form onsubmit="addJournalNote(event)" class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="note-date-input" class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                Data notatki
+              </label>
+              <input type="date" id="note-date-input" class="bg-cream border border-[#E2DCD3] rounded-xl px-3 py-1.5 text-base sm:text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+            </div>
+            <textarea id="note-text-input" rows="4" placeholder="Zapisz myśl, obserwację, konkluzję albo to, co dziś było trudne..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3.5 text-base sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-terracotta hover:bg-terracotta-dark text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                Zapisz notatkę
+              </button>
+            </div>
           </form>
+        </div>
+
+        <!-- Lista zapisanych notatek -->
+        <div id="journal-notes-list" class="space-y-3 mb-5"></div>
+
+        <!-- Panel akcji na dole: eksport + analiza do postępów -->
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-sm text-ink">Akcje dla notatek</h3>
+              <p class="text-xs text-ink-muted mt-0.5">Wyeksportuj całość do pliku albo wyciągnij wnioski do Mandali i postępów.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="analyzeNotesToProgress()" class="bg-sage hover:bg-sage-dark text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Przeanalizuj i dodaj do postępów
+              </button>
+              <button type="button" onclick="exportAllNotesTxt()" class="bg-cream hover:bg-[#EFEBE4] text-ink border border-[#EAE6DF] px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i> Eksportuj wszystkie notatki
+              </button>
+            </div>
+          </div>
+          <div id="notes-analysis-result" class="hidden rounded-xl bg-cream border border-[#EAE6DF] p-3.5 text-xs text-ink space-y-2"></div>
         </div>
       </section>
     </main>
@@ -461,7 +499,7 @@
 
   <!-- Dolna nawigacja na telefonie -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EAE6DF] safe-bottom-nav">
-    <div class="grid grid-cols-6 px-1 py-1.5">
+    <div class="grid grid-cols-5 px-1 py-1.5">
       <button onclick="switchTab('dzien')" data-nav="dzien" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="sun" class="w-5 h-5 mb-0.5"></i> Dzień
       </button>
@@ -473,9 +511,6 @@
       </button>
       <button onclick="switchTab('vision')" data-nav="vision" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="sparkles" class="w-5 h-5 mb-0.5"></i> Vision
-      </button>
-      <button onclick="switchTab('zdjecia')" data-nav="zdjecia" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
-        <i data-lucide="camera" class="w-5 h-5 mb-0.5"></i> Zdjęcia
       </button>
       <button onclick="switchTab('notatnik')" data-nav="notatnik" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-medium">
         <i data-lucide="message-square-text" class="w-5 h-5 mb-0.5"></i> Notatnik
@@ -552,10 +587,11 @@
       days: {},
       wait48: [],
       visionItems: [
-        { id: 1, title: 'Spokojny poranek z kawą', note: 'Bez pośpiechu i sprawdzania powiadomień.' },
-        { id: 2, title: 'Dom pełen światła i roślin', note: 'Porządek, który daje oddech.' }
+        { id: 1, title: 'Spokojny poranek z kawą', note: 'Bez pośpiechu i sprawdzania powiadomień.', tag: 'Umysł', imageUrl: 'https://placehold.co/600x360/ECF2EC/485E4A?text=Slow+Morning+2027' }
       ],
+      visionInterview: { q1: '', q2: '', q3: '' },
       dailyPhotos: [],
+      journalNotes: [],
       notebookChat: [],
       lastWeeklySummaryWeek: null
     };
@@ -622,8 +658,7 @@
       if (tabId === 'mandala') renderMandalaTab();
       if (tabId === 'finanse') renderFinanseTab();
       if (tabId === 'vision') renderVisionTab();
-      if (tabId === 'zdjecia') renderPhotosGallery();
-      if (tabId === 'notatnik') renderNotebookChat();
+      if (tabId === 'notatnik') renderJournalNotes();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -975,227 +1010,305 @@
       state.wait48 = Array.isArray(state.wait48) ? state.wait48 : [];
       state.wait48.unshift({ id: Date.now(), title, price, createdAt: Date.now() });
       tEl.value = '';
-      pEl.value = '';
+      if (pEl) pEl.value = '';
       saveState();
       renderWait48();
     }
 
     function renderWait48() {
-      const el = document.getElementById('wait48-list');
-      if (!el) return;
-      const items = state.wait48 || [];
+      const list = document.getElementById('wait48-list');
+      if (!list) return;
+      const items = Array.isArray(state.wait48) ? state.wait48 : [];
       if (!items.length) {
-        el.innerHTML = '<div class="text-xs text-ink-muted">Brak pozycji na liście — świetnie.</div>';
+        list.innerHTML = '<div class="text-xs text-ink-muted">Brak pozycji na liście 48h.</div>';
         return;
       }
-      el.innerHTML = '';
+      list.innerHTML = '';
       items.forEach((item, idx) => {
-        const hours = Math.floor((Date.now() - (item.createdAt || Date.now())) / 3600000);
-        const ready = hours >= 48;
+        const hoursLeft = Math.max(0, Math.ceil((48 * 3600 * 1000 - (Date.now() - (item.createdAt || Date.now()))) / 3600000));
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-[#EAE6DF] text-sm';
         row.innerHTML = `
           <div class="min-w-0">
-            <div class="font-medium text-ink truncate">${escapeHtml(item.title)} ${item.price ? `· ${item.price} zł` : ''}</div>
-            <div class="text-[11px] ${ready ? 'text-sage-dark font-semibold' : 'text-ink-muted'}">${ready ? 'Minęło 48h — możesz świadomie zdecydować' : `Minęło ${hours}h z 48h`}</div>
+            <span class="font-medium text-ink">${escapeHtml(item.title)}</span>
+            ${item.price ? `<span class="text-xs text-ink-muted ml-1.5">${item.price} zł</span>` : ''}
+            <span class="text-[11px] text-sage-dark ml-2">${hoursLeft > 0 ? `jeszcze ${hoursLeft}h` : 'gotowe do decyzji'}</span>
           </div>
-          <button onclick="deleteWait48(${idx})" class="text-xs text-ink-subtle hover:text-terracotta shrink-0">Usuń</button>
+          <button type="button" onclick="deleteWait48Item(${idx})" class="text-xs text-ink-subtle hover:text-terracotta">Usuń</button>
         `;
-        el.appendChild(row);
+        list.appendChild(row);
       });
     }
 
-    function deleteWait48(idx) {
+    function deleteWait48Item(idx) {
       state.wait48.splice(idx, 1);
       saveState();
       renderWait48();
     }
 
+    // Obsługa wywiadu i modala Vision Board (z bezpiecznym fallbackiem obrazka)
+    function saveVisionInterview() {
+      state.visionInterview = {
+        q1: document.getElementById('vb-q1')?.value || '',
+        q2: document.getElementById('vb-q2')?.value || '',
+        q3: document.getElementById('vb-q3')?.value || ''
+      };
+      saveState();
+    }
+
     function openVisionModal() {
-      const title = prompt ? null : null;
-      const wrap = document.createElement('div');
-      wrap.className = 'fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4';
-      wrap.innerHTML = `
-        <div class="bg-white rounded-2xl border border-[#EAE6DF] max-w-sm w-full p-5 shadow-xl space-y-3">
-          <h3 class="font-bold text-sm text-ink">Nowa inspiracja</h3>
-          <input id="vb-t" type="text" placeholder="Tytuł (np. Wyjazd w góry)" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm">
-          <input id="vb-n" type="text" placeholder="Krótki opis / klimat" class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3 py-2 text-base sm:text-sm">
-          <div class="flex justify-end gap-2">
-            <button id="vb-c" class="px-3 py-1.5 rounded-xl text-xs text-ink-muted">Anuluj</button>
-            <button id="vb-s" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-terracotta text-white">Dodaj</button>
+      const existing = document.getElementById('vision-modal');
+      if (existing) existing.remove();
+
+      const modal = document.createElement('div');
+      modal.id = 'vision-modal';
+      modal.className = 'fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#EAE6DF] max-w-md w-full p-5 shadow-xl fade-in space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base text-ink">Dodaj inspirację do Vision Board</h3>
+            <button type="button" id="vm-close" class="text-ink-muted hover:text-ink p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <input id="vm-title" type="text" placeholder="Tytuł (np. Domowy ogród, wyjazd w góry)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
+          <input id="vm-tag" type="text" placeholder="Obszar (np. Dom, Zdrowie, Twórczość)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
+          <input id="vm-url" type="url" placeholder="Link do obrazka (opcjonalnie)..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl px-3.5 py-2 text-base sm:text-sm text-ink">
+          <textarea id="vm-note" rows="2" placeholder="Krótka notatka, dlaczego to ważne..." class="w-full bg-cream border border-[#E2DCD3] rounded-xl p-3 text-base sm:text-sm text-ink"></textarea>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" id="vm-cancel" class="px-3.5 py-2 rounded-xl text-xs font-medium text-ink-muted hover:bg-cream">Anuluj</button>
+            <button type="button" id="vm-save" class="px-4 py-2 rounded-xl text-xs font-semibold bg-terracotta text-white hover:bg-terracotta-dark">Zapisz</button>
           </div>
         </div>
       `;
-      document.body.appendChild(wrap);
-      wrap.querySelector('#vb-c').onclick = () => wrap.remove();
-      wrap.querySelector('#vb-s').onclick = () => {
-        const t = wrap.querySelector('#vb-t').value.trim();
-        const n = wrap.querySelector('#vb-n').value.trim();
-        if (t) {
-          state.visionItems.unshift({ id: Date.now(), title: t, note: n });
-          saveState();
-          renderVisionTab();
+      document.body.appendChild(modal);
+      if (window.lucide) lucide.createIcons();
+
+      const close = () => modal.remove();
+      modal.querySelector('#vm-close').onclick = close;
+      modal.querySelector('#vm-cancel').onclick = close;
+      modal.querySelector('#vm-title').focus();
+
+      modal.querySelector('#vm-save').onclick = () => {
+        const title = (modal.querySelector('#vm-title').value || '').trim();
+        if (!title) {
+          showToast('Wpisz tytuł inspiracji.');
+          return;
         }
-        wrap.remove();
+        const tag = (modal.querySelector('#vm-tag').value || '2027').trim();
+        const rawUrl = (modal.querySelector('#vm-url').value || '').trim();
+        const safeUrl = /^https?:\/\//i.test(rawUrl)
+          ? rawUrl
+          : `https://placehold.co/600x360/F3EBED/633C44?text=${encodeURIComponent(title.slice(0, 24))}`;
+        const note = (modal.querySelector('#vm-note').value || '').trim();
+
+        state.visionItems = Array.isArray(state.visionItems) ? state.visionItems : [];
+        state.visionItems.unshift({ id: Date.now(), title, tag, imageUrl: safeUrl, note });
+        saveState();
+        renderVisionTab();
+        close();
+        showToast('Dodano inspirację.');
       };
     }
 
+    function addVisionItem(e) {
+      e.preventDefault();
+      openVisionModal();
+    }
+
     function renderVisionTab() {
-      const grid = document.getElementById('vision-grid');
+      const interview = state.visionInterview || {};
+      const q1 = document.getElementById('vb-q1');
+      const q2 = document.getElementById('vb-q2');
+      const q3 = document.getElementById('vb-q3');
+      if (q1) q1.value = interview.q1 || '';
+      if (q2) q2.value = interview.q2 || '';
+      if (q3) q3.value = interview.q3 || '';
+
+      const grid = document.getElementById('vision-items-grid');
       if (!grid) return;
+      const items = Array.isArray(state.visionItems) ? state.visionItems : [];
+      if (!items.length) {
+        grid.innerHTML = '<div class="bg-white rounded-2xl border border-[#EAE6DF] p-5 text-sm text-ink-muted col-span-full">Dodaj pierwszą inspirację na 2027 rok.</div>';
+        return;
+      }
       grid.innerHTML = '';
-      (state.visionItems || []).forEach((item, idx) => {
+      items.forEach((item, idx) => {
+        const fallbackImg = `https://placehold.co/600x360/F3EBED/633C44?text=${encodeURIComponent((item.title || '2027').slice(0, 24))}`;
+        const imgSrc = /^https?:\/\//i.test(item.imageUrl || '') ? item.imageUrl : fallbackImg;
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] p-5 shadow-sm flex flex-col justify-between';
+        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] overflow-hidden shadow-sm flex flex-col';
         card.innerHTML = `
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-1">Inspiracja 2027</div>
-            <h3 class="font-bold text-base text-ink">${escapeHtml(item.title)}</h3>
-            <p class="text-xs text-ink-muted mt-1">${escapeHtml(item.note || '')}</p>
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}';" class="w-full h-36 object-cover bg-cream">
+          <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm text-ink">${escapeHtml(item.title)}</div>
+                <button type="button" onclick="deleteVisionItem(${idx})" class="text-xs text-ink-subtle hover:text-terracotta shrink-0">Usuń</button>
+              </div>
+              ${item.tag ? `<span class="inline-block mt-1.5 text-[11px] font-semibold bg-sage-light text-sage-dark px-2 py-0.5 rounded-full">${escapeHtml(item.tag)}</span>` : ''}
+              ${item.note ? `<div class="text-xs text-ink-muted mt-2">${escapeHtml(item.note)}</div>` : ''}
+            </div>
           </div>
-          <button onclick="deleteVision(${idx})" class="mt-4 self-end text-[11px] text-ink-subtle hover:text-terracotta">Usuń</button>
         `;
         grid.appendChild(card);
       });
     }
 
-    function deleteVision(idx) {
+    function deleteVisionItem(idx) {
       state.visionItems.splice(idx, 1);
       saveState();
       renderVisionTab();
     }
 
-    function compressImageToDataUrl(file, maxSize, quality) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    function detectNotePillar(text) {
+      const t = String(text || '').toLowerCase();
+      if (/(paypo|kredyt|rata|budżet|poduszka|zł|wydat|pensj|oszczęd|48h)/.test(t)) return PILLARS[1];
+      if (/(krok|spacer|molly|sen|woda|zmęcz|łóżk|zdrow|odpocz|regener)/.test(t)) return PILLARS[0];
+      if (/(praca|tim|projekt|klient|rozwój|nauka)/.test(t)) return PILLARS[2];
+      if (/(dom|sprzą|kuchn|porządek|remont|roślin)/.test(t)) return PILLARS[4];
+      if (/(szydeł|włóczk|rys|książk|zdjęc|twórcz)/.test(t)) return PILLARS[5];
+      if (/(rozmow|rodzin|chłopak|blisc|granic)/.test(t)) return PILLARS[3];
+      if (/(wyjazd|radość|nagrod|urlop)/.test(t)) return PILLARS[7];
+      return PILLARS[6];
     }
 
-    async function handleDailyPhotoUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      try {
-        const dataUrl = await compressImageToDataUrl(file, 560, 0.68);
-        state.dailyPhotos = Array.isArray(state.dailyPhotos) ? state.dailyPhotos : [];
-        const dateKey = state.selectedDate || getTodayKey();
-        const previousPhotos = state.dailyPhotos.slice();
-        state.dailyPhotos = state.dailyPhotos.filter(p => p.date !== dateKey);
-        state.dailyPhotos.unshift({ id: Date.now(), date: dateKey, src: dataUrl });
-        const savedOk = saveState();
-        if (!savedOk) {
-          state.dailyPhotos = previousPhotos;
-          renderPhotosGallery();
-          showToast('Brak miejsca w przeglądarce — usuń starsze zdjęcia lub wyeksportuj JSON.');
-          return;
-        }
-        renderPhotosGallery();
-        showToast(`Zapisano zdjęcie na dzień ${dateKey}.`);
-      } catch (e) {
-        showToast('Nie udało się zapisać zdjęcia.');
-      } finally {
-        event.target.value = '';
+    function renderJournalNotes() {
+      const dateInp = document.getElementById('note-date-input');
+      if (dateInp && !dateInp.value) {
+        dateInp.value = state.selectedDate || getTodayKey();
       }
-    }
 
-    function renderPhotosGallery() {
-      const grid = document.getElementById('photos-gallery-grid');
-      const countEl = document.getElementById('photos-count-label');
-      const hintEl = document.getElementById('photos-storage-hint');
-      const photos = Array.isArray(state.dailyPhotos) ? state.dailyPhotos : [];
-      if (countEl) countEl.textContent = String(photos.length);
-      if (hintEl) {
-        const approxKb = Math.round(photos.reduce((acc, p) => acc + (p.src ? p.src.length * 0.75 : 0), 0) / 1024);
-        hintEl.textContent = photos.length >= 25
-          ? `zajęte ~${approxKb} KB — warto wyeksportować backup JSON i archiwizować starsze kadry.`
-          : `zajęte ~${approxKb} KB · pamięć przeglądarki ma limit, więc rób backup JSON.`;
-      }
-      if (!grid) return;
-      if (!photos.length) {
-        grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#EAE6DF] p-6 text-center text-sm text-ink-muted">Brak zapisanych zdjęć. Kliknij „Zrób zdjęcie”, aby dodać pierwszy kadr.</div>';
+      const listEl = document.getElementById('journal-notes-list');
+      if (!listEl) return;
+
+      const notes = Array.isArray(state.journalNotes) ? state.journalNotes : [];
+      if (!notes.length) {
+        listEl.innerHTML = '<div class="bg-white rounded-2xl border border-[#EAE6DF] p-6 text-center text-sm text-ink-muted">Brak zapisanych notatek. Dodaj pierwszą u góry — każda zapisze się osobno z datą.</div>';
         return;
       }
-      grid.innerHTML = '';
-      photos.forEach((p, idx) => {
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] overflow-hidden shadow-sm';
+
+      listEl.innerHTML = '';
+      notes.forEach((note, idx) => {
+        const pillar = detectNotePillar(note.text);
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-[#EAE6DF] p-4 sm:p-5 shadow-sm space-y-3';
         card.innerHTML = `
-          <img src="${p.src}" alt="Kadr ${escapeHtml(p.date)}" class="w-full aspect-square object-cover">
-          <div class="p-2.5 flex items-center justify-between text-xs">
-            <span class="font-medium text-ink">${escapeHtml(p.date)}</span>
-            <button onclick="deletePhoto(${idx})" class="text-terracotta-dark hover:underline">Usuń</button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-ink bg-cream border border-[#EAE6DF] px-2.5 py-1 rounded-lg">${escapeHtml(note.date || getTodayKey())}</span>
+              <span class="text-[11px] font-medium text-sage-dark bg-sage-light px-2.5 py-1 rounded-lg">${pillar.icon} ${escapeHtml(pillar.title)}</span>
+              ${note.addedToProgress ? '<span class="text-[11px] font-semibold text-terracotta-dark bg-terracotta-light px-2.5 py-1 rounded-lg">✓ w postępach</span>' : ''}
+            </div>
+            <button type="button" onclick="deleteJournalNote(${idx})" class="text-xs text-ink-subtle hover:text-terracotta">Usuń</button>
           </div>
+          <p class="text-sm text-ink whitespace-pre-line break-words leading-relaxed">${escapeHtml(note.text)}</p>
         `;
-        grid.appendChild(card);
+        listEl.appendChild(card);
       });
     }
 
-    function deletePhoto(idx) {
-      state.dailyPhotos.splice(idx, 1);
+    function addJournalNote(e) {
+      e.preventDefault();
+      const dateInp = document.getElementById('note-date-input');
+      const textInp = document.getElementById('note-text-input');
+      const text = (textInp?.value || '').trim();
+      if (!text) return;
+      const date = (dateInp?.value || state.selectedDate || getTodayKey()).trim();
+
+      state.journalNotes = Array.isArray(state.journalNotes) ? state.journalNotes : [];
+      state.journalNotes.unshift({
+        id: Date.now(),
+        date,
+        text,
+        addedToProgress: false
+      });
+
+      textInp.value = '';
       saveState();
-      renderPhotosGallery();
+      renderJournalNotes();
+      showToast('Zapisano notatkę.');
     }
 
-    function clearAllPhotos() {
-      state.dailyPhotos = [];
+    function deleteJournalNote(idx) {
+      state.journalNotes.splice(idx, 1);
       saveState();
-      renderPhotosGallery();
-      showToast('Wyczyszczono galerię.');
+      renderJournalNotes();
     }
 
-    function renderNotebookChat() {
-      const box = document.getElementById('notebook-chat-messages');
-      if (!box) return;
-      const msgs = state.notebookChat || [];
-      if (!msgs.length) {
-        box.innerHTML = '<div class="text-center text-sm text-ink-muted py-10">Napisz pierwszą wiadomość — porozmawiajmy na luzie albo o Twoich postępach.</div>';
+    function clearAllNotes() {
+      state.journalNotes = [];
+      const resEl = document.getElementById('notes-analysis-result');
+      if (resEl) resEl.classList.add('hidden');
+      saveState();
+      renderJournalNotes();
+      showToast('Wyczyszczono notatki.');
+    }
+
+    function analyzeNotesToProgress() {
+      const notes = Array.isArray(state.journalNotes) ? state.journalNotes : [];
+      const resEl = document.getElementById('notes-analysis-result');
+      if (!resEl) return;
+
+      if (!notes.length) {
+        resEl.classList.remove('hidden');
+        resEl.innerHTML = '<div class="text-ink-muted">Najpierw zapisz przynajmniej jedną notatkę.</div>';
         return;
       }
-      box.innerHTML = '';
-      msgs.forEach(m => {
-        const isUser = m.role === 'user';
-        const div = document.createElement('div');
-        div.className = `p-3 rounded-2xl text-sm max-w-[85%] ${isUser ? 'ml-auto bg-terracotta text-white' : 'bg-cream border border-[#EAE6DF] text-ink'}`;
-        div.textContent = m.text;
-        box.appendChild(div);
+
+      state.customNotes = Array.isArray(state.customNotes) ? state.customNotes : [];
+      let addedCount = 0;
+      const countsByPillar = {};
+
+      notes.forEach((n) => {
+        const pillar = detectNotePillar(n.text);
+        countsByPillar[pillar.title] = (countsByPillar[pillar.title] || 0) + 1;
+        if (!n.addedToProgress) {
+          const shortSnippet = n.text.replace(/\s+/g, ' ').slice(0, 95);
+          state.customNotes.unshift({
+            id: Date.now() + addedCount,
+            text: `[${n.date} · ${pillar.title}] ${shortSnippet}${n.text.length > 95 ? '…' : ''}`
+          });
+          n.addedToProgress = true;
+          addedCount++;
+        }
       });
-      box.scrollTop = box.scrollHeight;
+
+      saveState();
+      renderJournalNotes();
+      renderCustomNotes();
+
+      const summaryLines = Object.entries(countsByPillar)
+        .sort((a, b) => b[1] - a[1])
+        .map(([title, cnt]) => `• <strong>${escapeHtml(title)}</strong>: ${cnt} ${cnt === 1 ? 'notatka' : 'notatki'}`)
+        .join('<br>');
+
+      resEl.classList.remove('hidden');
+      resEl.innerHTML = `
+        <div class="font-bold text-ink">Analiza notatek (${notes.length})</div>
+        <div class="leading-relaxed">${summaryLines}</div>
+        <div class="text-sage-dark font-semibold pt-1">
+          ${addedCount > 0 ? `Dodano ${addedCount} nowych wpisów do „Moje dodatkowe cele i notatki” w Mandali 2027.` : 'Wszystkie notatki były już wcześniej dodane do postępów.'}
+        </div>
+      `;
+      showToast(addedCount > 0 ? `Dodano ${addedCount} wpisów do postępów.` : 'Brak nowych notatek do dodania.');
     }
 
-    function sendNotebookMessage(e) {
-      e.preventDefault();
-      const inp = document.getElementById('notebook-chat-input');
-      const text = (inp?.value || '').trim();
-      if (!text) return;
-      state.notebookChat = state.notebookChat || [];
-      state.notebookChat.push({ role: 'user', text });
-      const reply = 'Zapisane. Pamiętaj o podłodze 6 300 zł, małych krokach bez samokrytyki i backupie JSON w niedzielę.';
-      state.notebookChat.push({ role: 'mentor', text: reply });
-      inp.value = '';
-      saveState();
-      renderNotebookChat();
-    }
-
-    function clearNotebookChat() {
-      state.notebookChat = [];
-      saveState();
-      renderNotebookChat();
-      showToast('Wyczyszczono czat.');
+    function exportAllNotesTxt() {
+      const notes = Array.isArray(state.journalNotes) ? state.journalNotes : [];
+      if (!notes.length) {
+        showToast('Brak notatek do wyeksportowania.');
+        return;
+      }
+      const content = notes
+        .map((n) => `=== ${n.date || getTodayKey()} ===\n${n.text}\n`)
+        .join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `moj-kompas-notatki-${getTodayKey()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Wyeksportowano wszystkie notatki.');
     }
 
     function getIsoWeekKey(date = new Date()) {
@@ -1214,12 +1327,10 @@
       if (!manual && (!isSunday || state.lastWeeklySummaryWeek === weekKey)) return;
 
       const totalMandala = PILLARS.reduce((acc, p) => acc + p.steps.filter((_, i) => state.mandalaChecks[`${p.id}-${i}`]).length, 0);
-      const photosCount = (state.dailyPhotos || []).length;
       const wait48Count = (state.wait48 || []).length;
 
       document.getElementById('weekly-summary-content').innerHTML = `
         <div>• Ukończone kroki w Mandali 2027: <strong>${totalMandala} / 64</strong></div>
-        <div>• Zapisane kadry w zakładce Zdjęcia: <strong>${photosCount}</strong></div>
         <div>• Pozycje na liście „odczekaj 48h”: <strong>${wait48Count}</strong></div>
       `;
       document.getElementById('weekly-summary-modal').classList.remove('hidden');
