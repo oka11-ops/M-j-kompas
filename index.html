@@ -79,8 +79,8 @@
                 </div>
             </div>
 
-            <!-- Nawigacja (zawsze widoczna) -->
-            <nav class="flex flex-wrap items-center gap-1 bg-white p-1 rounded-2xl shadow-soft border border-stone-100">
+            <!-- Nawigacja (tylko na komputerze) -->
+            <nav class="hidden md:flex flex-wrap items-center gap-1 bg-white p-1 rounded-2xl shadow-soft border border-stone-100">
                 <button type="button" onclick="switchTab('today')" data-nav="today" class="nav-btn-desktop px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
                     <i data-lucide="sun" class="w-4 h-4"></i> Dziś
                 </button>
@@ -481,14 +481,11 @@
                 <!-- Plan miesięczny z bazy 6 300 zł -->
                 <div class="bg-cream/70 rounded-2xl p-4 border border-stone-200/60 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-ink">📋 Realizacja z importu vs propozycja podziału (6 300 zł)</span>
+                        <span class="text-xs font-semibold text-ink">📋 Plan wydatków na miesiąc (z bazy 6 300 zł)</span>
                         <span id="floor-plan-total" class="text-[11px] font-semibold text-sage-dark"></span>
                     </div>
-                    <div id="floor-plan-rows" class="space-y-2.5 text-xs"></div>
+                    <div id="floor-plan-rows" class="space-y-2 text-xs"></div>
                 </div>
-
-                <!-- Podsumowanie podłogi -->
-                <div id="floor-summary-box" class="rounded-2xl p-4 border text-xs leading-relaxed"></div>
             </div>
 
             <!-- POCZEKAJ 48H (IMPULSYWNE ZAKUPY) -->
@@ -597,34 +594,75 @@
         </div>
     </div>
 
+    <!-- MODAL: WYJŚCIE Z DOMU / WYCIECZKA -->
+    <div id="modal-outing" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-outing')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-outing-title" class="font-semibold text-base"></h3>
+                <button type="button" onclick="closeModal('modal-outing')" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p id="modal-outing-desc" class="text-xs text-muted"></p>
+            <input type="text" id="modal-outing-input" class="w-full bg-cream border border-stone-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-sage">
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="clearOuting()" class="px-3.5 py-2 rounded-xl bg-cream text-muted hover:text-rose-dark text-xs font-medium">Wyczyść</button>
+                <button type="button" onclick="saveOuting()" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark">Zapisz</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL: KOPIA ZAPASOWA JSON -->
     <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-backup')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl">
             <div class="flex items-center justify-between">
-                <h3 class="font-semibold text-base flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-sage-dark"></i> Kopia zapasowa JSON</h3>
+                <h3 class="font-semibold text-base">Kopia zapasowa danych</h3>
                 <button type="button" onclick="closeModal('modal-backup')" class="p-1 rounded-lg hover:bg-stone-100 text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <p class="text-xs text-muted leading-relaxed">Wszystkie Twoje dane są zapisywane lokalnie w przeglądarce. Pobierz kopię JSON, aby mieć je bezpiecznie na wszelki wypadek.</p>
-            <div class="flex flex-col gap-2">
-                <button type="button" onclick="exportData()" class="w-full py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-semibold transition shadow-sm flex items-center justify-center gap-1.5">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Pobierz kopię JSON
-                </button>
-                <label class="w-full py-2.5 rounded-xl bg-cream hover:bg-stone-100 border border-stone-200 text-ink text-xs font-semibold transition text-center cursor-pointer flex items-center justify-center gap-1.5">
-                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Wczytaj z pliku JSON
+            <div class="space-y-2">
+                <button type="button" onclick="exportData()" class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">Pobierz kopię JSON</button>
+                <label class="w-full py-2.5 rounded-xl bg-cream border border-stone-200 text-ink text-xs font-semibold hover:bg-stone-100 transition flex items-center justify-center cursor-pointer">
+                    Wczytaj z pliku JSON
                     <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                 </label>
             </div>
         </div>
     </div>
 
-    <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+    <!-- Modal: Potwierdzenie "Kupiłam na PayPo" -->
+    <div id="modal-paypo" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('modal-paypo')">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-6 shadow-xl space-y-4 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-lavender-light text-lavender-dark flex items-center justify-center mx-auto text-2xl">
+                💳
+            </div>
+            <div>
+                <h3 class="font-semibold text-lg text-ink">Kupiłaś na PayPo?</h3>
+                <p class="text-sm text-muted mt-1 leading-relaxed">
+                    Twoja passa bez PayPo wyzeruje się do <strong>0 dni</strong>. Bez samokrytyki — po prostu odnotowujesz i idziesz dalej!
+                </p>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button type="button" onclick="closeModal('modal-paypo')" class="flex-1 py-2.5 rounded-xl text-sm font-medium bg-cream hover:bg-stone-100 text-ink transition">Anuluj</button>
+                <button type="button" onclick="confirmPaypoBuy()" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-rose hover:bg-rose-dark text-white transition shadow-sm">Tak, kupiłam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
 
     <script>
-        const STORAGE_KEY = 'moj_kompas_2027_v2';
+        const STORAGE_KEY = 'moj_kompas_v2_data';
 
         function getTodayStr() {
-            return new Date().toISOString().split('T')[0];
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
+
+        let currentTab = 'today';
+        let currentDate = getTodayStr();
+        let activeOutingType = null;
 
         function createDefaultData() {
             return {
@@ -632,10 +670,7 @@
                 monsterStart: getTodayStr(),
                 monsterBest: 0,
                 monsterPrevStart: null,
-                pleasures: [],
-                jawVideoUrl: '',
-                outings: {},
-                food: { menuDays: [], shoppingList: [] },
+                paypoStart: '2026-12-13',
                 paypoStreak: {
                     streakStartDate: '2026-12-13',
                     lastBuyDate: '2026-12-13',
@@ -653,10 +688,15 @@
                     plannedIncome: 6300,
                     fixedPaid: {},
                     transactions: []
-                }
+                },
+                pleasures: [],
+                outings: {},
+                food: { menuDays: [], shoppingList: [] },
+                jawVideoUrl: ''
             };
         }
 
+        let state = loadState();
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -667,148 +707,16 @@
                     ...def,
                     ...parsed,
                     entries: parsed.entries || {},
-                    pleasures: Array.isArray(parsed.pleasures) ? parsed.pleasures : [],
-                    outings: parsed.outings || {},
-                    food: { ...def.food, ...(parsed.food || {}) },
                     paypoStreak: { ...def.paypoStreak, ...(parsed.paypoStreak || {}) },
                     waitlist: Array.isArray(parsed.waitlist) ? parsed.waitlist : [],
-                    finance: { ...def.finance, ...(parsed.finance || {}) }
+                    finance: { ...def.finance, ...(parsed.finance || {}), fixedPaid: (parsed.finance && parsed.finance.fixedPaid) || {}, transactions: (parsed.finance && Array.isArray(parsed.finance.transactions)) ? parsed.finance.transactions : [] },
+                    pleasures: Array.isArray(parsed.pleasures) ? parsed.pleasures : [],
+                    outings: parsed.outings || {},
+                    food: { menuDays: (parsed.food && Array.isArray(parsed.food.menuDays)) ? parsed.food.menuDays : [], shoppingList: (parsed.food && Array.isArray(parsed.food.shoppingList)) ? parsed.food.shoppingList : [] },
+                    jawVideoUrl: typeof parsed.jawVideoUrl === 'string' ? parsed.jawVideoUrl : ''
                 };
             } catch (e) {
                 return createDefaultData();
-            }
-        }
-
-        let state = loadState();
-        let currentTab = 'today';
-        let currentDate = getTodayStr();
-        let activeOutingType = null;
-
-        function categorizeTransaction(desc) {
-            const d = String(desc || '').toLowerCase();
-            if (/hipote|kredyt mieszkan|pko|ing.*hipo|rata hipo/.test(d)) return 'mortgage';
-            if (/agd|euro rtv|media expert|media markt|santander|alior|raty agd/.test(d)) return 'agd';
-            if (/żabk|zabk|glovo|uber eats|wolt|pyszne|kebab|mcdonald|kfc|starbucks|costa|na mieście|restauracj/.test(d)) return 'zabka';
-            if (/paypo/.test(d)) return 'paypo';
-            if (/play|orange|t-mobile|plus|netia|upc|vectra|prąd|energa|enea|tauron|pge|gaz|pgnig|czynsz|netflix|spotify|google|icloud|disney|youtube|subskrypcj/.test(d)) return 'bills';
-            if (/molly|pies|weteryn|zooplus|maxi zoo|apteka|rossmann|hebe|lekarz|zdrow|super-pharm|droger/.test(d)) return 'health';
-            if (/biedronk|lidl|kaufland|auchan|carrefour|dino|netto|lewiatan|stokrotk|piekarni|spożyw/.test(d)) return 'food';
-            return 'other';
-        }
-
-        function renderFloorModule(activeMonth) {
-            const base = state.finance.floorBase || 6300;
-            const monthTx = (state.finance.transactions || []).filter(t => t.date.startsWith(activeMonth));
-            const importedIncome = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-            const hasImported = monthTx.length > 0;
-
-            const planned = hasImported
-                ? importedIncome
-                : (typeof state.finance.plannedIncome === 'number' ? state.finance.plannedIncome : base);
-
-            const floorInput = document.getElementById('floor-income-input');
-            const surplusBox = document.getElementById('floor-surplus-box');
-            const planTotal = document.getElementById('floor-plan-total');
-            const planRows = document.getElementById('floor-plan-rows');
-            const summaryBox = document.getElementById('floor-summary-box');
-            if (!surplusBox || !planTotal || !planRows) return;
-            if (floorInput && document.activeElement !== floorInput) {
-                floorInput.value = planned > 0 ? planned : '';
-            }
-
-            // Sumowanie wydatków z importu po kategoriach
-            const actual = { mortgage: 0, agd: 0, bills: 0, food: 0, zabka: 0, health: 0, paypo: 0, other: 0 };
-            monthTx.filter(t => t.type === 'expense').forEach(t => {
-                const cat = categorizeTransaction(t.desc);
-                actual[cat] = (actual[cat] || 0) + t.amount;
-            });
-            const totalSpent = Object.values(actual).reduce((s, v) => s + v, 0);
-
-            const hasAgd = activeMonth <= '2027-02';
-            const planItems = [
-                { key: 'mortgage', label: 'Kredyt hipoteczny (do 25.)', plan: 1732.64, note: '1 568,99 + 114,63 + 49,02', color: 'bg-sky' },
-                ...(hasAgd ? [{ key: 'agd', label: 'Kredyt na AGD (ostatnia: luty 2027)', plan: 666.66, note: 'Po lutym zostaje w kieszeni!', color: 'bg-terracotta' }] : []),
-                { key: 'bills', label: 'Rachunki, telefon, net, subskrypcje', plan: 450.00, note: 'Prąd, Play, internet, drobne', color: 'bg-lavender' },
-                { key: 'food', label: 'Jedzenie, chemia, podstawowe zakupy', plan: 1650.00, note: 'Biedronka, Lidl, Kaufland', color: 'bg-sage' },
-                { key: 'zabka', label: 'Żabka / na mieście / dowozy', plan: 200.00, note: 'Limit na zachcianki i szybkie zakupy', color: 'bg-peach' },
-                { key: 'health', label: 'Pies (Molly) i zdrowie/pielęgnacja', plan: 400.00, note: 'Karma, apteka, podstawy', color: 'bg-rose' },
-                { key: 'paypo', label: 'Bieżące spłaty PayPo / rata', plan: 800.00, note: 'Schodzimy z pętli PayPo', color: 'bg-ochre' }
-            ];
-
-            const leftInBase = base - totalSpent;
-            const surplus = Math.max(0, planned - base);
-            const totalFree = Math.max(0, leftInBase) + surplus;
-            const debtAndSave = totalFree * 0.70;
-            const pleasure = totalFree * 0.30;
-
-            surplusBox.innerHTML = `
-                <div class="p-3.5 rounded-2xl bg-cream border border-stone-200/70">
-                    <div class="text-[11px] text-muted">${hasImported ? 'Do dyspozycji (z importu)' : 'Do dyspozycji (brak importu)'}</div>
-                    <div class="text-xl font-bold text-ink mt-0.5">${formatPLN(totalFree)}</div>
-                    <div class="text-[10px] text-muted mt-0.5">Z bazy: ${formatPLN(Math.max(0, leftInBase))} + nadwyżka: ${formatPLN(surplus)}</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sage-light/70 border border-sage/30">
-                    <div class="text-[11px] font-medium text-sage-dark">70% • Spłata i odkładanie</div>
-                    <div class="text-xl font-bold text-sage-dark mt-0.5">${formatPLN(debtAndSave)}</div>
-                    <div class="text-[10px] text-sage-dark/80 mt-0.5">Na PayPo, rodziców lub poduszkę</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-peach-light/70 border border-peach/30">
-                    <div class="text-[11px] font-medium text-peach-dark">30% • Na przyjemności</div>
-                    <div class="text-xl font-bold text-peach-dark mt-0.5">${formatPLN(pleasure)}</div>
-                    <div class="text-[10px] text-peach-dark/80 mt-0.5">Bez wyrzutów sumienia ✨</div>
-                </div>
-            `;
-
-            planTotal.textContent = hasImported
-                ? `Wydano: ${formatPLN(totalSpent)} / ${formatPLN(base)}`
-                : `Wydano: 0,00 zł • Cała podłoga ${formatPLN(base)} wolna`;
-
-            planRows.innerHTML = planItems.map(item => {
-                const spent = actual[item.key] || 0;
-                const pct = item.plan > 0 ? Math.min(100, Math.round((spent / item.plan) * 100)) : 0;
-                const over = spent > item.plan;
-                return `
-                    <div class="space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-medium text-ink">${item.label} <span class="text-[10px] text-muted font-normal">— ${item.note}</span></span>
-                            <span class="font-semibold whitespace-nowrap ${over ? 'text-rose-dark' : 'text-ink'}">${formatPLN(spent)} <span class="text-[10px] font-normal text-muted">/ ${formatPLN(item.plan)}</span></span>
-                        </div>
-                        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
-                            <div class="h-full ${over ? 'bg-rose' : item.color} rounded-full transition-all" style="width: ${pct}%"></div>
-                        </div>
-                    </div>`;
-            }).join('') + (actual.other > 0 ? `
-                <div class="space-y-1 pt-1 border-t border-stone-200/60">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-medium text-ink">Pozostałe / nieskategoryzowane</span>
-                        <span class="font-semibold text-ink whitespace-nowrap">${formatPLN(actual.other)}</span>
-                    </div>
-                </div>` : '');
-
-            if (summaryBox) {
-                if (!hasImported) {
-                    summaryBox.className = 'rounded-2xl p-4 border text-xs leading-relaxed bg-cream/80 border-stone-200 text-muted';
-                    summaryBox.innerHTML = `💡 <strong>Brak wgranych transakcji za ten miesiąc.</strong> Wszędzie widzisz <strong>0,00 zł</strong> wydatków i całe <strong>${formatPLN(base)}</strong> do dyspozycji. Gdy wgrasz plik CSV lub spis poniżej, automatycznie rozpiszę go na kategorie i ocenię, czy mieścisz się w podłodze.`;
-                } else {
-                    const notes = [];
-                    const zabkaSpent = actual.zabka || 0;
-                    const foodSpent = actual.food || 0;
-                    if (zabkaSpent > 200) notes.push(`⚠️ Na <strong>Żabkę / dowozy</strong> poszło już <strong>${formatPLN(zabkaSpent)}</strong> (przekroczony limit 200 zł).`);
-                    else if (zabkaSpent > 0) notes.push(`✓ Żabka / na mieście w ryzach: <strong>${formatPLN(zabkaSpent)}</strong> z 200 zł.`);
-                    if (foodSpent > 1650) notes.push(`⚠️ Zakupy spożywcze przekroczyły plan (<strong>${formatPLN(foodSpent)}</strong> / 1 650 zł).`);
-
-                    const withinFloor = totalSpent <= base;
-                    summaryBox.className = withinFloor
-                        ? 'rounded-2xl p-4 border text-xs leading-relaxed bg-sage-light/50 border-sage/30 text-ink'
-                        : 'rounded-2xl p-4 border text-xs leading-relaxed bg-rose-light/50 border-rose/30 text-ink';
-                    summaryBox.innerHTML = `
-                        <div class="font-semibold ${withinFloor ? 'text-sage-dark' : 'text-rose-dark'} mb-1">
-                            ${withinFloor ? '🎉 Świetnie — mieścisz się w podłodze finansowej!' : '⚠️ Przekroczyłaś podłogę 6 300 zł w tym miesiącu'}
-                        </div>
-                        <p>Łącznie wydane z importu: <strong>${formatPLN(totalSpent)}</strong> (${withinFloor ? `zostało jeszcze ${formatPLN(leftInBase)}` : `o ${formatPLN(Math.abs(leftInBase))} ponad bazę`}).</p>
-                        ${notes.length ? `<div class="mt-1.5 space-y-0.5">${notes.map(n => `<div>${n}</div>`).join('')}</div>` : ''}
-                    `;
-                }
             }
         }
         function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
